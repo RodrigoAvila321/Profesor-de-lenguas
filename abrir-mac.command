@@ -60,7 +60,16 @@ if [ ! -f .venv/.installed ] || [ pyproject.toml -nt .venv/.installed ] || \
     touch .venv/.installed
 fi
 
-# 4. Abrir la app
+# 4. Certificados HTTPS: la app usa el Llavero de macOS (truststore); como respaldo,
+#    se indica a Python el paquete de certificados de certifi (equivale a
+#    "Install Certificates.command" de python.org, sin necesitar ese archivo).
+CERT_FILE="$(.venv/bin/python -m certifi 2>/dev/null)"
+if [ -n "$CERT_FILE" ] && [ -f "$CERT_FILE" ]; then
+    export SSL_CERT_FILE="$CERT_FILE"
+    echo "Certificados: $CERT_FILE"
+fi
+
+# 5. Abrir la app
 if [ -n "$PROFESOR_NO_LAUNCH" ]; then
     echo "Instalacion verificada (modo prueba: no se abre la ventana)."
     exit 0
