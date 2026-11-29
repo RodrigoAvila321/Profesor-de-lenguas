@@ -94,6 +94,21 @@ Luego, en **Settings → Speech recognition**, elige *Whisper local*. La primera
 
 ---
 
+## Usar en Mac (la forma más simple)
+
+1. Instala Python 3.12 o superior desde <https://www.python.org/downloads/macos/> (solo la primera vez).
+2. Descarga el proyecto (con `git clone` o desde **Code → Download ZIP**) y abre la carpeta.
+3. Haz **doble clic en `abrir-mac.command`**.
+   - Si macOS indica que no puede verificar el desarrollador: **clic derecho → Abrir → Abrir**.
+   - La primera vez instala los componentes (2-5 minutos) y descarga la ventana de la app; las siguientes veces abre en segundos.
+4. Si la app no abre, el lanzador muestra el error y guarda un registro en `~/.profesor-de-lenguas/launcher.log`.
+
+Alternativa desde Terminal, dentro de la carpeta del proyecto:
+
+```bash
+bash abrir-mac.command
+```
+
 ## Descargar / compilar para Windows
 
 **Opción A, sin instalar nada (GitHub Actions):**
