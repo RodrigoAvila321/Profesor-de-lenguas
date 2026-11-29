@@ -35,6 +35,7 @@ class SettingsView(BaseView):
         self.tts = _dropdown("Voice engine (audio lessons)", s.tts_provider, TTS_PROVIDERS)
         self.voice = _dropdown("Main voice", s.voice, VOICES)
         self.voice2 = _dropdown("Second voice (meeting simulations)", s.second_voice, VOICES)
+        self.mm_email = ft.TextField(label="Email for MyMemory (optional)", value=s.mymemory_email, hint_text="name@example.com", keyboard_type=ft.KeyboardType.EMAIL)
         self.job = ft.TextField(label="Job title", value=s.job_title, hint_text="e.g. Maintenance Manager")
         self.industry = ft.TextField(label="Industry / sector", value=s.industry, hint_text="e.g. Mining")
         chosen_topics = set(s.focus_topics or TOPICS.keys())
@@ -67,10 +68,26 @@ class SettingsView(BaseView):
                 w.card(
                     ft.Column(
                         [
-                            w.section_title("AI coach (Claude)", ft.Icons.AUTO_AWESOME_OUTLINED),
+                            w.section_title("Free translation (MyMemory)", ft.Icons.TRANSLATE_ROUNDED),
                             w.bilingual(
-                                "Required for corrections, explanations, adapted news and your development plan. Create a key at console.anthropic.com. Typical cost: a few US cents per exercise.",
-                                "Necesaria para las correcciones, explicaciones, noticias adaptadas y tu plan de desarrollo. Crea una clave en console.anthropic.com. Costo típico: algunos centavos de dólar por ejercicio.",
+                                "Reading translations use the free MyMemory service: about 5,000 characters a day without an email, about 50,000 with one. No account or payment needed. The email is only sent to MyMemory.",
+                                "Las traducciones de Reading usan el servicio gratuito MyMemory: unos 5.000 caracteres al día sin correo y unos 50.000 con uno. No requiere cuenta ni pago. El correo solo se envía a MyMemory.",
+                                size=13,
+                            ),
+                            self.mm_email,
+                        ],
+                        spacing=10,
+                        horizontal_alignment=ft.CrossAxisAlignment.STRETCH,
+                    ),
+                    padding=20,
+                ),
+                w.card(
+                    ft.Column(
+                        [
+                            w.section_title("AI coach (Claude) · optional", ft.Icons.AUTO_AWESOME_OUTLINED),
+                            w.bilingual(
+                                "Optional. Without a key the app does not use your Anthropic account; Reading works free. With a key, AI features run only when you press their buttons, and each use consumes tokens from your account. Create a key at console.anthropic.com.",
+                                "Opcional. Sin clave, la app no usa tu cuenta de Anthropic y Reading funciona gratis. Con clave, las funciones de IA solo se ejecutan cuando presionas sus botones, y cada uso consume tokens de tu cuenta. Crea una clave en console.anthropic.com.",
                                 size=13,
                             ),
                             self.anthropic,
@@ -154,6 +171,7 @@ class SettingsView(BaseView):
             voice=self.voice.value or "en-US-AriaNeural",
             second_voice=self.voice2.value or "en-GB-RyanNeural",
             job_title=(self.job.value or "").strip(),
+            mymemory_email=(self.mm_email.value or "").strip(),
             industry=(self.industry.value or "").strip(),
             focus_topics=[k for k, cb in self.topics.items() if cb.value] or list(TOPICS),
             theme_mode=self.theme.value or "system",

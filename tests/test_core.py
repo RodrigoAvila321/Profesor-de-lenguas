@@ -400,3 +400,89 @@ def test_main_uses_system_certificates_on_macos(monkeypatch):
     assert mod.use_system_certificates() is True and calls == [1]
     monkeypatch.setattr(_sys, "platform", "linux")
     assert mod.use_system_certificates() is False
+
+
+# --------------------------------------------------------------- free tools
+from profesor.services import free_tools  # noqa: E402
+
+ARTICLE = [
+    "Several of the world's largest copper producers have raised their output targets for next year, betting that investment in electricity grids will keep demand strong.",
+    "The companies said higher energy and labour costs had squeezed margins in the third quarter, but productivity programmes would help offset the pressure.",
+    "Analysts warned that new projects in Chile remain exposed to permitting delays and water constraints.",
+]
+
+
+@pytest.fixture
+def free_cache(tmp_path, monkeypatch):
+    monkeypatch.setattr(free_tools, "data_dir", lambda: tmp_path)
+    monkeypatch.setattr(free_tools, "_translations", free_tools._JsonCache("t"))
+    monkeypatch.setattr(free_tools, "_definitions", free_tools._JsonCache("d"))
+    return tmp_path
+
+
+def test_split_for_translation_respects_byte_limit():
+    text = " ".join(ARTICLE * 6) + " " + "x" * 30 + " ñandú" * 200
+    chunks = free_tools.split_for_translation(text)
+    assert all(len(c.encode("utf-8")) <= free_tools.MAX_QUERY_BYTES for c in chunks)
+    assert " ".join(chunks).split() == text.split()
+
+
+def test_translate_uses_mymemory_and_cache(free_cache, monkeypatch):
+    calls = []
+
+    def fake(url, params=None, timeout=15.0):
+        calls.append(params)
+        return {"responseStatus": 200, "responseData": {"translatedText": "hola &amp; adiós"}}
+
+    monkeypatch.setattr(free_tools, "_http_get_json", fake)
+    assert free_tools.translate_text("hello and goodbye", email="me@example.com") == "hola & adiós"
+    assert calls[0]["langpair"] == "en|es" and calls[0]["de"] == "me@example.com"
+    free_tools.translate_text("hello and goodbye")
+    assert len(calls) == 1  # second time comes from the cache
+
+
+def test_translate_reports_daily_limit(free_cache, monkeypatch):
+    monkeypatch.setattr(
+        free_tools, "_http_get_json",
+        lambda url, params=None, timeout=15.0: {"responseStatus": 429, "responseData": {"translatedText": "MYMEMORY WARNING: YOU USED ALL AVAILABLE FREE TRANSLATIONS FOR TODAY"}},
+    )
+    with pytest.raises(free_tools.FreeToolsError, match="daily limit"):
+        free_tools.translate_text("hello")
+
+
+def test_define_word_parses_and_tries_base_forms(free_cache, monkeypatch):
+    seen = []
+
+    def fake(url, params=None, timeout=15.0):
+        seen.append(url.rsplit("/", 1)[-1])
+        if url.endswith("/squeeze"):
+            return [{"word": "squeeze", "phonetic": "/skwiːz/", "meanings": [{"partOfSpeech": "verb", "definitions": [
+                {"definition": "Press firmly."}, {"definition": "Reduce profits.", "example": "Costs squeezed our margins."}]}]}]
+        return None  # 404
+
+    monkeypatch.setattr(free_tools, "_http_get_json", fake)
+    d = free_tools.define_word("squeezed")
+    assert d["definition"] == "Reduce profits." and d["part_of_speech"] == "verb" and d["phonetic"] == "/skwiːz/"
+    assert "squeeze" in seen
+    assert free_tools.define_word("qwertyuiop") is None
+
+
+def test_glossary_skips_common_words_and_names():
+    words = free_tools.extract_glossary_words(ARTICLE, "B2")
+    assert "constraints" in words and "margins" in words
+    assert "chile" not in words and "the" not in words and "companies" not in words
+    assert len(free_tools.extract_glossary_words(ARTICLE, "A2")) >= len(free_tools.extract_glossary_words(ARTICLE, "C2"))
+
+
+def test_gap_fill_questions_are_valid():
+    words = free_tools.extract_glossary_words(ARTICLE, "B2")
+    qs = free_tools.make_gap_fill(ARTICLE, words, n=5)
+    assert qs
+    used = set()
+    for q in qs:
+        assert "_____" in q["question"]
+        assert 3 <= len(q["options"]) <= 4
+        answer = q["options"][q["answer_index"]]
+        assert answer.lower() in [w.lower() for w in words]
+        used.add(q["question"])
+    assert len(used) == len(qs)  # each question uses a different sentence

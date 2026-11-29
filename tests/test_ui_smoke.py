@@ -11,6 +11,30 @@ from profesor.db import Database
 from profesor.services.ai import Tutor
 from profesor.ui.views import VIEW_CLASSES
 
+
+def all_text(node, seen=None) -> str:
+    """Concatenate every Text value in a control tree (repr() of Flet controls is truncated)."""
+    import flet as ft
+
+    seen = seen if seen is not None else set()
+    if id(node) in seen:
+        return ""
+    seen.add(id(node))
+    out = []
+    if isinstance(node, (list, tuple)):
+        for n in node:
+            out.append(all_text(n, seen))
+    elif isinstance(node, ft.BaseControl):
+        if isinstance(node, ft.Text) and node.value:
+            out.append(str(node.value))
+        for attr in ("content", "controls", "title", "subtitle", "leading", "trailing", "label"):
+            child = getattr(node, attr, None)
+            if isinstance(child, str):
+                out.append(child)
+            elif child is not None:
+                out.append(all_text(child, seen))
+    return " ".join(x for x in out if x)
+
 WRITING_FB = {
     "estimated_level": "B1", "score": 74, "overall_comment": "Good", "overall_comment_es": "Bien",
     "corrected_text": "I went home.",
@@ -188,8 +212,7 @@ def test_writing_shows_professional_tone(app):
     view.prepare()
     view.feedback = dict(WRITING_FB, register_feedback="Too direct for a supplier.", register_feedback_es="Demasiado directo.")
     view.render()
-    texts = repr(view.root.controls)
-    assert "Professional tone" in texts
+    assert "Professional tone" in all_text(view.root)
 
 
 def test_home_with_profile(app):
@@ -197,4 +220,46 @@ def test_home_with_profile(app):
     app.settings.industry = "Mining"
     view = VIEW_CLASSES["home"](app)
     view.prepare()
-    assert "Maintenance Manager" in repr(view.root.controls)
+    assert "Maintenance Manager" in all_text(view.root)
+
+
+def test_reading_news_article_is_free(app, monkeypatch):
+    from profesor.services import free_tools
+
+    calls = {"ai": 0}
+
+    class NoAI:
+        def generate_json(self, *a, **k):
+            calls["ai"] += 1
+            return {}
+
+    app.settings.anthropic_api_key = ""
+    app.tutor = __import__("profesor.services.ai", fromlist=["Tutor"]).Tutor(app.settings, provider=None)
+    monkeypatch.setattr(free_tools, "define_word", lambda w: {"word": w, "definition": "a definition", "example": "", "phonetic": "", "part_of_speech": "noun"})
+    monkeypatch.setattr(free_tools, "translate_text", lambda t, email="": "traducción")
+    view = VIEW_CLASSES["reading"](app)
+    view.prepare()
+    a = view._new_article(title="Copper", source="BBC", paragraphs=[
+        "Several of the world's largest copper producers have raised their output targets for next year, betting on electricity grids.",
+        "The companies said higher energy costs had squeezed margins, but productivity programmes would help offset the pressure.",
+        "Analysts warned that new projects remain exposed to permitting delays and water constraints in several regions.",
+    ], level="B2")
+    a["original"] = a["paragraphs"]
+    view._prepare_free_tools(a)
+    view.article = a
+    view.render()
+    import asyncio
+    asyncio.run(view._load_glossary(a))
+    assert a["glossary"] and all(g.get("definition") for g in a["glossary"])
+    assert a["exercise"]
+    assert "Advanced analysis" not in all_text(view.root)  # hidden without a key
+    assert "Key vocabulary" in all_text(view.root)
+    assert calls["ai"] == 0
+
+
+def test_reading_shows_optional_ai_with_key(app):
+    view = VIEW_CLASSES["reading"](app)
+    view.prepare()
+    item = content.library("B1")[0]
+    view._open_library(item)
+    assert "uses anthropic tokens" in all_text(view.root).lower()

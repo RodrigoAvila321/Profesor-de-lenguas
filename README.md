@@ -26,7 +26,7 @@ Está construida con [Flet](https://flet.dev) (Python + Flutter), de modo que el
 | Módulo | Descripción |
 |---|---|
 | **1. Evaluación de nivel** | Test adaptativo de 42 preguntas (A1–C2) en contextos laborales: correos, reuniones, informes y avisos de planta. Ajusta la dificultad según las respuestas (entre 8 y 24 preguntas) y cierra con una breve presentación profesional escrita, evaluada por la IA. Resultado: nivel CEFR **por habilidad** y un **plan de desarrollo semanal**. |
-| **2. Reading** | Noticias reales vía RSS de **BBC Business, The Guardian Business, NPR Business, MINING.COM, BBC Technology, BBC World, UN News y GOV.UK**. Estima el nivel de cada artículo, permite **adaptarlo a tu nivel** conservando los términos de negocios, traducirlo párrafo por párrafo, generar un resumen ejecutivo, glosario y preguntas, y calificar la dificultad. Incluye una biblioteca de textos de negocios (A1–C1) disponible sin conexión. |
+| **2. Reading** (gratuito) | Noticias reales vía RSS de **BBC Business, The Guardian Business, NPR Business, MINING.COM, BBC Technology, BBC World, UN News y GOV.UK**, con su **nivel estimado**. Herramientas **gratuitas, sin tokens**: traducción párrafo por párrafo (MyMemory), **vocabulario clave** detectado automáticamente según tu nivel con definiciones (Free Dictionary API), búsqueda de cualquier palabra y un **ejercicio de vocabulario en contexto**. Además: biblioteca de textos de negocios (A1–C1) sin conexión. **Opcional con IA** (solo si tú lo eliges y consume tokens): adaptar el artículo a tu nivel, resumen ejecutivo, vocabulario y preguntas avanzadas. |
 | **3. Listening** | **Simulaciones de reunión:** diálogos realistas entre dos participantes (por ejemplo, un gerente de planta y una controller financiera), generados para tu cargo y nivel y leídos con **dos voces** distintas. También incluye reportajes de negocios a tu nivel, la biblioteca y la radio real (NPR News Now). Después de cada audio indicas cuánto entendiste y recibes la explicación, el lenguaje clave y la transcripción por participante. |
 | **4. Speaking** | **Pronunciation:** frases que un gerente dice en el trabajo; grabas tu voz y la app marca las palabras que no se reconocieron, con indicaciones de pronunciación. **Role-plays:** abrir una reunión, presentar KPIs, negociar con un proveedor o explicar un incidente al directorio. Recibes corrección, una versión más profesional y una evaluación del impacto de tu respuesta. |
 | **5. Writing** | Consignas de gestión por nivel: correos formales, actas de reunión, resúmenes ejecutivos, informes de incidente, casos de negocio y correos de negociación. Recibes nota, nivel estimado, **evaluación del tono profesional**, texto corregido, errores explicados y **vocabulario de negocios más preciso**. |
@@ -38,17 +38,19 @@ El nivel se ajusta automáticamente: cada actividad suma o resta puntos y, al ll
 
 ## Claves de API (qué necesitas)
 
-La app funciona sin claves en modo básico: evaluación de nivel, biblioteca de textos, audios, cuestionarios y vocabulario. Para las funciones de IA:
+La app funciona sin claves: evaluación de nivel, **Reading completo** (noticias, traducción, vocabulario y ejercicios), biblioteca, audios, cuestionarios y vocabulario. Las funciones de IA son **opcionales**: solo se ejecutan cuando presionas sus botones y consumen tokens de tu propia cuenta.
 
 | Servicio | Para qué | ¿Obligatorio? |
 |---|---|---|
 | **Anthropic (Claude)** | Coach de IA: correcciones, explicaciones, noticias adaptadas, simulaciones de reunión y plan de desarrollo | Sí, para las funciones de IA. Créala en <https://console.anthropic.com/settings/keys> |
 | **OpenAI** | Transcribir tu voz en Speaking (y voces "premium" opcionales) | Solo para Speaking. Alternativa gratis en Windows: Whisper local (ver abajo) |
 | Voces Microsoft Edge | Audios de Listening y pronunciación | No requiere clave (gratis) |
+| MyMemory | Traducción en Reading | Gratis, sin cuenta (~5.000 caracteres/día; ~50.000 si registras un correo en Settings) |
+| Free Dictionary API | Definiciones en Reading | Gratis, sin cuenta |
 
 Las claves y el perfil profesional se configuran en **Settings** dentro de la app y se guardan **solo en tu dispositivo**.
 
-**Costo aproximado:** con Claude Opus 5.5 (el modelo por defecto), cada corrección o explicación cuesta del orden de 1 a 5 centavos de dólar. En Settings puedes elegir **Sonnet 5.5** o **Haiku 5.5** si quieres algo más barato.
+**Costo aproximado de la IA opcional** (se cobra a tu cuenta de API de Anthropic, aparte de cualquier plan de Claude.ai): con Claude Opus 5.5, entre USD 0,03 y 0,10 por acción, según su tamaño. En Settings puedes elegir **Sonnet 5.5** (aprox. la mitad) o **Haiku 5.5** (menos de un centavo). Sin clave, la app no usa tu cuenta.
 
 ---
 
@@ -109,12 +111,18 @@ Alternativa desde Terminal, dentro de la carpeta del proyecto:
 bash abrir-mac.command
 ```
 
-## Descargar / compilar para Windows
+## Descargar la app ya compilada (Mac y Windows)
 
-**Opción A, sin instalar nada (GitHub Actions):**
-1. Ve a la pestaña **Actions** del repositorio → **Build apps** → **Run workflow**.
-2. Cuando termine, descarga `ProfesorDeLenguas-Windows.zip` en *Artifacts*.
-3. Descomprime y ejecuta `Profesor de Lenguas.exe`.
+En la pestaña **Actions** del repositorio → **Build apps**, abre la última ejecución completada y descarga en *Artifacts*:
+
+- **Mac:** `ProfesorDeLenguas-macOS` → descomprime y arrastra la app a **Aplicaciones**. Como no está firmada con una cuenta de Apple Developer, la primera vez macOS la bloquea: abre **Ajustes del Sistema → Privacidad y seguridad** y presiona **Abrir igualmente**. Si macOS indica que la app "está dañada", ejecuta en la Terminal `xattr -dr com.apple.quarantine "/Applications/Profesor de Lenguas.app"`.
+- **Windows:** `ProfesorDeLenguas-Windows` → descomprime y ejecuta el `.exe`. Si Windows SmartScreen la detiene, elige **Más información → Ejecutar de todas formas**.
+
+Para generar una versión nueva: **Actions → Build apps → Run workflow**.
+
+## Compilar para Windows
+
+**Opción A, sin instalar nada (GitHub Actions):** ver la sección anterior.
 
 Si creas un tag (`git tag v1.0.0` y luego `git push --tags`), el workflow además publica un **Release** con los instaladores.
 
@@ -189,9 +197,15 @@ tests/                       # pruebas (pytest)
 
 ## Privacidad y contenido
 
-- Tu progreso y tus claves se guardan localmente (en Windows, en `%USERPROFILE%\.profesor-de-lenguas`; en iOS, en el almacenamiento privado de la app).
+- Tu progreso, tus claves y el caché de traducciones se guardan localmente (en Mac, en `~/.profesor-de-lenguas`; en Windows, en `%USERPROFILE%\.profesor-de-lenguas`; en iOS, en el almacenamiento privado de la app).
+- Para traducir y definir palabras en Reading, el texto se envía a MyMemory y la palabra a Free Dictionary API.
 - Los textos que escribes y tus grabaciones se envían a Anthropic / OpenAI solo cuando pides una corrección.
 - Las noticias se descargan desde los feeds RSS públicos de cada medio y se muestran para **estudio personal**, siempre con enlace a la fuente original. Antes de distribuir la app, revisa los términos de uso de cada medio.
+
+## Créditos de datos
+
+- Lista de frecuencia de palabras: [wordfreq](https://github.com/rspeer/wordfreq) de Robyn Speer, datos bajo licencia CC BY-SA 4.0 (`src/profesor/content/word_frequency.txt`).
+- Traducción: [MyMemory](https://mymemory.translated.net/) · Definiciones: [Free Dictionary API](https://dictionaryapi.dev/).
 
 ## Limitaciones conocidas
 

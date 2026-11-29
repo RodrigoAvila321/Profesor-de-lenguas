@@ -77,6 +77,8 @@ class Settings:
     industry: str = ""
     focus_topics: list[str] = field(default_factory=lambda: list(TOPICS))
     second_voice: str = "en-GB-RyanNeural"
+    # Free translation (MyMemory): an optional email raises the daily limit (~5k -> ~50k chars).
+    mymemory_email: str = ""
 
     @property
     def profile_text(self) -> str:

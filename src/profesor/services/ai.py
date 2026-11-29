@@ -213,8 +213,8 @@ Title: {title}
 </article>
 - estimated_level: CEFR level of the article.
 - summary: 2-3 sentence executive summary in plain English, including why it matters for managers.
-- glossary: the 6-10 words or expressions most useful for a manager and difficult for a {level} learner, with a simple definition, Spanish translation and an example sentence from a business context.
-- questions: 3 multiple-choice comprehension questions (4 options each)."""
+- glossary: the 6-10 most advanced words or expressions in the article that a manager should master (one level above {level}), with a simple definition, Spanish translation and an example sentence from a business context.
+- questions: 3 challenging multiple-choice questions (4 options each) about inference, implications for business and the writer's stance, one level above {level}."""
         return self._ask(prompt, schemas.READING_SUPPORT, effort="low")
 
     def adapt_text(self, level: str, title: str, text: str) -> dict:
