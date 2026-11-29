@@ -157,3 +157,44 @@ def test_vocabulary_review(app):
 def test_levels_names_cover_all_skills():
     for s in lv.SKILLS:
         assert s in lv.SKILL_NAMES
+
+
+def test_listening_meeting_simulation(app):
+    view = VIEW_CLASSES["listening"](app)
+    view.prepare()
+    view.mode = "meetings"
+    view._fill_list()
+    view._pick_topic("finance")
+    view.lesson = {
+        "title": "Budget review", "source": "Meeting simulation", "level": "B1",
+        "context": "Two managers review costs.", "context_es": "Dos gerentes revisan costos.",
+        "speakers": {"A": {"id": "A", "name": "Dan", "role": "Plant Manager"}, "B": {"id": "B", "name": "Sara", "role": "Controller"}},
+        "lines": [{"speaker": "A", "text": "We are over budget.", "translation_es": "Estamos sobre el presupuesto."},
+                  {"speaker": "B", "text": "What is driving that?", "translation_es": "¿Qué lo explica?"}],
+        "script": "Dan: We are over budget. Sara: What is driving that?", "translation_es": "",
+        "key_phrases": [{"phrase": "over budget", "meaning": "spending more than planned", "meaning_es": "sobre el presupuesto"}],
+        "questions": [], "radio": False,
+    }
+    view._new_lesson_state()
+    view.render()
+    view.answer = "partly"
+    import asyncio
+    asyncio.run(view._explain())
+    assert view.explanation["key_phrases"]
+
+
+def test_writing_shows_professional_tone(app):
+    view = VIEW_CLASSES["writing"](app)
+    view.prepare()
+    view.feedback = dict(WRITING_FB, register_feedback="Too direct for a supplier.", register_feedback_es="Demasiado directo.")
+    view.render()
+    texts = repr(view.root.controls)
+    assert "Professional tone" in texts
+
+
+def test_home_with_profile(app):
+    app.settings.job_title = "Maintenance Manager"
+    app.settings.industry = "Mining"
+    view = VIEW_CLASSES["home"](app)
+    view.prepare()
+    assert "Maintenance Manager" in repr(view.root.controls)

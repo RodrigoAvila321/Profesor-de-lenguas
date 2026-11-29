@@ -226,9 +226,9 @@ def test_fetch_headlines_tolerates_failures(monkeypatch):
         return RSS
 
     monkeypatch.setattr(news, "_http_get", fake_get)
-    items, errors = news.fetch_headlines(["bbc_world", "npr"])
+    items, errors = news.fetch_headlines(["bbc_world", "npr_business"])
     assert errors == ["BBC News - World"]
-    assert items and items[0].source == "NPR News"
+    assert items and items[0].source == "NPR - Business"
 
 
 # ------------------------------------------------------------------------- ai
@@ -323,3 +323,63 @@ def test_claude_provider_stop_reasons(stop):
     p, *_ = _provider_with(_resp("{}", stop=stop))
     with pytest.raises(ai.TutorError):
         p.generate_json("sys", "hi", schemas.TRANSLATION)
+
+
+# ------------------------------------------------------------ professional
+def test_profile_text_uses_role_industry_and_topics():
+    s = Settings(job_title="Maintenance Manager", industry="Mining", focus_topics=["finance", "operations"])
+    text = s.profile_text
+    assert "Maintenance Manager" in text and "Mining" in text
+    assert "KPIs, finance & reporting" in text and "Meetings" not in text
+
+
+def test_profile_text_defaults_to_all_topics():
+    assert "Emails & negotiation" in Settings().profile_text
+
+
+def test_tutor_prompts_include_profile():
+    fp = FakeProvider({"lines": []})
+    t = ai.Tutor(Settings(job_title="CFO", industry="Energy"), provider=fp)
+    t.meeting_dialogue("B2", "Emails & negotiation")
+    prompt, schema, _ = fp.calls[0]
+    assert schema is schemas.MEETING_DIALOGUE
+    assert "CFO" in prompt and "Energy" in prompt and "B2" in prompt
+    assert "executive English coach" in ai.TUTOR_SYSTEM
+
+
+def test_dialogue_voices_are_distinct():
+    a, b = speech.dialogue_voices(Settings(voice="en-GB-RyanNeural", second_voice="en-GB-RyanNeural"))
+    assert a != b
+    a, b = speech.dialogue_voices(Settings(tts_provider="openai", openai_api_key="k", openai_tts_voice="onyx"))
+    assert a == "onyx" and b != "onyx"
+
+
+def test_synthesize_dialogue_alternates_voices(monkeypatch):
+    import asyncio
+
+    used = []
+
+    async def fake(settings, text, slow=False, voice=None):
+        used.append(voice)
+        return text.encode()
+
+    monkeypatch.setattr(speech, "synthesize", fake)
+    out = asyncio.run(speech.synthesize_dialogue(Settings(), [("A", "Hello."), ("B", "Hi."), ("A", "Let's start.")]))
+    assert out == b"Hello.Hi.Let's start."
+    assert used[0] == used[2] != used[1]
+
+
+def test_library_and_placement_are_business_themed():
+    from profesor.config import TOPICS
+
+    assert all(item.get("topic") in TOPICS for item in content.library())
+    assert {item["topic"] for item in content.library()} == set(TOPICS)
+
+
+def test_dialogue_voices_match_gender():
+    a, b = speech.dialogue_voices(Settings(), ("male", "female"))
+    assert a in speech.EDGE_VOICES["male"] and b in speech.EDGE_VOICES["female"]
+    a, b = speech.dialogue_voices(Settings(), ("female", "female"))
+    assert a != b and {a, b} <= set(speech.EDGE_VOICES["female"])
+    a, b = speech.dialogue_voices(Settings(tts_provider="openai", openai_api_key="k"), ("male", "male"))
+    assert a != b and {a, b} <= set(speech.OPENAI_VOICES["male"])

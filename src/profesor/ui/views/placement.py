@@ -27,13 +27,13 @@ class PlacementView(BaseView):
 
     def _intro(self) -> None:
         steps = [
-            (ft.Icons.QUIZ_ROUNDED, "Adaptive questions", "Grammar, vocabulary, reading and listening. Questions get easier or harder depending on your answers.", "Gramática, vocabulario, lectura y audio. Las preguntas se ajustan según tus respuestas."),
-            (ft.Icons.EDIT_ROUNDED, "A short text", "Write a few sentences about yourself (AI evaluation, optional).", "Escribe unas oraciones sobre ti (evaluación con IA, opcional)."),
-            (ft.Icons.ROUTE_ROUNDED, "Your plan", "You get your level in each skill and a personal study plan.", "Obtienes tu nivel en cada habilidad y un plan de estudio personal."),
+            (ft.Icons.QUIZ_OUTLINED, "Adaptive questions", "Grammar, vocabulary, reading and listening in workplace contexts. The difficulty adapts to your answers.", "Gramática, vocabulario, lectura y audio en contextos laborales. La dificultad se adapta a tus respuestas."),
+            (ft.Icons.EDIT_DOCUMENT, "Professional introduction", "A short written introduction evaluated by the AI coach (optional).", "Una breve presentación escrita evaluada por el coach de IA (opcional)."),
+            (ft.Icons.ROUTE_OUTLINED, "Development plan", "Your level in each skill and a weekly development plan aligned with your role.", "Tu nivel en cada habilidad y un plan de desarrollo semanal alineado con tu cargo."),
         ]
         self.set(
             [
-                w.header("Placement test", "Let's find your English level.", "Vamos a descubrir tu nivel de inglés.", "placement"),
+                w.header("Level assessment", "Establish your current level of business English.", "Establece tu nivel actual de inglés de negocios.", "placement"),
                 w.card(
                     ft.Column(
                         [
@@ -46,11 +46,11 @@ class PlacementView(BaseView):
                                 for icon, t, en, es in steps
                             ],
                             w.bilingual(
-                                "Don't guess: if you don't know an answer, press \"I don't know\". It takes about 10 minutes.",
-                                "No adivines: si no sabes una respuesta, presiona \"I don't know\". Toma unos 10 minutos.",
+                                "For an accurate result, do not guess: select \"I don't know\" when unsure. Estimated time: 10 minutes.",
+                                "Para obtener un resultado preciso, no adivines: selecciona \"I don't know\" si no estás seguro. Tiempo estimado: 10 minutos.",
                                 italic=True,
                             ),
-                            ft.FilledButton("Start the test", icon=ft.Icons.PLAY_ARROW_ROUNDED, on_click=self._start),
+                            ft.FilledButton("Begin assessment", icon=ft.Icons.ARROW_FORWARD_ROUNDED, on_click=self._start),
                         ],
                         spacing=16,
                     ),
@@ -93,12 +93,12 @@ class PlacementView(BaseView):
                 ft.OutlinedButton(
                     content=ft.Container(ft.Text(opt, size=16), padding=ft.Padding.symmetric(vertical=10), alignment=ft.Alignment.CENTER_LEFT),
                     on_click=lambda _, i=i: self._answer(q, i),
-                    style=ft.ButtonStyle(shape=ft.RoundedRectangleBorder(radius=12)),
+                    style=ft.ButtonStyle(shape=ft.RoundedRectangleBorder(radius=8), side=ft.BorderSide(1, ft.Colors.OUTLINE_VARIANT), color=ft.Colors.ON_SURFACE),
                     width=10_000,
                 )
             )
         body.append(ft.Row([ft.TextButton("I don't know", icon=ft.Icons.HELP_OUTLINE_ROUNDED, on_click=lambda _: self._answer(q, None))], alignment=ft.MainAxisAlignment.END))
-        self.set([w.header("Placement test", "Choose the best answer.", "Elige la mejor respuesta.", "placement"), w.card(ft.Column(body, spacing=10), padding=20)])
+        self.set([w.header("Level assessment", "Select the most appropriate answer.", "Selecciona la respuesta más adecuada.", "placement"), w.card(ft.Column(body, spacing=10), padding=20)])
 
     def _answer(self, q: dict, idx: int | None) -> None:
         self.engine.answer(q, idx)
@@ -120,26 +120,26 @@ class PlacementView(BaseView):
             multiline=True,
             min_lines=6,
             max_lines=14,
-            hint_text="Example: My name is ... I work as ... In the future I would like to ...",
+            hint_text="Example: I am the maintenance manager at ... I lead a team of ... Our main challenge this year is ...",
             border_radius=12,
         )
         self.status = ft.Container(visible=False)
         self.set(
             [
-                w.header("Placement test", "Last step: a short text.", "Último paso: un texto corto.", "placement"),
+                w.header("Level assessment", "Final step: a short professional introduction.", "Último paso: una breve presentación profesional.", "placement"),
                 w.card(
                     ft.Column(
                         [
                             w.bilingual(
-                                "Write 4-8 sentences about yourself, your work or studies, and your plans for the future.",
-                                "Escribe 4 a 8 oraciones sobre ti, tu trabajo o estudios y tus planes para el futuro.",
+                                "Write a short professional introduction (4-8 sentences): your role, your main responsibilities and a current challenge in your work.",
+                                "Escribe una breve presentación profesional (4 a 8 oraciones): tu cargo, tus principales responsabilidades y un desafío actual en tu trabajo.",
                                 size=16,
                             ),
                             self.text_field,
                             self.status,
                             ft.Row(
                                 [
-                                    ft.FilledButton("Evaluate my text", icon=ft.Icons.AUTO_AWESOME_ROUNDED, on_click=self._evaluate_writing),
+                                    ft.FilledButton("Submit for evaluation", icon=ft.Icons.SEND_ROUNDED, on_click=self._evaluate_writing),
                                     ft.TextButton("Skip this step", on_click=self._skip_writing),
                                 ],
                                 wrap=True,
@@ -162,7 +162,7 @@ class PlacementView(BaseView):
         async def go():
             return await self.run_blocking(self.tutor.placement_writing, text, self.engine.overall_level())
 
-        result = await self.guarded(self.status, "Your teacher is reading your text...", go)
+        result = await self.guarded(self.status, "Your coach is reviewing your text...", go)
         if result:
             self.writing_result = result
             self.stage = "result"
@@ -183,7 +183,7 @@ class PlacementView(BaseView):
             self.db.set_levels(final)
             self.db.set("placement_done", True)
             self.db.set("placement_overall", overall)
-            self.db.record_activity("reading", "placement", "Placement test", 0, {"overall": overall, "levels": final})
+            self.db.record_activity("reading", "placement", "Level assessment", 0, {"overall": overall, "levels": final})
 
         rows = []
         for skill in lv.SKILLS:
@@ -213,7 +213,7 @@ class PlacementView(BaseView):
         self.plan_area = ft.Container(visible=False)
         self.set(
             [
-                w.header("Your results", "Great job! Here is your starting point.", "¡Buen trabajo! Este es tu punto de partida.", "placement"),
+                w.header("Assessment results", "These results define your starting point and development plan.", "Estos resultados definen tu punto de partida y tu plan de desarrollo.", "placement"),
                 w.card(
                     ft.Column(
                         [
@@ -230,7 +230,7 @@ class PlacementView(BaseView):
                     padding=20,
                 ),
                 self.plan_area,
-                ft.FilledButton("Start learning", icon=ft.Icons.ROCKET_LAUNCH_ROUNDED, on_click=lambda _: self.page.run_task(self.app.go, "home")),
+                ft.FilledButton("Go to dashboard", icon=ft.Icons.DASHBOARD_OUTLINED, on_click=lambda _: self.page.run_task(self.app.go, "home")),
             ]
         )
         if first_render and self.tutor.available:
@@ -246,12 +246,12 @@ class PlacementView(BaseView):
         async def go():
             return await self.run_blocking(self.tutor.study_plan, self.final_levels, weak)
 
-        plan = await self.guarded(self.plan_area, "Creating your personal study plan...", go)
+        plan = await self.guarded(self.plan_area, "Preparing your development plan...", go)
         if plan:
             self.db.set("study_plan", plan)
             self.plan_area.content = w.notice(
-                "Your personal study plan is ready. You can see it on the Home screen.",
-                "Tu plan de estudio personal está listo. Lo puedes ver en la pantalla de inicio.",
+                "Your development plan is ready. You can review it on the dashboard.",
+                "Tu plan de desarrollo está listo. Puedes revisarlo en el panel principal.",
                 "ok",
             )
             self.update()

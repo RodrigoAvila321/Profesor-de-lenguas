@@ -6,8 +6,9 @@ import flet as ft
 
 from ... import content
 from ... import levels as lv
-from ...config import cache_dir
+from ...config import TOPICS, cache_dir
 from ...services import news, speech
+from .. import theme as th
 from .. import widgets as w
 from .base import BaseView
 
@@ -17,7 +18,8 @@ class ListeningView(BaseView):
 
     def prepare(self, **kwargs) -> None:
         if not self._built:
-            self.mode = "news"
+            self.mode = "meetings"
+            self.topic = (self.settings.focus_topics or list(TOPICS))[0]
             self.lesson: dict | None = None
             self.list_area = ft.Container()
         super().prepare(**kwargs)
@@ -30,15 +32,17 @@ class ListeningView(BaseView):
         selector = ft.SegmentedButton(
             selected=[self.mode],
             segments=[
-                ft.Segment(value="news", label=ft.Text("Today's news"), icon=ft.Icon(ft.Icons.NEWSPAPER_ROUNDED)),
-                ft.Segment(value="library", label=ft.Text("Library"), icon=ft.Icon(ft.Icons.LOCAL_LIBRARY_ROUNDED)),
-                ft.Segment(value="radio", label=ft.Text("Real radio"), icon=ft.Icon(ft.Icons.RADIO_ROUNDED)),
+                ft.Segment(value="meetings", label=ft.Text("Meetings")),
+                ft.Segment(value="news", label=ft.Text("News")),
+                ft.Segment(value="library", label=ft.Text("Library")),
+                ft.Segment(value="radio", label=ft.Text("Radio")),
             ],
             on_change=self._on_mode,
+            show_selected_icon=False,
         )
         self.set(
             [
-                w.header("Listening", f"Listen, then tell me if you understood. Your level: {self.level}.", f"Escucha y luego dime si entendiste. Tu nivel: {self.level}.", "listening"),
+                w.header("Listening", f"Business reports and meeting simulations. Assess your comprehension after each one. Current level: {self.level}.", f"Reportajes de negocios y simulaciones de reuniones. Evalúa tu comprensión después de cada uno. Nivel actual: {self.level}.", "listening"),
                 selector,
                 self.list_area,
             ]
@@ -46,20 +50,20 @@ class ListeningView(BaseView):
         self._fill_list()
 
     def _on_mode(self, e) -> None:
-        self.mode = next(iter(e.control.selected), "news")
+        self.mode = next(iter(e.control.selected), "meetings")
         self._fill_list()
         self.update()
 
     def _fill_list(self) -> None:
         if self.mode == "library":
-            rows = [w.bilingual("Short recordings for each level. They include transcript and translation.", "Grabaciones cortas para cada nivel. Incluyen transcripción y traducción.", size=13)]
+            rows = [w.bilingual("Business recordings for each level, with transcript and translation. Available offline.", "Grabaciones de negocios para cada nivel, con transcripción y traducción. Disponibles sin conexión.", size=13, color=w.MUTED)]
             for t in content.library(self.level):
                 rows.append(
                     w.card(
                         ft.Row(
                             [
-                                ft.Icon(ft.Icons.HEADPHONES_ROUNDED, color=w.SKILL_COLORS["listening"]),
-                                ft.Text(t["title"], weight=ft.FontWeight.BOLD, expand=True),
+                                ft.Icon(ft.Icons.HEADSET_OUTLINED, color=w.SKILL_COLORS["listening"]),
+                                ft.Column([ft.Text(t["title"], weight=ft.FontWeight.W_600), w.tag(TOPICS.get(t.get("topic", ""), ("Business",))[0], w.SKILL_COLORS["listening"])], spacing=4, expand=True),
                                 w.level_chip(t["level"], small=True),
                             ],
                             spacing=12,
@@ -68,6 +72,33 @@ class ListeningView(BaseView):
                     )
                 )
             self.list_area.content = ft.Column(rows, spacing=8)
+        elif self.mode == "meetings":
+            chips = [
+                ft.Chip(
+                    label=ft.Text(TOPICS[k][0]),
+                    selected=self.topic == k,
+                    on_select=lambda _, k=k: self._pick_topic(k),
+                    show_checkmark=False,
+                    selected_color=ft.Colors.PRIMARY_CONTAINER,
+                )
+                for k in TOPICS
+            ]
+            body: list[ft.Control] = [
+                w.section_title("Meeting simulations", ft.Icons.GROUPS_OUTLINED),
+                w.bilingual(
+                    "A realistic workplace conversation between two colleagues, generated for your role and level and read by two different voices. Typical meeting language: agreeing, disagreeing politely, clarifying and agreeing next steps.",
+                    "Una conversación laboral realista entre dos colegas, generada para tu cargo y nivel, leída por dos voces distintas. Lenguaje típico de reuniones: acordar, discrepar con cortesía, aclarar y acordar próximos pasos.",
+                    size=14,
+                    color=w.MUTED,
+                ),
+                w.overline("Topic"),
+                ft.Row(chips, wrap=True, spacing=8, run_spacing=8),
+            ]
+            if self.tutor.available:
+                body.append(ft.Row([ft.FilledButton("Generate meeting", icon=ft.Icons.PLAY_ARROW_ROUNDED, on_click=lambda _: self.page.run_task(self._open_meeting))]))
+            else:
+                body.append(self.need_ai_notice())
+            self.list_area.content = w.card(ft.Column(body, spacing=12), padding=20)
         elif self.mode == "radio":
             self.list_area.content = w.card(
                 ft.Column(
@@ -86,9 +117,10 @@ class ListeningView(BaseView):
         else:
             rows: list[ft.Control] = [
                 w.bilingual(
-                    "Pick a headline and the AI tutor turns it into a short radio report at your level, read by a natural voice.",
-                    "Elige un titular y el tutor de IA lo convierte en un reportaje corto a tu nivel, leído por una voz natural.",
+                    "Select a business headline and the AI coach turns it into a short news report at your level, read by a natural voice.",
+                    "Selecciona un titular de negocios y el coach de IA lo convierte en un breve reportaje a tu nivel, leído por una voz natural.",
                     size=13,
+                    color=w.MUTED,
                 )
             ]
             if not self.tutor.available:
@@ -96,11 +128,11 @@ class ListeningView(BaseView):
             elif not self.app.news_cache:
                 rows.append(ft.FilledTonalButton("Load today's headlines", icon=ft.Icons.REFRESH_ROUNDED, on_click=self._load_news))
             else:
-                rows.append(ft.FilledButton("Surprise me", icon=ft.Icons.SHUFFLE_ROUNDED, on_click=lambda _: self.page.run_task(self._open_news, random.choice(self.app.news_cache[:20]))))
+                rows.append(ft.OutlinedButton("Random headline", icon=ft.Icons.SHUFFLE_ROUNDED, on_click=lambda _: self.page.run_task(self._open_news, random.choice(self.app.news_cache[:20]))))
                 for item in self.app.news_cache[:15]:
                     rows.append(
                         w.card(
-                            ft.Column([ft.Text(item.title, weight=ft.FontWeight.BOLD), ft.Text(item.source, size=12, color=w.SKILL_COLORS["listening"])], spacing=2),
+                            ft.Column([ft.Text(item.title, weight=ft.FontWeight.W_600), ft.Text(item.source, size=12, color=w.MUTED)], spacing=2),
                             padding=12,
                             on_click=lambda _, it=item: self.page.run_task(self._open_news, it),
                         )
@@ -122,7 +154,7 @@ class ListeningView(BaseView):
     async def _open_library(self, t: dict) -> None:
         self.lesson = {
             "title": t["title"],
-            "source": "Profesor library",
+            "source": "Profesor Library",
             "level": t["level"],
             "script": " ".join(t["paragraphs"]),
             "translation_es": " ".join(t["translation_es"]),
@@ -150,6 +182,41 @@ class ListeningView(BaseView):
             "script": script.get("script", ""),
             "translation_es": script.get("translation_es", ""),
             "questions": script.get("questions", []),
+            "radio": False,
+        }
+        self._new_lesson_state()
+        self.refresh()
+
+    def _pick_topic(self, key: str) -> None:
+        self.topic = key
+        self._fill_list()
+        self.update()
+
+    async def _open_meeting(self) -> None:
+        topic = TOPICS[self.topic][0]
+        self.list_area.content = w.card(w.loading(f"Preparing a {self.level} meeting simulation: {topic}..."))
+        self.update()
+        try:
+            d = await self.run_blocking(self.tutor.meeting_dialogue, self.level, topic)
+        except Exception as e:  # noqa: BLE001
+            self._fill_list()
+            self.update()
+            self.toast(str(e), error=True)
+            return
+        names = {sp.get("id"): sp for sp in d.get("speakers", [])}
+        lines = [ln for ln in d.get("lines", []) if ln.get("text")]
+        self.lesson = {
+            "title": d.get("title") or topic,
+            "source": f"Meeting simulation · {topic}",
+            "level": self.level,
+            "context": d.get("context", ""),
+            "context_es": d.get("context_es", ""),
+            "speakers": names,
+            "lines": lines,
+            "script": " ".join(f"{names.get(ln['speaker'], {}).get('name', ln['speaker'])}: {ln['text']}" for ln in lines),
+            "translation_es": "",
+            "key_phrases": d.get("key_phrases", []),
+            "questions": d.get("questions", []),
             "radio": False,
         }
         self._new_lesson_state()
@@ -202,9 +269,31 @@ class ListeningView(BaseView):
         player = w.card(
             ft.Column(
                 [
-                    ft.Row([ft.Icon(ft.Icons.GRAPHIC_EQ_ROUNDED, color=w.SKILL_COLORS["listening"], size=36), ft.Column([ft.Text(L["title"], size=18, weight=ft.FontWeight.BOLD), ft.Text(L["source"], size=12, color=ft.Colors.ON_SURFACE_VARIANT)], expand=True, spacing=2), w.level_chip(L["level"], small=True)]),
+                    ft.Row(
+                        [
+                            ft.Container(ft.Icon(ft.Icons.GROUPS_OUTLINED if L.get("lines") else ft.Icons.GRAPHIC_EQ_ROUNDED, color=w.SKILL_COLORS["listening"], size=26), bgcolor=ft.Colors.with_opacity(0.10, w.SKILL_COLORS["listening"]), border_radius=10, padding=10),
+                            ft.Column([ft.Text(L["title"], size=18, weight=ft.FontWeight.W_700), ft.Text(L["source"], size=12, color=w.MUTED)], expand=True, spacing=2),
+                            w.level_chip(L["level"], small=True),
+                        ],
+                        spacing=12,
+                    ),
+                    *(
+                        [
+                            w.bilingual(L["context"], L.get("context_es", ""), size=14, color=w.MUTED),
+                            ft.Row(
+                                [
+                                    ft.Row([ft.Container(width=10, height=10, bgcolor=th.NAVY if sid == "A" else w.SKILL_COLORS["listening"], border_radius=2), ft.Text(f"{sp.get('name', sid)}, {sp.get('role', '')}".strip(", "), size=13)], spacing=6, tight=True)
+                                    for sid, sp in L["speakers"].items()
+                                ],
+                                wrap=True,
+                                spacing=18,
+                            ),
+                        ]
+                        if L.get("lines")
+                        else []
+                    ),
                     ft.Row(play_row, wrap=True),
-                    w.bilingual("Tip: listen at least twice before checking the transcript.", "Consejo: escucha al menos dos veces antes de mirar la transcripción.", size=13, italic=True),
+                    w.bilingual("Listen at least twice before reviewing the transcript.", "Escucha al menos dos veces antes de revisar la transcripción.", size=13, color=w.MUTED),
                 ],
                 spacing=12,
             ),
@@ -217,12 +306,12 @@ class ListeningView(BaseView):
                 w.card(
                     ft.Column(
                         [
-                            w.bilingual("Did you understand the audio?", "¿Entendiste el audio?", size=16, weight=ft.FontWeight.W_500),
+                            w.bilingual("How much of the audio did you understand?", "¿Cuánto del audio entendiste?", size=16, weight=ft.FontWeight.W_500),
                             ft.Row(
                                 [
-                                    ft.OutlinedButton("Yes, I understood", icon=ft.Icon(ft.Icons.THUMB_UP_ROUNDED, color=ft.Colors.GREEN), on_click=lambda _: self.page.run_task(self._assess, "understood")),
-                                    ft.OutlinedButton("More or less", icon=ft.Icon(ft.Icons.THUMBS_UP_DOWN_ROUNDED, color=ft.Colors.AMBER), on_click=lambda _: self.page.run_task(self._assess, "partly")),
-                                    ft.OutlinedButton("No, it was hard", icon=ft.Icon(ft.Icons.THUMB_DOWN_ROUNDED, color=ft.Colors.RED), on_click=lambda _: self.page.run_task(self._assess, "not_understood")),
+                                    ft.OutlinedButton("Fully", icon=ft.Icon(ft.Icons.CHECK_CIRCLE_OUTLINE_ROUNDED, color=th.SUCCESS), on_click=lambda _: self.page.run_task(self._assess, "understood")),
+                                    ft.OutlinedButton("Partially", icon=ft.Icon(ft.Icons.REMOVE_CIRCLE_OUTLINE_ROUNDED, color=th.WARNING), on_click=lambda _: self.page.run_task(self._assess, "partly")),
+                                    ft.OutlinedButton("Not really", icon=ft.Icon(ft.Icons.HIGHLIGHT_OFF_ROUNDED, color=th.DANGER), on_click=lambda _: self.page.run_task(self._assess, "not_understood")),
                                 ],
                                 wrap=True,
                             ),
@@ -253,6 +342,25 @@ class ListeningView(BaseView):
                     return w.card(ft.Column([w.bilingual("Need the transcript? The app can transcribe the bulletin for you.", "¿Necesitas la transcripción? La app puede transcribir el boletín por ti.", size=14), ft.FilledTonalButton("Transcribe and explain", icon=ft.Icons.SUBTITLES_ROUNDED, on_click=lambda _: self.page.run_task(self._transcribe_radio))], spacing=8))
                 return self.need_stt_notice()
             return ft.Container()
+        if L.get("lines"):
+            rows: list[ft.Control] = [w.section_title("Transcript", ft.Icons.SUBJECT_ROUNDED)]
+            for ln in L["lines"]:
+                sp = L["speakers"].get(ln["speaker"], {})
+                color = th.NAVY if ln["speaker"] == "A" else w.SKILL_COLORS["listening"]
+                rows.append(
+                    ft.Container(
+                        ft.Column(
+                            [
+                                ft.Text(f"{sp.get('name', ln['speaker'])} · {sp.get('role', '')}".strip(" ·"), size=12, weight=ft.FontWeight.W_700, color=color),
+                                w.bilingual(ln["text"], ln.get("translation_es", ""), size=15),
+                            ],
+                            spacing=2,
+                        ),
+                        padding=ft.Padding.only(left=12, top=4, bottom=4),
+                        border=ft.Border.only(left=ft.BorderSide(3, color)),
+                    )
+                )
+            return w.card(ft.Column(rows, spacing=10))
         return w.card(
             ft.Column(
                 [w.section_title("Transcript", ft.Icons.SUBJECT_ROUNDED), w.bilingual(L["script"], L.get("translation_es") or None, size=16)],
@@ -262,9 +370,13 @@ class ListeningView(BaseView):
 
     def _explanation_card(self) -> ft.Control:
         ex = self.explanation
-        parts: list[ft.Control] = [w.section_title("What it meant", ft.Icons.LIGHTBULB_ROUNDED), w.bilingual(ex.get("simple_explanation", ""), ex.get("simple_explanation_es", ""), size=16)]
+        if ex.get("simple_explanation"):
+            parts: list[ft.Control] = [w.section_title("What it meant", ft.Icons.LIGHTBULB_OUTLINE_ROUNDED), w.bilingual(ex["simple_explanation"], ex.get("simple_explanation_es", ""), size=16)]
+        else:
+            parts = [w.section_title("Key meeting language", ft.Icons.LIGHTBULB_OUTLINE_ROUNDED)]
         if ex.get("key_phrases"):
-            parts.append(ft.Text("Key phrases", weight=ft.FontWeight.W_600))
+            if ex.get("simple_explanation"):
+                parts.append(ft.Text("Key phrases", weight=ft.FontWeight.W_600))
             for k in ex["key_phrases"]:
                 parts.append(
                     ft.Row(
@@ -303,6 +415,15 @@ class ListeningView(BaseView):
                 await self.app.player.play(L["audio"])
             except Exception as e:  # noqa: BLE001
                 self.toast(f"Audio error: {e}", error=True)
+        elif L.get("lines"):
+            try:
+                genders = (L["speakers"].get("A", {}).get("gender"), L["speakers"].get("B", {}).get("gender"))
+                data = await speech.synthesize_dialogue(self.settings, [(ln["speaker"], ln["text"]) for ln in L["lines"]], slow=slow, genders=genders)
+                await self.app.player.play(data)
+            except speech.SpeechError as e:
+                self.toast(str(e), error=True)
+            except Exception as e:  # noqa: BLE001
+                self.toast(f"Audio error: {e}", error=True)
         else:
             await self.play_text(L["script"], slow=slow)
 
@@ -320,12 +441,21 @@ class ListeningView(BaseView):
 
     async def _explain(self) -> None:
         L = self.lesson
+        if L.get("lines"):
+            self.explanation = {
+                "simple_explanation": "",
+                "simple_explanation_es": "",
+                "key_phrases": L.get("key_phrases", []),
+                "sentences": [],
+            }
+            self.refresh()
+            return
         if not L["script"]:
             return  # radio without transcript: the transcript card offers transcription
         if not self.tutor.available:
             self.help_area.content = w.notice(
-                "Read the transcript and the translation below. With the AI tutor (Settings) you also get a simple explanation of each sentence.",
-                "Lee la transcripción y la traducción abajo. Con el tutor de IA (Ajustes) también recibes una explicación simple de cada oración.",
+                "Review the transcript and translation below. With the AI coach (Settings) you also receive a plain-English explanation of each sentence.",
+                "Revisa la transcripción y la traducción a continuación. Con el coach de IA (Ajustes) también recibes una explicación simple de cada oración.",
                 "info",
             )
             self.help_area.visible = True
@@ -335,7 +465,7 @@ class ListeningView(BaseView):
         async def go():
             return await self.run_blocking(self.tutor.explain_listening, self.level, L["script"], self.answer or "partly")
 
-        result = await self.guarded(self.help_area, "Your teacher is preparing an explanation...", go)
+        result = await self.guarded(self.help_area, "Your coach is preparing an explanation...", go)
         if result:
             self.explanation = result
             self.refresh()

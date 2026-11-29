@@ -4,16 +4,18 @@ import flet as ft
 
 from ... import content
 from ... import levels as lv
+from .. import theme as th
 from .. import widgets as w
 from .base import BaseView
 
 ERROR_COLORS = {
-    "grammar": ft.Colors.RED,
-    "spelling": ft.Colors.PINK,
-    "vocabulary": ft.Colors.PURPLE,
-    "punctuation": ft.Colors.BLUE_GREY,
-    "word_order": ft.Colors.ORANGE,
-    "style": ft.Colors.TEAL,
+    "grammar": th.DANGER,
+    "spelling": "#9F1239",
+    "vocabulary": "#1E4E8C",
+    "punctuation": "#475569",
+    "word_order": th.WARNING,
+    "style": "#0F766E",
+    "tone": th.NAVY,
 }
 
 
@@ -50,7 +52,7 @@ class WritingView(BaseView):
         )
         self.status_area = ft.Container(visible=False)
         controls: list[ft.Control] = [
-            w.header("Writing", f"Write, and I'll show you what to fix and how to sound richer. Your level: {self.level}.", f"Escribe y te mostraré qué corregir y cómo enriquecer tu vocabulario. Tu nivel: {self.level}.", "writing"),
+            w.header("Writing", f"Draft professional documents and receive detailed feedback on accuracy, tone and vocabulary. Current level: {self.level}.", f"Redacta documentos profesionales y recibe retroalimentación detallada sobre precisión, tono y vocabulario. Nivel actual: {self.level}.", "writing"),
             w.card(
                 ft.Column(
                     [
@@ -63,7 +65,7 @@ class WritingView(BaseView):
                                 self.counter,
                                 ft.Container(expand=True),
                                 ft.IconButton(ft.Icons.DELETE_SWEEP_ROUNDED, tooltip="Clear", on_click=self._clear),
-                                ft.FilledButton("Check my writing", icon=ft.Icons.SPELLCHECK_ROUNDED, on_click=self._check, disabled=not self.tutor.available),
+                                ft.FilledButton("Submit for review", icon=ft.Icons.SPELLCHECK_ROUNDED, on_click=self._check, disabled=not self.tutor.available),
                             ],
                         ),
                     ],
@@ -109,7 +111,7 @@ class WritingView(BaseView):
         async def go():
             return await self.run_blocking(self.tutor.evaluate_writing, task["task"], text, self.level)
 
-        fb = await self.guarded(self.status_area, "Your teacher is correcting your text...", go)
+        fb = await self.guarded(self.status_area, "Your coach is reviewing your document...", go)
         if not fb:
             return
         self.feedback = fb
@@ -121,7 +123,7 @@ class WritingView(BaseView):
     # ---------------------------------------------------------------- results
     def _feedback_cards(self, fb: dict) -> list[ft.Control]:
         score = fb.get("score", 0)
-        color = ft.Colors.GREEN if score >= 80 else (ft.Colors.AMBER_800 if score >= 55 else ft.Colors.RED)
+        color = th.SUCCESS if score >= 80 else (th.WARNING if score >= 55 else th.DANGER)
         summary = w.card(
             ft.Column(
                 [
@@ -139,7 +141,7 @@ class WritingView(BaseView):
                     w.bilingual(fb.get("overall_comment", ""), fb.get("overall_comment_es", "")),
                     *(
                         [ft.Text("What you did well", weight=ft.FontWeight.W_600)]
-                        + [ft.Row([ft.Icon(ft.Icons.CHECK_ROUNDED, color=ft.Colors.GREEN, size=18), ft.Text(s, expand=True)]) for s in fb.get("strengths", [])]
+                        + [ft.Row([ft.Icon(ft.Icons.CHECK_ROUNDED, color=th.SUCCESS, size=18), ft.Text(s, expand=True)]) for s in fb.get("strengths", [])]
                         if fb.get("strengths")
                         else []
                     ),
@@ -165,7 +167,21 @@ class WritingView(BaseView):
             ),
             padding=20,
         )
-        cards = [summary, corrected]
+        cards = [summary]
+        if fb.get("register_feedback"):
+            cards.append(
+                w.card(
+                    ft.Column(
+                        [
+                            w.section_title("Professional tone", ft.Icons.BUSINESS_CENTER_OUTLINED),
+                            w.bilingual(fb["register_feedback"], fb.get("register_feedback_es", ""), size=15),
+                        ],
+                        spacing=8,
+                    ),
+                    padding=20,
+                )
+            )
+        cards.append(corrected)
 
         errors = fb.get("errors", [])
         if errors:
@@ -179,7 +195,7 @@ class WritingView(BaseView):
                                 w.correction(
                                     e.get("original", ""),
                                     e.get("correction", ""),
-                                    leading=ft.Container(ft.Text(kind.replace("_", " "), size=11, color=ft.Colors.WHITE), bgcolor=ERROR_COLORS.get(kind, ft.Colors.GREY), border_radius=20, padding=ft.Padding.symmetric(horizontal=8, vertical=2)),
+                                    leading=w.tag(kind.replace("_", " "), ERROR_COLORS.get(kind, th.NAVY)),
                                 ),
                                 w.bilingual(e.get("explanation", ""), e.get("explanation_es", ""), size=14),
                             ],

@@ -11,14 +11,14 @@ from dataclasses import dataclass, field
 from datetime import datetime
 
 SOURCES = {
-    "bbc_world": ("BBC News - World", "https://feeds.bbci.co.uk/news/world/rss.xml"),
-    "bbc_science": ("BBC News - Science", "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml"),
+    "bbc_business": ("BBC News - Business", "https://feeds.bbci.co.uk/news/business/rss.xml"),
+    "guardian_business": ("The Guardian - Business", "https://www.theguardian.com/uk/business/rss"),
+    "npr_business": ("NPR - Business", "https://feeds.npr.org/1006/rss.xml"),
+    "mining": ("MINING.COM - Industry", "https://www.mining.com/feed/"),
     "bbc_tech": ("BBC News - Technology", "https://feeds.bbci.co.uk/news/technology/rss.xml"),
-    "npr": ("NPR News", "https://feeds.npr.org/1001/rss.xml"),
-    "guardian": ("The Guardian - World", "https://www.theguardian.com/world/rss"),
+    "bbc_world": ("BBC News - World", "https://feeds.bbci.co.uk/news/world/rss.xml"),
     "un": ("UN News", "https://news.un.org/feed/subscribe/en/news/all/rss.xml"),
-    "nasa": ("NASA News", "https://www.nasa.gov/news-release/feed/"),
-    "govuk": ("GOV.UK News", "https://www.gov.uk/search/news-and-communications.atom"),
+    "govuk": ("GOV.UK - Business and industry", "https://www.gov.uk/search/news-and-communications.atom?topic=%2Fbusiness-and-industry"),
 }
 
 # Real radio bulletin (advanced listening): NPR News Now, updated every hour.

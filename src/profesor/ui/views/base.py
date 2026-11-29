@@ -96,8 +96,8 @@ class BaseView:
 
     def need_ai_notice(self) -> ft.Control:
         return w.notice(
-            "This feature uses the AI tutor. Add your Anthropic API key in Settings.",
-            "Esta función usa el tutor de IA. Agrega tu clave de API de Anthropic en Ajustes.",
+            "This feature uses the AI coach. Add your Anthropic API key in Settings.",
+            "Esta función usa el coach de IA. Agrega tu clave de API de Anthropic en Ajustes.",
             "warn",
             ft.TextButton("Open Settings", icon=ft.Icons.SETTINGS, on_click=lambda _: self.page.run_task(self.app.go, "settings")),
         )

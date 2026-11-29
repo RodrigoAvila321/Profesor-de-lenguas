@@ -1,4 +1,4 @@
-"""Reusable UI pieces: bilingual text with a "Ver traducción" button, cards, quiz, audio player."""
+"""Reusable UI pieces in the corporate style: bilingual text, cards, KPI tiles, quiz, audio player."""
 
 from __future__ import annotations
 
@@ -8,35 +8,21 @@ from typing import Awaitable, Callable
 import flet as ft
 
 from .. import levels as lv
+from . import theme as th
 
-SKILL_COLORS = {
-    "reading": ft.Colors.BLUE,
-    "listening": ft.Colors.PURPLE,
-    "speaking": ft.Colors.ORANGE,
-    "writing": ft.Colors.GREEN,
-    "vocabulary": ft.Colors.TEAL,
-    "grammar": ft.Colors.INDIGO,
-    "placement": ft.Colors.PINK,
-}
+SKILL_COLORS = th.SKILL_COLORS
 
 SKILL_ICONS = {
-    "reading": ft.Icons.MENU_BOOK_ROUNDED,
-    "listening": ft.Icons.HEADPHONES_ROUNDED,
-    "speaking": ft.Icons.RECORD_VOICE_OVER_ROUNDED,
-    "writing": ft.Icons.EDIT_NOTE_ROUNDED,
-    "vocabulary": ft.Icons.STYLE_ROUNDED,
-    "grammar": ft.Icons.RULE_ROUNDED,
-    "placement": ft.Icons.FLAG_ROUNDED,
+    "reading": ft.Icons.ARTICLE_OUTLINED,
+    "listening": ft.Icons.HEADSET_OUTLINED,
+    "speaking": ft.Icons.RECORD_VOICE_OVER_OUTLINED,
+    "writing": ft.Icons.EDIT_DOCUMENT,
+    "vocabulary": ft.Icons.TRANSLATE_ROUNDED,
+    "grammar": ft.Icons.TUNE_ROUNDED,
+    "placement": ft.Icons.ASSESSMENT_OUTLINED,
 }
 
-LEVEL_COLORS = {
-    "A1": ft.Colors.LIGHT_GREEN,
-    "A2": ft.Colors.GREEN,
-    "B1": ft.Colors.AMBER,
-    "B2": ft.Colors.ORANGE,
-    "C1": ft.Colors.DEEP_ORANGE,
-    "C2": ft.Colors.RED,
-}
+MUTED = ft.Colors.ON_SURFACE_VARIANT
 
 
 def bilingual(
@@ -53,21 +39,23 @@ def bilingual(
     if not es or es.strip() == en.strip():
         return main
     trans = ft.Container(
-        content=ft.Text(es, size=(size - 1) if size else None, italic=True, selectable=selectable, color=ft.Colors.ON_SURFACE_VARIANT),
+        content=ft.Text(es, size=(size - 1) if size else None, italic=True, selectable=selectable, color=MUTED),
         visible=False,
         padding=ft.Padding.only(left=10),
-        border=ft.Border.only(left=ft.BorderSide(3, ft.Colors.PRIMARY)),
+        border=ft.Border.only(left=ft.BorderSide(2, th.ACCENT)),
     )
     btn = ft.TextButton(
         "Ver traducción",
         icon=ft.Icons.TRANSLATE_ROUNDED,
         style=ft.ButtonStyle(
-            padding=ft.Padding.symmetric(horizontal=6, vertical=0),
-            text_style=ft.TextStyle(size=12),
-            icon_size=15,
+            padding=ft.Padding.symmetric(horizontal=4, vertical=0),
+            text_style=ft.TextStyle(size=12, weight=ft.FontWeight.W_500),
+            icon_size=14,
+            color=th.ACCENT,
             visual_density=ft.VisualDensity.COMPACT,
+            shape=ft.RoundedRectangleBorder(radius=4),
         ),
-        height=26,
+        height=24,
     )
 
     def toggle(_):
@@ -81,83 +69,127 @@ def bilingual(
 
 
 def level_chip(level: str, small: bool = False) -> ft.Control:
-    color = LEVEL_COLORS.get(level, ft.Colors.GREY)
+    """Neutral, consistent level badge."""
     return ft.Container(
-        content=ft.Text(level, weight=ft.FontWeight.BOLD, size=11 if small else 13, color=ft.Colors.WHITE),
-        bgcolor=color,
-        border_radius=20,
-        padding=ft.Padding.symmetric(horizontal=8 if small else 12, vertical=2 if small else 4),
+        content=ft.Text(level, weight=ft.FontWeight.W_700, size=11 if small else 13, color=ft.Colors.PRIMARY),
+        bgcolor=ft.Colors.PRIMARY_CONTAINER,
+        border_radius=4,
+        padding=ft.Padding.symmetric(horizontal=7 if small else 10, vertical=2 if small else 4),
     )
 
 
+def tag(text: str, color: str) -> ft.Control:
+    return ft.Container(
+        content=ft.Text(text.upper(), size=10, weight=ft.FontWeight.W_700, color=color, style=ft.TextStyle(letter_spacing=0.6)),
+        bgcolor=ft.Colors.with_opacity(0.10, color),
+        border_radius=4,
+        padding=ft.Padding.symmetric(horizontal=7, vertical=3),
+    )
+
+
+def overline(text: str, color=None) -> ft.Control:
+    return ft.Text(text.upper(), size=11, weight=ft.FontWeight.W_700, color=color or MUTED, style=ft.TextStyle(letter_spacing=1.1))
+
+
 def header(title: str, subtitle_en: str, subtitle_es: str, skill: str) -> ft.Control:
-    color = SKILL_COLORS.get(skill, ft.Colors.PRIMARY)
+    color = SKILL_COLORS.get(skill, th.NAVY)
     return ft.Container(
         content=ft.Row(
             [
                 ft.Container(
-                    content=ft.Icon(SKILL_ICONS.get(skill, ft.Icons.SCHOOL), color=ft.Colors.WHITE, size=30),
-                    bgcolor=color,
-                    border_radius=16,
+                    content=ft.Icon(SKILL_ICONS.get(skill, ft.Icons.SCHOOL_OUTLINED), color=color, size=26),
+                    bgcolor=ft.Colors.with_opacity(0.10, color),
+                    border_radius=10,
                     padding=12,
                 ),
                 ft.Column(
-                    [ft.Text(title, size=24, weight=ft.FontWeight.BOLD), bilingual(subtitle_en, subtitle_es, size=14, selectable=False)],
-                    spacing=0,
+                    [
+                        ft.Text(title, size=26, weight=ft.FontWeight.W_700, color=ft.Colors.ON_SURFACE),
+                        bilingual(subtitle_en, subtitle_es, size=14, selectable=False, color=MUTED),
+                    ],
+                    spacing=2,
                     expand=True,
                     tight=True,
                 ),
             ],
-            spacing=14,
+            spacing=16,
             vertical_alignment=ft.CrossAxisAlignment.START,
         ),
-        padding=ft.Padding.only(bottom=8),
+        padding=ft.Padding.only(bottom=6),
     )
 
 
-def card(content: ft.Control, padding: int = 16, color=None, on_click=None) -> ft.Control:
-    return ft.Card(
-        content=ft.Container(content=content, padding=padding, on_click=on_click, border_radius=12),
-        bgcolor=color,
-        elevation=1,
+def card(content: ft.Control, padding: int = 18, color=None, on_click=None) -> ft.Control:
+    return ft.Container(
+        content=content,
+        padding=padding,
+        bgcolor=color or ft.Colors.SURFACE_CONTAINER_LOWEST,
+        border=ft.Border.all(1, ft.Colors.OUTLINE_VARIANT),
+        border_radius=10,
+        on_click=on_click,
+        ink=on_click is not None,
+    )
+
+
+def kpi_tile(label: str, value: str, caption: str = "", icon=None, on_dark: bool = False) -> ft.Control:
+    fg = ft.Colors.WHITE if on_dark else ft.Colors.ON_SURFACE
+    muted = ft.Colors.with_opacity(0.75, ft.Colors.WHITE) if on_dark else MUTED
+    head = [ft.Text(label.upper(), size=11, weight=ft.FontWeight.W_600, color=muted, style=ft.TextStyle(letter_spacing=0.9))]
+    if icon:
+        head.insert(0, ft.Icon(icon, size=14, color=muted))
+    return ft.Container(
+        content=ft.Column(
+            [
+                ft.Row(head, spacing=6),
+                ft.Text(value, size=26, weight=ft.FontWeight.W_700, color=fg),
+                ft.Text(caption, size=12, color=muted) if caption else ft.Container(height=0),
+            ],
+            spacing=4,
+            tight=True,
+        ),
+        padding=ft.Padding.symmetric(horizontal=16, vertical=14),
+        bgcolor=ft.Colors.with_opacity(0.08, ft.Colors.WHITE) if on_dark else ft.Colors.SURFACE_CONTAINER_LOWEST,
+        border=ft.Border.all(1, ft.Colors.with_opacity(0.14, ft.Colors.WHITE) if on_dark else ft.Colors.OUTLINE_VARIANT),
+        border_radius=8,
     )
 
 
 def loading(text: str = "Working on it...") -> ft.Control:
-    return ft.Row([ft.ProgressRing(width=22, height=22, stroke_width=3), ft.Text(text, italic=True)], spacing=12)
+    return ft.Row([ft.ProgressRing(width=20, height=20, stroke_width=2.5), ft.Text(text, color=MUTED)], spacing=12)
 
 
 def notice(text_en: str, text_es: str = "", kind: str = "info", action: ft.Control | None = None) -> ft.Control:
     colors = {
-        "info": (ft.Colors.BLUE_50, ft.Colors.BLUE_700, ft.Icons.INFO_OUTLINE_ROUNDED),
-        "warn": (ft.Colors.AMBER_50, ft.Colors.AMBER_900, ft.Icons.WARNING_AMBER_ROUNDED),
-        "error": (ft.Colors.RED_50, ft.Colors.RED_700, ft.Icons.ERROR_OUTLINE_ROUNDED),
-        "ok": (ft.Colors.GREEN_50, ft.Colors.GREEN_800, ft.Icons.CHECK_CIRCLE_OUTLINE_ROUNDED),
+        "info": (th.INFO, ft.Icons.INFO_OUTLINE_ROUNDED),
+        "warn": (th.WARNING, ft.Icons.ERROR_OUTLINE_ROUNDED),
+        "error": (th.DANGER, ft.Icons.REPORT_GMAILERRORRED_OUTLINED),
+        "ok": (th.SUCCESS, ft.Icons.CHECK_CIRCLE_OUTLINE_ROUNDED),
     }
-    bg, fg, icon = colors.get(kind, colors["info"])
-    body = [bilingual(text_en, text_es, color=fg)]
+    color, icon = colors.get(kind, colors["info"])
+    body = [bilingual(text_en, text_es, size=14)]
     if action:
         body.append(action)
     return ft.Container(
-        content=ft.Row([ft.Icon(icon, color=fg), ft.Column(body, expand=True, tight=True, spacing=4)], vertical_alignment=ft.CrossAxisAlignment.START),
-        bgcolor=bg,
-        border_radius=12,
-        padding=12,
+        content=ft.Row([ft.Icon(icon, color=color, size=20), ft.Column(body, expand=True, tight=True, spacing=4)], vertical_alignment=ft.CrossAxisAlignment.START, spacing=12),
+        bgcolor=ft.Colors.with_opacity(0.06, color),
+        border=ft.Border.only(left=ft.BorderSide(3, color)),
+        border_radius=6,
+        padding=ft.Padding.symmetric(horizontal=14, vertical=12),
     )
 
 
 def section_title(text: str, icon=None) -> ft.Control:
-    row = [ft.Text(text, size=17, weight=ft.FontWeight.W_600)]
+    row = [ft.Text(text, size=16, weight=ft.FontWeight.W_700)]
     if icon:
-        row.insert(0, ft.Icon(icon, size=20, color=ft.Colors.PRIMARY))
+        row.insert(0, ft.Icon(icon, size=18, color=ft.Colors.PRIMARY))
     return ft.Row(row, spacing=8)
 
 
 def snack(page: ft.Page, message: str, error: bool = False) -> None:
     page.show_dialog(
         ft.SnackBar(
-            content=ft.Text(message),
-            bgcolor=ft.Colors.RED_700 if error else None,
+            content=ft.Text(message, color=ft.Colors.WHITE),
+            bgcolor=th.DANGER if error else th.NAVY,
             duration=ft.Duration(seconds=4),
         )
     )
@@ -166,10 +198,21 @@ def snack(page: ft.Page, message: str, error: bool = False) -> None:
 def level_up_message(info: dict, skill: str) -> str | None:
     name = lv.SKILL_NAMES[skill][0]
     if info.get("change", 0) > 0:
-        return f"🎉 Level up! Your {name} is now {info['level']}."
+        return f"Progress update: your {name} level is now {info['level']}."
     if info.get("change", 0) < 0:
-        return f"Your {name} level was adjusted to {info['level']} so the practice fits you better."
+        return f"Your {name} level has been adjusted to {info['level']} so that sessions match your current performance."
     return None
+
+
+def correction(original: str, fixed: str, size: int = 15, leading: ft.Control | None = None) -> ft.Control:
+    """`original` struck through, an arrow, then the corrected wording."""
+    items = [leading] if leading else []
+    items += [
+        ft.Text(original, size=size, color=th.DANGER, style=ft.TextStyle(decoration=ft.TextDecoration.LINE_THROUGH), selectable=True),
+        ft.Icon(ft.Icons.ARROW_FORWARD_ROUNDED, size=16, color=MUTED),
+        ft.Text(fixed, size=size, color=th.SUCCESS, weight=ft.FontWeight.W_600, selectable=True),
+    ]
+    return ft.Row(items, wrap=True, spacing=8, vertical_alignment=ft.CrossAxisAlignment.CENTER)
 
 
 class Quiz(ft.Column):
@@ -181,7 +224,7 @@ class Quiz(ft.Column):
         self.on_done = on_done
         self.groups: list[ft.RadioGroup] = []
         self.feedback: list[ft.Container] = []
-        self.result = ft.Text(size=16, weight=ft.FontWeight.BOLD)
+        self.result = ft.Text(size=15, weight=ft.FontWeight.W_700)
         self.check_btn = ft.FilledButton("Check answers", icon=ft.Icons.CHECK_ROUNDED, on_click=self._check)
         for i, q in enumerate(questions):
             group = ft.RadioGroup(
@@ -191,7 +234,7 @@ class Quiz(ft.Column):
             self.groups.append(group)
             self.feedback.append(fb)
             self.controls.append(
-                ft.Column([ft.Text(f"{i + 1}. {q['question']}", weight=ft.FontWeight.W_500), group, fb], spacing=4, tight=True)
+                ft.Column([ft.Text(f"{i + 1}. {q['question']}", weight=ft.FontWeight.W_600), group, fb], spacing=4, tight=True)
             )
         self.controls.append(ft.Row([self.check_btn, self.result], spacing=16, wrap=True))
 
@@ -203,7 +246,7 @@ class Quiz(ft.Column):
             correct += ok
             right = q["options"][q["answer_index"]] if 0 <= q["answer_index"] < len(q["options"]) else ""
             fb.content = notice(
-                ("Correct! " if ok else f"Not quite. The answer is: {right}. ") + q.get("explanation", ""),
+                ("Correct. " if ok else f"Not quite. The answer is: {right}. ") + q.get("explanation", ""),
                 q.get("explanation_es", ""),
                 "ok" if ok else "warn",
             )
@@ -246,14 +289,3 @@ class AudioPlayer:
             except Exception:  # noqa: BLE001
                 pass
             self._audio = None
-
-
-def correction(original: str, fixed: str, size: int = 15, leading: ft.Control | None = None) -> ft.Control:
-    """`original` struck through in red, an arrow, then the fix in green."""
-    items = [leading] if leading else []
-    items += [
-        ft.Text(original, size=size, color=ft.Colors.RED_700, style=ft.TextStyle(decoration=ft.TextDecoration.LINE_THROUGH), selectable=True),
-        ft.Icon(ft.Icons.ARROW_FORWARD_ROUNDED, size=16, color=ft.Colors.ON_SURFACE_VARIANT),
-        ft.Text(fixed, size=size, color=ft.Colors.GREEN_700, weight=ft.FontWeight.BOLD, selectable=True),
-    ]
-    return ft.Row(items, wrap=True, spacing=8, vertical_alignment=ft.CrossAxisAlignment.CENTER)

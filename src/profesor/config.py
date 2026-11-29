@@ -28,6 +28,14 @@ TTS_PROVIDERS = {
     "edge": "Microsoft Edge neural voices (free, no key)",
     "openai": "OpenAI TTS (needs OpenAI key)",
 }
+# Business topics the learner can prioritise (used to tailor AI content).
+TOPICS = {
+    "meetings": ("Meetings & presentations", "Reuniones y presentaciones"),
+    "negotiation": ("Emails & negotiation", "Correos y negociación"),
+    "finance": ("KPIs, finance & reporting", "KPIs, finanzas y reportes"),
+    "operations": ("Operations & industry", "Operaciones e industria"),
+}
+
 VOICES = {
     "en-US-AriaNeural": "US - Aria (female)",
     "en-US-GuyNeural": "US - Guy (male)",
@@ -62,8 +70,25 @@ class Settings:
     tts_provider: str = "edge"
     voice: str = "en-US-AriaNeural"
     openai_tts_voice: str = "alloy"
-    theme_mode: str = "system"  # system | light | dark
+    theme_mode: str = "light"  # system | light | dark
     enabled_sources: list[str] = field(default_factory=list)  # empty = all
+    # Professional profile (tailors AI content to the learner's job)
+    job_title: str = ""
+    industry: str = ""
+    focus_topics: list[str] = field(default_factory=lambda: list(TOPICS))
+    second_voice: str = "en-GB-RyanNeural"
+
+    @property
+    def profile_text(self) -> str:
+        """One-line description of the learner for AI prompts."""
+        parts = []
+        if self.job_title.strip():
+            parts.append(f"works as {self.job_title.strip()}")
+        if self.industry.strip():
+            parts.append(f"in the {self.industry.strip()} sector")
+        who = "The learner is a Spanish-speaking manager" + (" who " + " ".join(parts) if parts else "")
+        topics = [TOPICS[t][0] for t in self.focus_topics if t in TOPICS] or [v[0] for v in TOPICS.values()]
+        return f"{who}. Priority business topics: {', '.join(topics)}."
 
     @property
     def has_ai(self) -> bool:

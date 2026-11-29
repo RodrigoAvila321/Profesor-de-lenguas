@@ -9,6 +9,7 @@ from ... import content
 from ... import levels as lv
 from ...config import cache_dir
 from ...services import speech
+from .. import theme as th
 from .. import widgets as w
 from .base import BaseView
 
@@ -34,13 +35,14 @@ class SpeakingView(BaseView):
         selector = ft.SegmentedButton(
             selected=[self.mode],
             segments=[
-                ft.Segment(value="read", label=ft.Text("Read aloud"), icon=ft.Icon(ft.Icons.CHROME_READER_MODE_ROUNDED)),
-                ft.Segment(value="talk", label=ft.Text("Conversation"), icon=ft.Icon(ft.Icons.FORUM_ROUNDED)),
+                ft.Segment(value="read", label=ft.Text("Pronunciation"), icon=ft.Icon(ft.Icons.GRAPHIC_EQ_ROUNDED)),
+                ft.Segment(value="talk", label=ft.Text("Role-plays"), icon=ft.Icon(ft.Icons.FORUM_OUTLINED)),
             ],
             on_change=self._on_mode,
+            show_selected_icon=False,
         )
         controls: list[ft.Control] = [
-            w.header("Speaking", f"Speak and the AI corrects you. Your level: {self.level}.", f"Habla y la IA te corrige. Tu nivel: {self.level}.", "speaking"),
+            w.header("Speaking", f"Practise what you say at work and receive feedback from your AI coach. Current level: {self.level}.", f"Practica lo que dices en el trabajo y recibe retroalimentación de tu coach de IA. Nivel actual: {self.level}.", "speaking"),
             selector,
         ]
         if not self.settings.has_stt:
@@ -64,7 +66,7 @@ class SpeakingView(BaseView):
                 "Stop and check",
                 icon=ft.Icons.STOP_CIRCLE_ROUNDED,
                 on_click=self._toggle_record,
-                style=ft.ButtonStyle(bgcolor=ft.Colors.RED, color=ft.Colors.WHITE, padding=ft.Padding.symmetric(horizontal=22, vertical=16)),
+                style=ft.ButtonStyle(bgcolor=th.DANGER, color=ft.Colors.WHITE, padding=ft.Padding.symmetric(horizontal=22, vertical=16)),
             )
         if not self.settings.has_stt:
             return ft.FilledButton("Record", icon=ft.Icons.MIC_OFF_ROUNDED, disabled=True)
@@ -80,7 +82,7 @@ class SpeakingView(BaseView):
             sentence = self.sentences[self.sentence_idx % len(self.sentences)]
             body = [
                 ft.Row([ft.Text(f"Sentence {self.sentence_idx % len(self.sentences) + 1} of {len(self.sentences)}", color=ft.Colors.ON_SURFACE_VARIANT, expand=True), w.level_chip(self.level, small=True)]),
-                w.bilingual("Listen to the model, then press Record and read the sentence aloud.", "Escucha el modelo, luego presiona Record y lee la oración en voz alta.", size=14),
+                w.bilingual("Listen to the model, then press Record and read the sentence aloud with a confident, steady pace.", "Escucha el modelo, luego presiona Record y lee la oración en voz alta, con un ritmo seguro y constante.", size=14),
                 ft.Container(ft.Text(sentence, size=22, weight=ft.FontWeight.W_500, selectable=True), padding=ft.Padding.symmetric(vertical=10)),
                 ft.Row(
                     [
@@ -100,7 +102,7 @@ class SpeakingView(BaseView):
             ]
         else:
             body = [
-                ft.Row([ft.Text("Answer out loud (30-90 seconds)", color=ft.Colors.ON_SURFACE_VARIANT, expand=True), w.level_chip(self.level, small=True)]),
+                ft.Row([ft.Text("Respond out loud (30-90 seconds)", color=ft.Colors.ON_SURFACE_VARIANT, expand=True), w.level_chip(self.level, small=True)]),
                 w.bilingual(self.question["en"], self.question.get("es"), size=20, weight=ft.FontWeight.W_500),
                 ft.Row(
                     [
@@ -109,7 +111,7 @@ class SpeakingView(BaseView):
                     ],
                     wrap=True,
                 ),
-                ft.TextButton("Another question", icon=ft.Icons.SHUFFLE_ROUNDED, on_click=self._new_question),
+                ft.TextButton("Another scenario", icon=ft.Icons.SHUFFLE_ROUNDED, on_click=self._new_question),
             ]
             if not self.tutor.available:
                 body.append(self.need_ai_notice())
@@ -205,14 +207,14 @@ class SpeakingView(BaseView):
                 ft.TextSpan(
                     word + " ",
                     style=ft.TextStyle(
-                        color=ft.Colors.GREEN_700 if status == "ok" else ft.Colors.RED_700,
+                        color=th.SUCCESS if status == "ok" else th.DANGER,
                         weight=ft.FontWeight.BOLD,
                         decoration=None if status == "ok" else ft.TextDecoration.UNDERLINE,
                     ),
                 )
             )
         parts: list[ft.Control] = [
-            ft.Row([w.section_title("Your reading", ft.Icons.GRADING_ROUNDED), ft.Container(expand=True), ft.Text(f"{pct}% accurate", size=18, weight=ft.FontWeight.BOLD, color=ft.Colors.GREEN if pct >= 85 else (ft.Colors.AMBER_800 if pct >= 60 else ft.Colors.RED))]),
+            ft.Row([w.section_title("Your reading", ft.Icons.GRADING_ROUNDED), ft.Container(expand=True), ft.Text(f"{pct}% accurate", size=18, weight=ft.FontWeight.BOLD, color=th.SUCCESS if pct >= 85 else (th.WARNING if pct >= 60 else th.DANGER))]),
             ft.Text(spans=spans, size=20),
             ft.Text(f"I heard: “{heard}”", italic=True, color=ft.Colors.ON_SURFACE_VARIANT, selectable=True),
         ]
@@ -225,7 +227,7 @@ class SpeakingView(BaseView):
                 )
             )
         else:
-            parts.append(w.notice("Excellent! Every word was clear.", "¡Excelente! Todas las palabras se entendieron.", "ok"))
+            parts.append(w.notice("Every word was recognised clearly.", "Todas las palabras se reconocieron con claridad.", "ok"))
         self.result = w.card(ft.Column(parts, spacing=10), padding=20)
         delta = 10 if pct >= 90 else (5 if pct >= 70 else -3)
         self.record("read_aloud", sentence, delta, {"accuracy": cmp["accuracy"], "heard": heard})
@@ -235,7 +237,7 @@ class SpeakingView(BaseView):
             async def tips():
                 return await self.run_blocking(self.tutor.evaluate_speaking, self.level, heard, "read_aloud", sentence, "", cmp["missed"])
 
-            fb = await self.guarded(self.status_area, "Your teacher is preparing pronunciation tips...", tips)
+            fb = await self.guarded(self.status_area, "Your coach is preparing pronunciation guidance...", tips)
             if fb:
                 self.status_area.visible = False
                 self.result = ft.Column([self.result, self._feedback_card(fb, read_mode=True)], spacing=10)
@@ -251,7 +253,7 @@ class SpeakingView(BaseView):
         async def evaluate():
             return await self.run_blocking(self.tutor.evaluate_speaking, self.level, heard, "talk", "", self.question["en"])
 
-        fb = await self.guarded(self.status_area, "Your teacher is listening carefully...", evaluate)
+        fb = await self.guarded(self.status_area, "Your coach is reviewing your answer...", evaluate)
         if not fb:
             return
         self.status_area.visible = False
@@ -266,11 +268,11 @@ class SpeakingView(BaseView):
         self.update()
 
     def _feedback_card(self, fb: dict, read_mode: bool) -> ft.Control:
-        parts: list[ft.Control] = [ft.Row([w.section_title("Teacher's feedback", ft.Icons.SCHOOL_ROUNDED), ft.Container(expand=True)] + ([] if read_mode else [ft.Text(f"{fb.get('score', 0)}/100", weight=ft.FontWeight.BOLD), w.level_chip(fb.get("estimated_level", self.level), small=True)]))]
+        parts: list[ft.Control] = [ft.Row([w.section_title("Coach feedback", ft.Icons.SUPPORT_AGENT_ROUNDED), ft.Container(expand=True)] + ([] if read_mode else [ft.Text(f"{fb.get('score', 0)}/100", weight=ft.FontWeight.BOLD), w.level_chip(fb.get("estimated_level", self.level), small=True)]))]
         parts.append(w.bilingual(fb.get("feedback", ""), fb.get("feedback_es", "")))
         if not read_mode and fb.get("corrected_version"):
             parts.append(ft.Text("Corrected version", weight=ft.FontWeight.W_600))
-            parts.append(ft.Container(ft.Text(fb["corrected_version"], selectable=True, size=15), bgcolor=ft.Colors.with_opacity(0.08, ft.Colors.GREEN), border_radius=10, padding=12))
+            parts.append(ft.Container(ft.Text(fb["corrected_version"], selectable=True, size=15), bgcolor=ft.Colors.with_opacity(0.06, th.SUCCESS), border=ft.Border.only(left=ft.BorderSide(3, th.SUCCESS)), border_radius=6, padding=12))
         for g in fb.get("grammar_issues", []):
             parts.append(
                 ft.Column(
@@ -293,11 +295,14 @@ class SpeakingView(BaseView):
                         vertical_alignment=ft.CrossAxisAlignment.START,
                     )
                 )
+        if fb.get("register_feedback"):
+            parts.append(ft.Text("Professional impact", weight=ft.FontWeight.W_600))
+            parts.append(w.bilingual(fb["register_feedback"], fb.get("register_feedback_es", ""), size=14))
         if not read_mode and fb.get("natural_alternative"):
             parts.append(
                 ft.Row(
                     [
-                        ft.Column([ft.Text("A native speaker might say", weight=ft.FontWeight.W_600), ft.Text(fb["natural_alternative"], italic=True, selectable=True)], spacing=2, expand=True),
+                        ft.Column([ft.Text("How an experienced manager might say it", weight=ft.FontWeight.W_600), ft.Text(fb["natural_alternative"], italic=True, selectable=True)], spacing=2, expand=True),
                         ft.IconButton(ft.Icons.VOLUME_UP_ROUNDED, on_click=lambda _: self.page.run_task(self.play_text, fb["natural_alternative"])),
                     ]
                 )
@@ -305,10 +310,10 @@ class SpeakingView(BaseView):
         if not read_mode and fb.get("follow_up_question"):
             parts.append(
                 w.notice(
-                    "Next question: " + fb["follow_up_question"],
+                    "Follow-up: " + fb["follow_up_question"],
                     fb.get("follow_up_question_es", ""),
                     "info",
-                    ft.TextButton("Answer this question", icon=ft.Icons.MIC_ROUNDED, on_click=lambda _: self._follow_up(fb)),
+                    ft.TextButton("Respond to follow-up", icon=ft.Icons.MIC_ROUNDED, on_click=lambda _: self._follow_up(fb)),
                 )
             )
         return w.card(ft.Column(parts, spacing=10), padding=20)

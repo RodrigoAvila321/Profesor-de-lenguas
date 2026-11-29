@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import flet as ft
 
+from .. import theme as th
 from .. import widgets as w
 from .base import BaseView
 
@@ -23,7 +24,7 @@ class VocabularyView(BaseView):
         self.new_word = ft.TextField(label="Word or expression", expand=True, dense=True)
         self.new_trans = ft.TextField(label="Translation (Spanish)", expand=True, dense=True)
         controls: list[ft.Control] = [
-            w.header("My words", "Save words while you study and review them here.", "Guarda palabras mientras estudias y repásalas aquí.", "vocabulary"),
+            w.header("Vocabulary", "Business terms you have saved, with spaced review.", "Términos de negocios que has guardado, con repaso espaciado.", "vocabulary"),
             w.card(
                 ft.Row(
                     [
@@ -113,7 +114,7 @@ class VocabularyView(BaseView):
             ft.Text(f"e.g. {wd['example']}", italic=True) if wd["example"] else ft.Container(),
             ft.Row(
                 [
-                    ft.FilledButton("I knew it", icon=ft.Icons.CHECK_ROUNDED, on_click=lambda _: self._answer(True), style=ft.ButtonStyle(bgcolor=ft.Colors.GREEN, color=ft.Colors.WHITE)),
+                    ft.FilledButton("I knew it", icon=ft.Icons.CHECK_ROUNDED, on_click=lambda _: self._answer(True), style=ft.ButtonStyle(bgcolor=th.SUCCESS, color=ft.Colors.WHITE)),
                     ft.OutlinedButton("I didn't know it", icon=ft.Icons.CLOSE_ROUNDED, on_click=lambda _: self._answer(False)),
                 ],
                 wrap=True,

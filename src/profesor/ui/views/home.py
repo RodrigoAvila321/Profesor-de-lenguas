@@ -1,17 +1,25 @@
 from __future__ import annotations
 
+from datetime import date, datetime, timedelta
+
 import flet as ft
 
 from ... import levels as lv
+from .. import theme as th
 from .. import widgets as w
 from .base import BaseView
 
 SKILL_BLURB = {
-    "reading": ("Real news and graded texts", "Noticias reales y textos por nivel"),
-    "listening": ("News audio adapted to you", "Audios de noticias adaptados a ti"),
-    "speaking": ("Speak and get corrected", "Habla y recibe correcciones"),
-    "writing": ("Write and improve your vocabulary", "Escribe y mejora tu vocabulario"),
+    "reading": "Business and industry news",
+    "listening": "Reports and meeting simulations",
+    "speaking": "Role-plays with coach feedback",
+    "writing": "Emails, reports and proposals",
 }
+
+
+def _greeting() -> str:
+    h = datetime.now().hour
+    return "Good morning" if h < 12 else ("Good afternoon" if h < 19 else "Good evening")
 
 
 class HomeView(BaseView):
@@ -20,84 +28,64 @@ class HomeView(BaseView):
         self._built = True
         self.render()
 
+    def _go(self, key: str, **kw):
+        return lambda _: self.page.run_task(self.app.go, key, **kw)
+
     def render(self) -> None:
         levels = self.db.get_levels()
         counts = self.db.activity_counts()
-        streak = self.db.streak()
         overall = self.db.overall_level()
-        controls: list[ft.Control] = []
-
-        greeting = ft.Container(
-            content=ft.Row(
-                [
-                    ft.Column(
-                        [
-                            ft.Text("Welcome back!" if self.db.placement_done else "Welcome!", size=28, weight=ft.FontWeight.BOLD, color=ft.Colors.WHITE),
-                            ft.Text("Let's practise a little English today.", color=ft.Colors.WHITE, size=15),
-                            ft.Row(
-                                [
-                                    ft.Container(
-                                        content=ft.Row([ft.Icon(ft.Icons.LOCAL_FIRE_DEPARTMENT_ROUNDED, color=ft.Colors.ORANGE_200, size=18), ft.Text(f"{streak}-day streak", color=ft.Colors.WHITE)], spacing=4, tight=True),
-                                        bgcolor=ft.Colors.with_opacity(0.18, ft.Colors.WHITE),
-                                        border_radius=20,
-                                        padding=ft.Padding.symmetric(horizontal=10, vertical=4),
-                                    ),
-                                    ft.Container(
-                                        content=ft.Text(f"Overall level: {overall} · {lv.LEVEL_NAMES[overall][0]}", color=ft.Colors.WHITE),
-                                        bgcolor=ft.Colors.with_opacity(0.18, ft.Colors.WHITE),
-                                        border_radius=20,
-                                        padding=ft.Padding.symmetric(horizontal=10, vertical=4),
-                                    ),
-                                ],
-                                wrap=True,
-                                spacing=8,
-                            ),
-                        ],
-                        spacing=6,
-                        expand=True,
-                    ),
-                    ft.Icon(ft.Icons.EMOJI_PEOPLE_ROUNDED, size=64, color=ft.Colors.with_opacity(0.85, ft.Colors.WHITE)),
-                ],
-                vertical_alignment=ft.CrossAxisAlignment.CENTER,
-            ),
-            gradient=ft.LinearGradient(colors=[ft.Colors.INDIGO_500, ft.Colors.PURPLE_400], begin=ft.Alignment.TOP_LEFT, end=ft.Alignment.BOTTOM_RIGHT),
-            border_radius=20,
-            padding=20,
-        )
-        controls.append(greeting)
+        today = date.today()
+        week_start = today - timedelta(days=today.weekday())
+        s = self.settings
+        controls: list[ft.Control] = [self._banner(overall, week_start, s)]
 
         if not self.db.placement_done:
             controls.append(
                 w.card(
-                    ft.Column(
+                    ft.Row(
                         [
-                            w.section_title("Start here: placement test", ft.Icons.FLAG_ROUNDED),
-                            w.bilingual(
-                                "Answer about 15-24 short questions so the app can find your level and build your study plan.",
-                                "Responde entre 15 y 24 preguntas cortas para que la app encuentre tu nivel y arme tu plan de estudio.",
+                            ft.Container(ft.Icon(ft.Icons.ASSESSMENT_OUTLINED, color=th.NAVY, size=28), bgcolor=ft.Colors.PRIMARY_CONTAINER, border_radius=10, padding=12),
+                            ft.Column(
+                                [
+                                    ft.Text("Assess your level", size=17, weight=ft.FontWeight.W_700),
+                                    w.bilingual(
+                                        "A 10-minute assessment in workplace contexts establishes your level in each skill and builds your development plan.",
+                                        "Una evaluación de 10 minutos en contextos laborales establece tu nivel en cada habilidad y genera tu plan de desarrollo.",
+                                        size=14,
+                                        color=w.MUTED,
+                                    ),
+                                ],
+                                spacing=4,
+                                expand=True,
                             ),
-                            ft.FilledButton("Take the placement test", icon=ft.Icons.PLAY_ARROW_ROUNDED, on_click=lambda _: self.page.run_task(self.app.go, "placement")),
+                            ft.FilledButton("Begin assessment", icon=ft.Icons.ARROW_FORWARD_ROUNDED, on_click=self._go("placement")),
                         ],
-                        spacing=8,
+                        spacing=16,
+                        vertical_alignment=ft.CrossAxisAlignment.CENTER,
                     )
                 )
             )
 
-        if not self.settings.has_ai:
+        if not s.has_ai:
             controls.append(
                 w.notice(
-                    "Tip: add your Anthropic API key in Settings to unlock AI corrections, explanations and news adapted to your level.",
-                    "Consejo: agrega tu clave de API de Anthropic en Ajustes para activar las correcciones, explicaciones y noticias adaptadas a tu nivel.",
+                    "Connect the AI coach in Settings to enable corrections, explanations and content tailored to your role.",
+                    "Conecta el coach de IA en Ajustes para activar correcciones, explicaciones y contenido adaptado a tu cargo.",
                     "info",
-                    ft.TextButton("Open Settings", icon=ft.Icons.SETTINGS, on_click=lambda _: self.page.run_task(self.app.go, "settings")),
+                    ft.TextButton("Open Settings", icon=ft.Icons.SETTINGS_OUTLINED, on_click=self._go("settings")),
                 )
             )
 
-        controls.append(w.section_title("Your skills", ft.Icons.INSIGHTS_ROUNDED))
+        controls.append(w.overline("Skills"))
         tiles = []
         for skill in lv.SKILLS:
             info = levels[skill]
             color = w.SKILL_COLORS[skill]
+            idx = lv.level_index(info["level"])
+            nxt = lv.LEVELS[idx + 1] if idx + 1 < len(lv.LEVELS) else None
+            pct = min(100, max(0, round(info["points"] / lv.LEVEL_UP_AT * 100)))
+            n = counts[skill]
             tiles.append(
                 ft.Container(
                     col={"xs": 12, "sm": 6, "lg": 3},
@@ -106,73 +94,154 @@ class HomeView(BaseView):
                             [
                                 ft.Row(
                                     [
-                                        ft.Container(content=ft.Icon(w.SKILL_ICONS[skill], color=ft.Colors.WHITE), bgcolor=color, border_radius=12, padding=8),
-                                        ft.Text(lv.SKILL_NAMES[skill][0], size=17, weight=ft.FontWeight.BOLD, expand=True),
+                                        ft.Container(ft.Icon(w.SKILL_ICONS[skill], color=color, size=20), bgcolor=ft.Colors.with_opacity(0.10, color), border_radius=8, padding=8),
+                                        ft.Text(lv.SKILL_NAMES[skill][0], size=16, weight=ft.FontWeight.W_700, expand=True),
                                         w.level_chip(info["level"]),
                                     ],
                                     spacing=10,
                                 ),
-                                ft.Text(SKILL_BLURB[skill][0], size=13, color=ft.Colors.ON_SURFACE_VARIANT),
-                                ft.ProgressBar(value=min(1.0, info["points"] / lv.LEVEL_UP_AT), color=color, bgcolor=ft.Colors.with_opacity(0.15, color), bar_height=8, border_radius=8),
+                                ft.Text(SKILL_BLURB[skill], size=13, color=w.MUTED),
+                                ft.Text(f"{n} {'session' if n == 1 else 'sessions'} completed", size=12, color=w.MUTED),
                                 ft.Row(
                                     [
-                                        ft.Text(f"{counts[skill]} {'activity' if counts[skill] == 1 else 'activities'}", size=12, color=ft.Colors.ON_SURFACE_VARIANT, expand=True),
-                                        ft.TextButton("Practise", icon=ft.Icons.ARROW_FORWARD_ROUNDED, on_click=lambda _, s=skill: self.page.run_task(self.app.go, s)),
+                                        ft.Text(f"Progress to {nxt}" if nxt else "Top level reached", size=12, color=w.MUTED, expand=True),
+                                        ft.Text(f"{pct}%", size=12, weight=ft.FontWeight.W_700),
                                     ]
                                 ),
+                                ft.ProgressBar(value=pct / 100, color=color, bgcolor=ft.Colors.with_opacity(0.12, color), bar_height=6, border_radius=3),
+                                ft.OutlinedButton("Start session", icon=ft.Icons.ARROW_FORWARD_ROUNDED, on_click=self._go(skill)),
                             ],
+                            horizontal_alignment=ft.CrossAxisAlignment.STRETCH,
                             spacing=8,
                         ),
-                        padding=14,
+                        padding=16,
                     ),
                 )
             )
-        controls.append(ft.ResponsiveRow(tiles, spacing=8, run_spacing=8))
+        controls.append(ft.ResponsiveRow(tiles, spacing=12, run_spacing=12))
 
+        lower: list[ft.Control] = []
         plan = self.db.get("study_plan")
         if plan:
-            items = [
-                w.bilingual(plan.get("summary", ""), plan.get("summary_es", "")),
-            ]
-            for f in plan.get("focus_areas", []):
-                items.append(
-                    ft.Row(
-                        [ft.Icon(w.SKILL_ICONS.get(f.get("skill"), ft.Icons.STAR_ROUNDED), color=w.SKILL_COLORS.get(f.get("skill"), ft.Colors.PRIMARY), size=20), ft.Container(w.bilingual(f.get("goal", ""), f.get("goal_es", "")), expand=True)],
-                        vertical_alignment=ft.CrossAxisAlignment.START,
-                    )
-                )
-            week = []
-            for d in plan.get("weekly_plan", []):
-                week.append(
-                    ft.ListTile(
-                        leading=ft.Icon(w.SKILL_ICONS.get(d.get("skill"), ft.Icons.EVENT), color=w.SKILL_COLORS.get(d.get("skill"))),
-                        title=ft.Text(f"{d.get('day', '')} · {d.get('minutes', 15)} min", weight=ft.FontWeight.W_500),
-                        subtitle=w.bilingual(d.get("activity", ""), d.get("activity_es", ""), size=13),
-                        dense=True,
-                    )
-                )
-            items.append(ft.ExpansionTile(title=ft.Text("This week's plan"), leading=ft.Icon(ft.Icons.CALENDAR_MONTH_ROUNDED), controls=week, expanded=False))
-            controls.append(w.card(ft.Column([w.section_title("Your study plan", ft.Icons.ROUTE_ROUNDED), *items], spacing=10)))
-
-        recent = self.db.recent_activities(6)
+            lower.append(ft.Container(col={"xs": 12, "lg": 7}, content=self._plan_card(plan)))
+        recent = self.db.recent_activities(7)
         if recent:
-            rows = [
-                ft.ListTile(
-                    leading=ft.Icon(w.SKILL_ICONS.get(a["skill"]), color=w.SKILL_COLORS.get(a["skill"])),
-                    title=ft.Text(a["title"], max_lines=1, overflow=ft.TextOverflow.ELLIPSIS),
-                    subtitle=ft.Text(f"{'Placement' if a['kind'] == 'placement' else lv.SKILL_NAMES[a['skill']][0]} · {a['ts'][:10]}", size=12),
-                    trailing=ft.Text(f"{'+' if a['points_delta'] >= 0 else ''}{a['points_delta']} pts", color=ft.Colors.GREEN if a["points_delta"] >= 0 else ft.Colors.RED),
-                    dense=True,
-                )
-                for a in recent
-            ]
-            controls.append(w.card(ft.Column([w.section_title("Recent activity", ft.Icons.HISTORY_ROUNDED), *rows], spacing=0)))
+            lower.append(ft.Container(col={"xs": 12, "lg": 5 if plan else 12}, content=self._activity_card(recent)))
+        if lower:
+            controls.append(ft.ResponsiveRow(lower, spacing=12, run_spacing=12, vertical_alignment=ft.CrossAxisAlignment.START))
 
         if self.db.placement_done:
             controls.append(
                 ft.Row(
-                    [ft.TextButton("Retake placement test", icon=ft.Icons.REFRESH_ROUNDED, on_click=lambda _: self.page.run_task(self.app.go, "placement", restart=True))],
+                    [ft.TextButton("Reassess my level", icon=ft.Icons.REFRESH_ROUNDED, on_click=self._go("placement", restart=True))],
                     alignment=ft.MainAxisAlignment.CENTER,
                 )
             )
         self.set(controls)
+
+    # ------------------------------------------------------------------ parts
+    def _banner(self, overall: str, week_start: date, s) -> ft.Control:
+        profile = " · ".join(x for x in [s.job_title.strip(), s.industry.strip()] if x)
+        sub = (
+            ft.Text(profile, size=14, color=ft.Colors.with_opacity(0.85, ft.Colors.WHITE))
+            if profile
+            else ft.TextButton(
+                "Complete your professional profile to tailor your sessions",
+                icon=ft.Icons.PERSON_OUTLINE_ROUNDED,
+                on_click=self._go("settings"),
+                style=ft.ButtonStyle(color=ft.Colors.with_opacity(0.9, ft.Colors.WHITE), padding=0),
+            )
+        )
+        streak = self.db.streak()
+        kpis = [
+            ("Overall level", overall, lv.LEVEL_NAMES[overall][0], ft.Icons.INSIGHTS_ROUNDED),
+            ("Streak", f"{streak} {'day' if streak == 1 else 'days'}", "Consecutive days of practice", ft.Icons.TRENDING_UP_ROUNDED),
+            ("This week", str(self.db.sessions_since(week_start)), "Completed sessions", ft.Icons.EVENT_AVAILABLE_ROUNDED),
+            ("Vocabulary due", str(len(self.db.due_words())), "Terms to review today", ft.Icons.TRANSLATE_ROUNDED),
+        ]
+        return ft.Container(
+            content=ft.Column(
+                [
+                    w.overline(datetime.now().strftime("%A, %d %B %Y"), ft.Colors.with_opacity(0.7, ft.Colors.WHITE)),
+                    ft.Text(_greeting(), size=28, weight=ft.FontWeight.W_700, color=ft.Colors.WHITE),
+                    sub,
+                    ft.Container(height=6),
+                    ft.ResponsiveRow(
+                        [ft.Container(col={"xs": 6, "md": 3}, content=w.kpi_tile(label, value, caption, icon, on_dark=True)) for label, value, caption, icon in kpis],
+                        spacing=10,
+                        run_spacing=10,
+                    ),
+                ],
+                spacing=4,
+            ),
+            gradient=ft.LinearGradient(colors=[th.NAVY, th.NAVY_2], begin=ft.Alignment.TOP_LEFT, end=ft.Alignment.BOTTOM_RIGHT),
+            border_radius=12,
+            padding=ft.Padding.symmetric(horizontal=24, vertical=22),
+        )
+
+    def _plan_card(self, plan: dict) -> ft.Control:
+        items: list[ft.Control] = [
+            ft.Row([w.section_title("Development plan", ft.Icons.ROUTE_OUTLINED)]),
+            w.bilingual(plan.get("summary", ""), plan.get("summary_es", ""), size=14),
+        ]
+        for f in plan.get("focus_areas", []):
+            color = w.SKILL_COLORS.get(f.get("skill"), th.NAVY)
+            items.append(
+                ft.Row(
+                    [
+                        ft.Container(width=3, height=36, bgcolor=color, border_radius=2),
+                        ft.Column([w.tag(lv.SKILL_NAMES.get(f.get("skill"), (f.get("skill", ""),))[0], color), w.bilingual(f.get("goal", ""), f.get("goal_es", ""), size=14)], spacing=4, expand=True),
+                    ],
+                    vertical_alignment=ft.CrossAxisAlignment.START,
+                    spacing=12,
+                )
+            )
+        week = []
+        for d in plan.get("weekly_plan", []):
+            week.append(
+                ft.Container(
+                    ft.Row(
+                        [
+                            ft.Text(d.get("day", "")[:3].upper(), size=12, weight=ft.FontWeight.W_700, color=w.MUTED, width=40),
+                            ft.Icon(w.SKILL_ICONS.get(d.get("skill"), ft.Icons.EVENT), color=w.SKILL_COLORS.get(d.get("skill"), th.NAVY), size=18),
+                            ft.Container(w.bilingual(d.get("activity", ""), d.get("activity_es", ""), size=13), expand=True),
+                            ft.Text(f"{d.get('minutes', 15)} min", size=12, color=w.MUTED),
+                        ],
+                        spacing=10,
+                        vertical_alignment=ft.CrossAxisAlignment.START,
+                    ),
+                    padding=ft.Padding.symmetric(vertical=6),
+                    border=ft.Border.only(bottom=ft.BorderSide(1, ft.Colors.OUTLINE_VARIANT)),
+                )
+            )
+        items.append(ft.ExpansionTile(title=ft.Text("Weekly schedule", weight=ft.FontWeight.W_600), leading=ft.Icon(ft.Icons.CALENDAR_MONTH_OUTLINED), controls=week, expanded=False, tile_padding=0))
+        return w.card(ft.Column(items, spacing=12))
+
+    def _activity_card(self, recent: list[dict]) -> ft.Control:
+        rows: list[ft.Control] = [w.section_title("Recent activity", ft.Icons.HISTORY_ROUNDED)]
+        for a in recent:
+            skill = a["skill"]
+            label = "Assessment" if a["kind"] == "placement" else lv.SKILL_NAMES[skill][0]
+            pts = a["points_delta"]
+            rows.append(
+                ft.Container(
+                    ft.Row(
+                        [
+                            ft.Icon(w.SKILL_ICONS.get("placement" if a["kind"] == "placement" else skill), size=18, color=w.SKILL_COLORS.get(skill, th.NAVY)),
+                            ft.Column(
+                                [
+                                    ft.Text(a["title"], size=13, weight=ft.FontWeight.W_600, max_lines=1, overflow=ft.TextOverflow.ELLIPSIS),
+                                    ft.Text(f"{label} · {a['ts'][:10]}", size=11, color=w.MUTED),
+                                ],
+                                spacing=0,
+                                expand=True,
+                            ),
+                            ft.Text(f"{'+' if pts >= 0 else ''}{pts}", size=12, weight=ft.FontWeight.W_700, color=th.SUCCESS if pts >= 0 else th.DANGER),
+                        ],
+                        spacing=10,
+                    ),
+                    padding=ft.Padding.symmetric(vertical=7),
+                    border=ft.Border.only(bottom=ft.BorderSide(1, ft.Colors.OUTLINE_VARIANT)),
+                )
+            )
+        return w.card(ft.Column(rows, spacing=0))

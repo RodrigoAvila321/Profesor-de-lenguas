@@ -1,45 +1,52 @@
-# Profesor de Lenguas 🇬🇧
+# Profesor de Lenguas · Business English for Managers
 
-App en Python para aprender **inglés** que trabaja las cuatro habilidades —**Reading, Listening, Speaking y Writing**— a partir de una **prueba de nivelación**. Está hecha con [Flet](https://flet.dev) (Python + Flutter), así que el mismo código se compila para **Windows** e **iOS**.
+Plataforma en Python para que **profesionales de nivel gerencial** desarrollen su inglés de negocios en las cuatro habilidades: **Reading, Listening, Speaking y Writing**. Parte de una **evaluación de nivel en contextos laborales** y continúa con práctica basada en situaciones reales de gestión: reuniones y presentaciones, correos y negociación, KPIs y reportes, y operaciones e industria.
 
-Todo aparece **primero en inglés**, con un botón **"Ver traducción"** para mostrar el español cuando no entiendes algo.
+Está construida con [Flet](https://flet.dev) (Python + Flutter), de modo que el mismo código se compila para **Windows** e **iOS**. Toda la interfaz se presenta **primero en inglés**, con un botón **"Ver traducción"** para consultar el español cuando sea necesario.
 
 | Escritorio | Celular |
 |---|---|
-| ![Inicio](docs/screenshots/desktop-home.png) | ![Inicio en celular](docs/screenshots/phone-home.png) |
-| ![Corrección de Writing](docs/screenshots/desktop-writing.png) | ![Reading con noticias](docs/screenshots/phone-reading.png) |
-| ![Listening con explicación](docs/screenshots/desktop-listening.png) | |
+| ![Panel ejecutivo](docs/screenshots/desktop-dashboard.png) | ![Panel en celular](docs/screenshots/phone-dashboard.png) |
+| ![Simulación de reunión](docs/screenshots/desktop-meeting.png) | ![Simulación de reunión en celular](docs/screenshots/phone-meeting.png) |
+| ![Revisión de un correo a proveedor](docs/screenshots/desktop-writing.png) | |
+| ![Noticia de negocios con herramientas de estudio](docs/screenshots/desktop-reading.png) | |
 
 *(Las capturas usan datos de ejemplo.)*
 
 ---
 
-## Qué hace cada módulo
+## Propuesta
 
-| Módulo | Qué hace |
+- **Diseño corporativo:** paleta azul marino, gris pizarra y blanco; panel ejecutivo con indicadores (nivel global, racha, sesiones de la semana y vocabulario pendiente); sin elementos lúdicos.
+- **Perfil profesional:** cargo, sector y temas prioritarios. El coach de IA usa este perfil para adaptar noticias, simulaciones de reunión, *role-plays*, consignas y retroalimentación.
+- **Coach ejecutivo de IA:** además de la gramática y el vocabulario, evalúa el **registro y el tono profesional** (formalidad, lenguaje diplomático y claridad para una audiencia directiva).
+
+## Módulos
+
+| Módulo | Descripción |
 |---|---|
-| **1. Prueba de nivelación** | Test adaptativo de 42 preguntas (A1–C2) de gramática, vocabulario, lectura y audio: sube o baja de nivel según tus respuestas (entre 8 y 24 preguntas). Luego escribes un texto corto que evalúa la IA. Resultado: tu nivel CEFR **por habilidad** y un **plan de estudio semanal** personalizado. |
-| **2. Reading** | Noticias reales vía RSS de **BBC, NPR, The Guardian, UN News, NASA y GOV.UK**. Estima el nivel de cada artículo, permite **adaptarlo a tu nivel** con IA, traducirlo párrafo por párrafo, generar glosario y preguntas, y al final eliges **Easy / Just right / Hard**. Incluye además una biblioteca de textos por nivel que funciona sin internet. |
-| **3. Listening** | Elige un titular y la IA escribe un **reportaje de radio a tu nivel**, leído con voz neural (normal o lenta). También hay audios de la biblioteca y la **radio real** (NPR News Now) para niveles avanzados. Respondes **"¿Entendiste?"** y, si fue difícil, la IA te explica qué quiso decir: resumen simple, frases clave y traducción oración por oración. |
-| **4. Speaking** | **Read aloud:** escuchas el modelo, grabas tu voz y la app marca en rojo las palabras que no se entendieron, con consejos de pronunciación. **Conversation:** respondes una pregunta en voz alta y la IA corrige tu gramática y vocabulario, te muestra cómo lo diría un nativo y te hace una pregunta de seguimiento. |
-| **5. Writing** | Consignas por nivel (correo, ensayo, reseña…) o escritura libre. Recibes nota, nivel estimado, **texto corregido**, lista de errores con explicación y **sugerencias para ampliar tu vocabulario** (sinónimos, *collocations*, *phrasal verbs*). |
-| **Extras** | Progreso por habilidad, racha de días, historial, **libreta de vocabulario** con repaso por tarjetas (sistema Leitner) y tema claro/oscuro. |
+| **1. Evaluación de nivel** | Test adaptativo de 42 preguntas (A1–C2) en contextos laborales: correos, reuniones, informes y avisos de planta. Ajusta la dificultad según las respuestas (entre 8 y 24 preguntas) y cierra con una breve presentación profesional escrita, evaluada por la IA. Resultado: nivel CEFR **por habilidad** y un **plan de desarrollo semanal**. |
+| **2. Reading** | Noticias reales vía RSS de **BBC Business, The Guardian Business, NPR Business, MINING.COM, BBC Technology, BBC World, UN News y GOV.UK**. Estima el nivel de cada artículo, permite **adaptarlo a tu nivel** conservando los términos de negocios, traducirlo párrafo por párrafo, generar un resumen ejecutivo, glosario y preguntas, y calificar la dificultad. Incluye una biblioteca de textos de negocios (A1–C1) disponible sin conexión. |
+| **3. Listening** | **Simulaciones de reunión:** diálogos realistas entre dos participantes (por ejemplo, un gerente de planta y una controller financiera), generados para tu cargo y nivel y leídos con **dos voces** distintas. También incluye reportajes de negocios a tu nivel, la biblioteca y la radio real (NPR News Now). Después de cada audio indicas cuánto entendiste y recibes la explicación, el lenguaje clave y la transcripción por participante. |
+| **4. Speaking** | **Pronunciation:** frases que un gerente dice en el trabajo; grabas tu voz y la app marca las palabras que no se reconocieron, con indicaciones de pronunciación. **Role-plays:** abrir una reunión, presentar KPIs, negociar con un proveedor o explicar un incidente al directorio. Recibes corrección, una versión más profesional y una evaluación del impacto de tu respuesta. |
+| **5. Writing** | Consignas de gestión por nivel: correos formales, actas de reunión, resúmenes ejecutivos, informes de incidente, casos de negocio y correos de negociación. Recibes nota, nivel estimado, **evaluación del tono profesional**, texto corregido, errores explicados y **vocabulario de negocios más preciso**. |
+| **Complementos** | Panel con indicadores, progreso por habilidad, historial, libreta de vocabulario con repaso espaciado (sistema Leitner) y tema claro u oscuro. |
 
-El nivel se ajusta solo: cada actividad suma o resta puntos y al llegar a 100 subes de nivel (o bajas si te cuesta demasiado).
+El nivel se ajusta automáticamente: cada actividad suma o resta puntos y, al llegar a 100, se avanza al nivel siguiente (o se ajusta hacia abajo si el desempeño lo indica).
 
 ---
 
 ## Claves de API (qué necesitas)
 
-La app funciona sin claves en modo básico: prueba de nivel, biblioteca de textos, audios, quizzes y vocabulario. Para las funciones de IA:
+La app funciona sin claves en modo básico: evaluación de nivel, biblioteca de textos, audios, cuestionarios y vocabulario. Para las funciones de IA:
 
 | Servicio | Para qué | ¿Obligatorio? |
 |---|---|---|
-| **Anthropic (Claude)** | Correcciones, explicaciones, adaptar noticias, plan de estudio | Sí, para las funciones de IA. Créala en <https://console.anthropic.com/settings/keys> |
+| **Anthropic (Claude)** | Coach de IA: correcciones, explicaciones, noticias adaptadas, simulaciones de reunión y plan de desarrollo | Sí, para las funciones de IA. Créala en <https://console.anthropic.com/settings/keys> |
 | **OpenAI** | Transcribir tu voz en Speaking (y voces "premium" opcionales) | Solo para Speaking. Alternativa gratis en Windows: Whisper local (ver abajo) |
 | Voces Microsoft Edge | Audios de Listening y pronunciación | No requiere clave (gratis) |
 
-Las claves se pegan en **Settings** dentro de la app y se guardan **solo en tu dispositivo**.
+Las claves y el perfil profesional se configuran en **Settings** dentro de la app y se guardan **solo en tu dispositivo**.
 
 **Costo aproximado:** con Claude Opus 5.5 (el modelo por defecto), cada corrección o explicación cuesta del orden de 1 a 5 centavos de dólar. En Settings puedes elegir **Sonnet 5.5** o **Haiku 5.5** si quieres algo más barato.
 
@@ -141,17 +148,18 @@ src/
   main.py                    # punto de entrada (flet run / flet build)
   assets/icon.png            # ícono de la app
   profesor/
-    config.py                # rutas y ajustes (claves, proveedores, voces)
+    config.py                # rutas y ajustes (perfil profesional, claves, proveedores, voces)
     db.py                    # SQLite: niveles, historial, vocabulario
     levels.py                # niveles CEFR, test adaptativo, reglas de progreso
-    content/                 # preguntas de nivelación, biblioteca, consignas
+    content/                 # evaluación de nivel, biblioteca y consignas de negocios
     services/
-      ai.py                  # tutor de IA (Claude, salidas estructuradas JSON)
+      ai.py                  # coach ejecutivo de IA (Claude, salidas estructuradas JSON)
       schemas.py             # esquemas de respuesta (inglés + traducción *_es)
-      speech.py              # voz -> texto (OpenAI / Whisper local) y texto -> voz
+      speech.py              # voz -> texto (OpenAI / Whisper local), texto -> voz y diálogos a dos voces
       news.py                # noticias reales vía RSS + extracción del artículo
     ui/
       app.py                 # navegación (menú lateral / barra inferior)
+      theme.py               # identidad visual corporativa (azul marino, pizarra, blanco)
       widgets.py             # "Ver traducción", quiz, tarjetas, reproductor
       views/                 # home, placement, reading, listening, speaking, writing, vocabulary, settings
 tests/                       # pruebas (pytest)

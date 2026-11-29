@@ -1,216 +1,223 @@
 [
   {
-    "id": "lib-a1-market",
+    "id": "lib-a1-welcome",
     "level": "A1",
-    "title": "A New Market in Town",
+    "topic": "meetings",
+    "title": "Welcome to the Team",
     "paragraphs": [
-      "There is a new market in the town centre. It opens every Saturday at eight o'clock in the morning.",
-      "People sell fruit, vegetables, bread and cheese. The food is fresh and not expensive.",
-      "Many families go to the market. Children like the music and the ice cream."
+      "Dear Carlos, welcome to the company! Your first day is Monday, 3 March. Please come to reception at 8:30.",
+      "Your manager is Laura Smith. She works in the operations office on the second floor. You have a meeting with her at 9:00.",
+      "Please bring your ID card and your bank details. We are happy to have you in the team. Best regards, Human Resources"
     ],
     "translation_es": [
-      "Hay un mercado nuevo en el centro de la ciudad. Abre todos los sábados a las ocho de la mañana.",
-      "La gente vende fruta, verduras, pan y queso. La comida es fresca y no es cara.",
-      "Muchas familias van al mercado. A los niños les gusta la música y el helado."
+      "Estimado Carlos: ¡bienvenido a la empresa! Tu primer día es el lunes 3 de marzo. Por favor, preséntate en recepción a las 8:30.",
+      "Tu jefa es Laura Smith. Ella trabaja en la oficina de operaciones, en el segundo piso. Tienes una reunión con ella a las 9:00.",
+      "Por favor, trae tu documento de identidad y tus datos bancarios. Estamos felices de tenerte en el equipo. Saludos cordiales, Recursos Humanos"
     ],
     "glossary": [
-      {"word": "market", "definition": "a place where people buy and sell things", "translation_es": "mercado", "example": "I buy fruit at the market."},
-      {"word": "town centre", "definition": "the main part of a town", "translation_es": "centro de la ciudad", "example": "The bank is in the town centre."},
-      {"word": "fresh", "definition": "new, recently made or picked", "translation_es": "fresco", "example": "This bread is fresh."},
-      {"word": "expensive", "definition": "it costs a lot of money", "translation_es": "caro", "example": "The hotel is very expensive."}
+      {"word": "reception", "definition": "the place where visitors arrive in a company", "translation_es": "recepción", "example": "Please wait at reception."},
+      {"word": "manager", "definition": "the person who leads a team", "translation_es": "jefe, gerente", "example": "My manager approved the plan."},
+      {"word": "bank details", "definition": "information about your bank account", "translation_es": "datos bancarios", "example": "Send your bank details to payroll."},
+      {"word": "Best regards", "definition": "a polite way to end an email", "translation_es": "Saludos cordiales", "example": "Best regards, Ana"}
     ],
     "questions": [
-      {"question": "When does the market open?", "options": ["Every Sunday", "Every Saturday", "Every day", "Every Friday"], "answer_index": 1, "explanation": "The text says it opens every Saturday.", "explanation_es": "El texto dice que abre todos los sábados."},
-      {"question": "How is the food?", "options": ["Old and cheap", "Fresh and expensive", "Fresh and not expensive", "Cold"], "answer_index": 2, "explanation": "The food is fresh and not expensive.", "explanation_es": "La comida es fresca y no es cara."},
-      {"question": "What do children like?", "options": ["The cheese", "The music and the ice cream", "The bread", "The vegetables"], "answer_index": 1, "explanation": "Children like the music and the ice cream.", "explanation_es": "A los niños les gusta la música y el helado."}
+      {"question": "When is Carlos's first day?", "options": ["Monday, 3 March", "Friday, 3 March", "Monday, 13 March", "Tuesday, 3 March"], "answer_index": 0, "explanation": "The email says his first day is Monday, 3 March.", "explanation_es": "El correo dice que su primer día es el lunes 3 de marzo."},
+      {"question": "Who is Carlos's manager?", "options": ["A person from Human Resources", "Laura Smith", "The receptionist", "Carlos Smith"], "answer_index": 1, "explanation": "His manager is Laura Smith.", "explanation_es": "Su jefa es Laura Smith."},
+      {"question": "What must Carlos bring?", "options": ["His laptop", "His ID card and bank details", "A report", "His contract"], "answer_index": 1, "explanation": "He must bring his ID card and bank details.", "explanation_es": "Debe traer su documento de identidad y sus datos bancarios."}
     ]
   },
   {
-    "id": "lib-a1-weather",
+    "id": "lib-a1-meeting",
     "level": "A1",
-    "title": "Weather for the Weekend",
+    "topic": "meetings",
+    "title": "The Weekly Team Meeting",
     "paragraphs": [
-      "Good morning! Here is the weather for the weekend.",
-      "On Saturday it is sunny and warm. The temperature is twenty-four degrees. It is a good day for the beach.",
-      "On Sunday it is cloudy and windy, and in the evening it rains. Take an umbrella!"
+      "Hello everyone. Our weekly team meeting is on Tuesday at 10:00 in Room 2. It is one hour long.",
+      "We will talk about three things: sales this week, the new client, and holidays in August.",
+      "Please read the sales report before the meeting. If you cannot come, please send me an email. Thank you, Daniel"
     ],
     "translation_es": [
-      "¡Buenos días! Aquí está el clima para el fin de semana.",
-      "El sábado está soleado y cálido. La temperatura es de veinticuatro grados. Es un buen día para ir a la playa.",
-      "El domingo está nublado y con viento, y en la tarde llueve. ¡Lleva un paraguas!"
+      "Hola a todos. Nuestra reunión semanal de equipo es el martes a las 10:00 en la Sala 2. Dura una hora.",
+      "Hablaremos de tres temas: las ventas de esta semana, el nuevo cliente y las vacaciones de agosto.",
+      "Por favor, lean el informe de ventas antes de la reunión. Si no pueden asistir, envíenme un correo. Gracias, Daniel"
     ],
     "glossary": [
-      {"word": "weekend", "definition": "Saturday and Sunday", "translation_es": "fin de semana", "example": "I visit my parents at the weekend."},
-      {"word": "sunny", "definition": "with a lot of sun", "translation_es": "soleado", "example": "It is sunny today."},
-      {"word": "cloudy", "definition": "with a lot of clouds", "translation_es": "nublado", "example": "The sky is cloudy."},
-      {"word": "umbrella", "definition": "a thing you hold over your head when it rains", "translation_es": "paraguas", "example": "Don't forget your umbrella."}
+      {"word": "weekly", "definition": "every week", "translation_es": "semanal", "example": "We have a weekly report."},
+      {"word": "sales", "definition": "the things a company sells, or the money from them", "translation_es": "ventas", "example": "Sales are good this month."},
+      {"word": "client", "definition": "a person or company that buys from you", "translation_es": "cliente", "example": "We have a meeting with a new client."},
+      {"word": "report", "definition": "a document with information about a subject", "translation_es": "informe", "example": "Please read the report."}
     ],
     "questions": [
-      {"question": "What is the weather like on Saturday?", "options": ["Rainy", "Sunny and warm", "Cold and windy", "Snowy"], "answer_index": 1, "explanation": "Saturday is sunny and warm.", "explanation_es": "El sábado está soleado y cálido."},
-      {"question": "When does it rain?", "options": ["Saturday morning", "Sunday evening", "Saturday evening", "It doesn't rain"], "answer_index": 1, "explanation": "On Sunday, in the evening, it rains.", "explanation_es": "El domingo en la tarde llueve."},
-      {"question": "What is the temperature on Saturday?", "options": ["Fourteen degrees", "Twenty degrees", "Twenty-four degrees", "Forty degrees"], "answer_index": 2, "explanation": "The temperature is twenty-four degrees.", "explanation_es": "La temperatura es de veinticuatro grados."}
+      {"question": "Where is the meeting?", "options": ["In Room 10", "In Room 2", "In Daniel's office", "Online"], "answer_index": 1, "explanation": "The meeting is in Room 2.", "explanation_es": "La reunión es en la Sala 2."},
+      {"question": "What should people read before the meeting?", "options": ["The holiday plan", "The sales report", "The client's email", "Nothing"], "answer_index": 1, "explanation": "Daniel asks them to read the sales report.", "explanation_es": "Daniel les pide leer el informe de ventas."},
+      {"question": "What should you do if you cannot come?", "options": ["Call Daniel", "Send an email", "Tell the client", "Nothing"], "answer_index": 1, "explanation": "If you cannot come, send an email.", "explanation_es": "Si no puedes asistir, envía un correo."}
     ]
   },
   {
-    "id": "lib-a2-library",
+    "id": "lib-a2-delay",
     "level": "A2",
-    "title": "The Library Gets a Café",
+    "topic": "operations",
+    "title": "Update: Delay at the Plant",
     "paragraphs": [
-      "The city library opened a small café last month. Now visitors can drink coffee and eat sandwiches while they read.",
-      "The library director said that more young people are visiting since the café opened. 'We want the library to be a friendly place to meet,' she explained.",
-      "Some older visitors are not happy. They think the library should be quiet. The director says there is still a silent room on the second floor."
+      "Dear team, I am writing to give you an update about the delay at the plant. On Tuesday, one of the main pumps broke down and we stopped production for eight hours.",
+      "The maintenance team repaired the pump on Wednesday morning, and production started again at 11:00. We lost about 300 tonnes of output.",
+      "To avoid this problem in the future, we will check all the pumps every two weeks. If you have any questions, please contact me. Kind regards, Marta Díaz, Plant Manager"
     ],
     "translation_es": [
-      "La biblioteca de la ciudad abrió una pequeña cafetería el mes pasado. Ahora los visitantes pueden tomar café y comer sándwiches mientras leen.",
-      "La directora de la biblioteca dijo que más jóvenes la visitan desde que abrió la cafetería. 'Queremos que la biblioteca sea un lugar amigable para reunirse', explicó.",
-      "Algunos visitantes mayores no están contentos. Piensan que la biblioteca debería ser silenciosa. La directora dice que todavía hay una sala de silencio en el segundo piso."
+      "Estimado equipo: les escribo para darles una actualización sobre el retraso en la planta. El martes, una de las bombas principales se averió y detuvimos la producción durante ocho horas.",
+      "El equipo de mantenimiento reparó la bomba el miércoles en la mañana y la producción se reanudó a las 11:00. Perdimos alrededor de 300 toneladas de producción.",
+      "Para evitar este problema en el futuro, revisaremos todas las bombas cada dos semanas. Si tienen preguntas, contáctenme. Saludos cordiales, Marta Díaz, Gerente de Planta"
     ],
     "glossary": [
-      {"word": "visitor", "definition": "a person who goes to a place", "translation_es": "visitante", "example": "The museum had many visitors."},
-      {"word": "director", "definition": "the person in charge of an organisation", "translation_es": "director/a", "example": "The director opened the meeting."},
-      {"word": "quiet", "definition": "with little or no noise", "translation_es": "silencioso, tranquilo", "example": "Please be quiet in the library."},
-      {"word": "floor", "definition": "a level of a building", "translation_es": "piso (de un edificio)", "example": "My office is on the third floor."}
+      {"word": "update", "definition": "new information about something", "translation_es": "actualización", "example": "Here is an update on the project."},
+      {"word": "break down", "definition": "to stop working (a machine)", "translation_es": "averiarse, fallar", "example": "The truck broke down on the road."},
+      {"word": "output", "definition": "the amount that a factory or person produces", "translation_es": "producción", "example": "Output increased by 10%."},
+      {"word": "maintenance", "definition": "work to keep machines in good condition", "translation_es": "mantenimiento", "example": "Maintenance is planned for Sunday."}
     ],
     "questions": [
-      {"question": "What did the library open?", "options": ["A new room", "A café", "A shop", "A cinema"], "answer_index": 1, "explanation": "It opened a small café last month.", "explanation_es": "Abrió una pequeña cafetería el mes pasado."},
-      {"question": "Who visits more now?", "options": ["Older people", "Young people", "Tourists", "Teachers"], "answer_index": 1, "explanation": "More young people are visiting since the café opened.", "explanation_es": "Más jóvenes la visitan desde que abrió la cafetería."},
-      {"question": "Where can people find silence?", "options": ["In the café", "On the second floor", "Outside", "Nowhere"], "answer_index": 1, "explanation": "There is still a silent room on the second floor.", "explanation_es": "Todavía hay una sala de silencio en el segundo piso."}
+      {"question": "Why did production stop?", "options": ["There was no electricity", "A main pump broke down", "The workers were on strike", "There was a fire"], "answer_index": 1, "explanation": "One of the main pumps broke down.", "explanation_es": "Una de las bombas principales se averió."},
+      {"question": "How much output did they lose?", "options": ["About 30 tonnes", "About 300 tonnes", "About 3,000 tonnes", "Nothing"], "answer_index": 1, "explanation": "They lost about 300 tonnes of output.", "explanation_es": "Perdieron alrededor de 300 toneladas de producción."},
+      {"question": "What will they do in the future?", "options": ["Buy new pumps", "Check the pumps every two weeks", "Work at night", "Hire more staff"], "answer_index": 1, "explanation": "They will check all the pumps every two weeks.", "explanation_es": "Revisarán todas las bombas cada dos semanas."}
     ]
   },
   {
-    "id": "lib-a2-bikes",
+    "id": "lib-a2-travel",
     "level": "A2",
-    "title": "More People Cycle to Work",
+    "topic": "negotiation",
+    "title": "Business Travel: New Rules",
     "paragraphs": [
-      "A new study shows that more people are cycling to work than five years ago. In some cities, the number of cyclists has doubled.",
-      "Many people say cycling is cheaper than driving and better for their health. Others like it because they don't have to wait in traffic.",
-      "However, cyclists say that cities need more safe bike lanes. Without them, cycling on busy roads can be dangerous."
+      "From next month, there are new rules for business travel. All trips must be approved by your manager at least two weeks before you travel.",
+      "Employees should book economy class for flights under six hours. For longer flights, you can ask for business class, but the finance director must agree.",
+      "Please keep all your receipts. You need to send them with your expense report within ten days after the trip."
     ],
     "translation_es": [
-      "Un nuevo estudio muestra que más personas van al trabajo en bicicleta que hace cinco años. En algunas ciudades, el número de ciclistas se ha duplicado.",
-      "Muchas personas dicen que andar en bicicleta es más barato que manejar y mejor para su salud. A otras les gusta porque no tienen que esperar en el tráfico.",
-      "Sin embargo, los ciclistas dicen que las ciudades necesitan más ciclovías seguras. Sin ellas, andar en bicicleta por calles con mucho tráfico puede ser peligroso."
+      "A partir del próximo mes, hay nuevas reglas para los viajes de negocios. Todos los viajes deben ser aprobados por tu jefe al menos dos semanas antes de viajar.",
+      "Los empleados deben reservar clase económica para vuelos de menos de seis horas. Para vuelos más largos, puedes pedir clase ejecutiva, pero el director de finanzas debe aprobarlo.",
+      "Por favor, guarda todos tus comprobantes. Debes enviarlos con tu rendición de gastos dentro de los diez días posteriores al viaje."
     ],
     "glossary": [
-      {"word": "study", "definition": "a piece of research", "translation_es": "estudio", "example": "The study shows that sleep is important."},
-      {"word": "double", "definition": "to become two times bigger", "translation_es": "duplicarse", "example": "Prices have doubled."},
-      {"word": "traffic", "definition": "the cars and other vehicles on a road", "translation_es": "tráfico", "example": "There is a lot of traffic in the morning."},
-      {"word": "bike lane", "definition": "a part of the road only for bicycles", "translation_es": "ciclovía", "example": "Use the bike lane, please."}
+      {"word": "approve", "definition": "to officially agree to something", "translation_es": "aprobar", "example": "The director approved the budget."},
+      {"word": "book", "definition": "to reserve a ticket, room or table", "translation_es": "reservar", "example": "I booked a hotel in Lima."},
+      {"word": "receipt", "definition": "a paper that shows you paid for something", "translation_es": "comprobante, boleta", "example": "Keep the receipt from the taxi."},
+      {"word": "expense report", "definition": "a document listing the money you spent for work", "translation_es": "rendición de gastos", "example": "Submit your expense report by Friday."}
     ],
     "questions": [
-      {"question": "What does the study show?", "options": ["Fewer people cycle", "More people cycle to work", "Cars are cheaper", "Bike lanes are safe"], "answer_index": 1, "explanation": "More people are cycling to work than five years ago.", "explanation_es": "Más personas van en bicicleta al trabajo que hace cinco años."},
-      {"question": "Why do some people like cycling?", "options": ["It is fast on busy roads", "They don't wait in traffic", "It is dangerous", "Their boss pays them"], "answer_index": 1, "explanation": "They don't have to wait in traffic.", "explanation_es": "No tienen que esperar en el tráfico."},
-      {"question": "What do cyclists want?", "options": ["More parking", "More safe bike lanes", "Cheaper bikes", "Fewer cyclists"], "answer_index": 1, "explanation": "They say cities need more safe bike lanes.", "explanation_es": "Dicen que las ciudades necesitan más ciclovías seguras."}
+      {"question": "When must your manager approve a trip?", "options": ["After the trip", "At least two weeks before", "One day before", "It is not necessary"], "answer_index": 1, "explanation": "Trips must be approved at least two weeks before travelling.", "explanation_es": "Los viajes deben aprobarse al menos dos semanas antes."},
+      {"question": "Who must agree to business class?", "options": ["Your manager", "The finance director", "Human Resources", "The travel agent"], "answer_index": 1, "explanation": "The finance director must agree.", "explanation_es": "El director de finanzas debe aprobarlo."},
+      {"question": "When must you send your receipts?", "options": ["Within ten days after the trip", "Before the trip", "At the end of the year", "Within two months"], "answer_index": 0, "explanation": "Within ten days after the trip, with the expense report.", "explanation_es": "Dentro de diez días después del viaje, con la rendición de gastos."}
     ]
   },
   {
-    "id": "lib-b1-sleep",
+    "id": "lib-b1-results",
     "level": "B1",
-    "title": "Why Teenagers Need More Sleep",
+    "topic": "finance",
+    "title": "Quarterly Results in Brief",
     "paragraphs": [
-      "Doctors say that teenagers need between eight and ten hours of sleep every night, but most of them get far less. Late-night phone use is one of the main reasons.",
-      "Research suggests that the light from screens tells the brain it is still daytime, which makes it harder to fall asleep. As a result, many students arrive at school tired and find it difficult to concentrate.",
-      "Some schools have decided to start classes later in the morning. Early results show that students' attendance and grades have improved."
+      "In the third quarter, revenue rose by 6% compared with the same period last year, mainly thanks to higher prices and strong demand from Asian customers.",
+      "However, operating costs increased by 9%, driven by energy prices and unplanned maintenance. As a result, the operating margin fell from 24% to 21%.",
+      "Management expects costs to stabilise in the fourth quarter. The company will focus on improving equipment availability and renegotiating its main energy contract."
     ],
     "translation_es": [
-      "Los médicos dicen que los adolescentes necesitan entre ocho y diez horas de sueño cada noche, pero la mayoría duerme mucho menos. El uso del teléfono hasta tarde es una de las razones principales.",
-      "Las investigaciones sugieren que la luz de las pantallas le dice al cerebro que todavía es de día, lo que hace más difícil quedarse dormido. Como resultado, muchos estudiantes llegan cansados al colegio y les cuesta concentrarse.",
-      "Algunos colegios han decidido empezar las clases más tarde en la mañana. Los primeros resultados muestran que la asistencia y las notas de los estudiantes han mejorado."
+      "En el tercer trimestre, los ingresos aumentaron un 6% en comparación con el mismo período del año anterior, principalmente gracias a precios más altos y a una fuerte demanda de clientes asiáticos.",
+      "Sin embargo, los costos operacionales aumentaron un 9%, impulsados por los precios de la energía y el mantenimiento no planificado. Como resultado, el margen operacional cayó del 24% al 21%.",
+      "La gerencia espera que los costos se estabilicen en el cuarto trimestre. La empresa se enfocará en mejorar la disponibilidad de los equipos y en renegociar su principal contrato de energía."
     ],
     "glossary": [
-      {"word": "far less", "definition": "much less", "translation_es": "mucho menos", "example": "I spend far less money now."},
-      {"word": "fall asleep", "definition": "to start sleeping", "translation_es": "quedarse dormido", "example": "I fell asleep on the sofa."},
-      {"word": "concentrate", "definition": "to give all your attention to something", "translation_es": "concentrarse", "example": "I can't concentrate with this noise."},
-      {"word": "attendance", "definition": "how often people go to a place, like school", "translation_es": "asistencia", "example": "Attendance at the meeting was low."},
-      {"word": "as a result", "definition": "because of this", "translation_es": "como resultado", "example": "It rained a lot. As a result, the match was cancelled."}
+      {"word": "revenue", "definition": "the total money a company receives from sales", "translation_es": "ingresos", "example": "Revenue grew by 6%."},
+      {"word": "operating costs", "definition": "the money needed to run the business every day", "translation_es": "costos operacionales", "example": "Operating costs are under control."},
+      {"word": "driven by", "definition": "caused mainly by", "translation_es": "impulsado por", "example": "Growth was driven by exports."},
+      {"word": "margin", "definition": "the percentage of revenue that is profit", "translation_es": "margen", "example": "Our margin improved this year."},
+      {"word": "availability", "definition": "the time that equipment is ready to work", "translation_es": "disponibilidad", "example": "Truck availability reached 90%."}
     ],
     "questions": [
-      {"question": "How much sleep do teenagers need?", "options": ["Six to seven hours", "Eight to ten hours", "Ten to twelve hours", "Five hours"], "answer_index": 1, "explanation": "Doctors say between eight and ten hours.", "explanation_es": "Los médicos dicen entre ocho y diez horas."},
-      {"question": "Why does screen light make sleeping harder?", "options": ["It is too loud", "It makes the brain think it is daytime", "It makes people hungry", "It is bad for the eyes"], "answer_index": 1, "explanation": "The light tells the brain it is still daytime.", "explanation_es": "La luz le dice al cerebro que todavía es de día."},
-      {"question": "What happened in schools that start later?", "options": ["Students slept in class", "Attendance and grades improved", "Teachers complained", "Nothing changed"], "answer_index": 1, "explanation": "Early results show attendance and grades improved.", "explanation_es": "Los primeros resultados muestran que la asistencia y las notas mejoraron."}
+      {"question": "Why did revenue increase?", "options": ["Lower costs", "Higher prices and strong Asian demand", "A new factory", "Fewer customers"], "answer_index": 1, "explanation": "Revenue rose thanks to higher prices and strong demand from Asian customers.", "explanation_es": "Los ingresos subieron por precios más altos y fuerte demanda asiática."},
+      {"question": "What happened to the operating margin?", "options": ["It rose to 24%", "It fell from 24% to 21%", "It stayed the same", "It fell to 9%"], "answer_index": 1, "explanation": "The margin fell from 24% to 21%.", "explanation_es": "El margen cayó del 24% al 21%."},
+      {"question": "What will the company focus on?", "options": ["Hiring more staff", "Equipment availability and the energy contract", "Opening new offices", "Reducing prices"], "answer_index": 1, "explanation": "It will improve equipment availability and renegotiate its energy contract.", "explanation_es": "Mejorará la disponibilidad de equipos y renegociará el contrato de energía."}
     ]
   },
   {
-    "id": "lib-b1-food-waste",
+    "id": "lib-b1-meetings",
     "level": "B1",
-    "title": "Supermarkets Fight Food Waste",
+    "topic": "meetings",
+    "title": "How to Run a Meeting That Gets Results",
     "paragraphs": [
-      "Every year, around a third of all food produced in the world is thrown away. Supermarkets are now trying different ideas to reduce this waste.",
-      "Some stores sell 'ugly' fruit and vegetables at lower prices. These products taste exactly the same, but they used to be rejected because of their shape or size.",
-      "Others use apps that let customers buy food close to its expiry date for a fraction of the normal price. Supporters say these ideas save money and help the environment at the same time."
+      "Many managers spend more than ten hours a week in meetings, yet a large number of those meetings end without clear decisions. A few simple habits can make a big difference.",
+      "First, send a short agenda at least a day in advance and make sure each item has an owner and a time limit. Second, start on time, even if someone is late, and remind people of the objective.",
+      "Finally, close the meeting by summarising the decisions and agreeing on the next steps: who will do what, and by when. Send these action points in writing on the same day."
     ],
     "translation_es": [
-      "Cada año, alrededor de un tercio de todos los alimentos que se producen en el mundo se bota. Los supermercados ahora están probando distintas ideas para reducir este desperdicio.",
-      "Algunas tiendas venden fruta y verdura 'fea' a precios más bajos. Estos productos saben exactamente igual, pero antes se rechazaban por su forma o tamaño.",
-      "Otras usan aplicaciones que permiten a los clientes comprar comida cerca de su fecha de vencimiento por una fracción del precio normal. Quienes las apoyan dicen que estas ideas ahorran dinero y ayudan al medioambiente al mismo tiempo."
+      "Muchos gerentes pasan más de diez horas a la semana en reuniones; sin embargo, un gran número de esas reuniones termina sin decisiones claras. Algunos hábitos simples pueden marcar una gran diferencia.",
+      "Primero, envía una agenda breve al menos con un día de anticipación y asegúrate de que cada punto tenga un responsable y un tiempo límite. Segundo, empieza a la hora, aunque alguien llegue tarde, y recuerda a todos el objetivo.",
+      "Por último, cierra la reunión resumiendo las decisiones y acordando los próximos pasos: quién hará qué y para cuándo. Envía estos compromisos por escrito el mismo día."
     ],
     "glossary": [
-      {"word": "waste", "definition": "things that are thrown away because they are not used", "translation_es": "desperdicio", "example": "We need to reduce plastic waste."},
-      {"word": "throw away", "definition": "to put something in the bin", "translation_es": "botar, tirar a la basura", "example": "Don't throw away that box."},
-      {"word": "reject", "definition": "to refuse to accept something", "translation_es": "rechazar", "example": "They rejected my idea."},
-      {"word": "expiry date", "definition": "the last day you should use a product", "translation_es": "fecha de vencimiento", "example": "Check the expiry date on the milk."},
-      {"word": "a fraction of", "definition": "a small part of", "translation_es": "una fracción de", "example": "It costs a fraction of the price."}
+      {"word": "agenda", "definition": "a list of topics for a meeting", "translation_es": "agenda, orden del día", "example": "I'll circulate the agenda tomorrow."},
+      {"word": "in advance", "definition": "before the time something happens", "translation_es": "con anticipación", "example": "Please confirm in advance."},
+      {"word": "owner", "definition": "the person responsible for a task", "translation_es": "responsable", "example": "Who is the owner of this action?"},
+      {"word": "next steps", "definition": "the actions agreed for after the meeting", "translation_es": "próximos pasos", "example": "Let's agree on the next steps."},
+      {"word": "action points", "definition": "tasks that people agreed to do", "translation_es": "compromisos, tareas acordadas", "example": "I'll send the action points this afternoon."}
     ],
     "questions": [
-      {"question": "How much food is thrown away every year?", "options": ["About half", "About a third", "About ten percent", "Almost all of it"], "answer_index": 1, "explanation": "Around a third of all food produced is thrown away.", "explanation_es": "Alrededor de un tercio de toda la comida producida se bota."},
-      {"question": "Why was 'ugly' fruit rejected before?", "options": ["It tasted bad", "Because of its shape or size", "It was expensive", "It was old"], "answer_index": 1, "explanation": "It used to be rejected because of its shape or size.", "explanation_es": "Antes se rechazaba por su forma o tamaño."},
-      {"question": "What do the apps allow customers to do?", "options": ["Order food from home", "Buy food near its expiry date cheaply", "Grow vegetables", "Complain about prices"], "answer_index": 1, "explanation": "They let customers buy food close to its expiry date for much less.", "explanation_es": "Permiten comprar comida cerca de su vencimiento por mucho menos."}
+      {"question": "What is the problem with many meetings?", "options": ["They are too short", "They end without clear decisions", "They have too many agendas", "They start too early"], "answer_index": 1, "explanation": "Many meetings end without clear decisions.", "explanation_es": "Muchas reuniones terminan sin decisiones claras."},
+      {"question": "What should each agenda item have?", "options": ["A presentation", "An owner and a time limit", "A budget", "A vote"], "answer_index": 1, "explanation": "Each item should have an owner and a time limit.", "explanation_es": "Cada punto debe tener un responsable y un tiempo límite."},
+      {"question": "When should you send the action points?", "options": ["The next week", "On the same day", "Before the meeting", "Only if someone asks"], "answer_index": 1, "explanation": "Send them in writing on the same day.", "explanation_es": "Envíalos por escrito el mismo día."}
     ]
   },
   {
-    "id": "lib-b2-four-day-week",
+    "id": "lib-b2-suppliers",
     "level": "B2",
-    "title": "Is the Four-Day Week the Future of Work?",
+    "topic": "negotiation",
+    "title": "Negotiating with Suppliers When Costs Are Rising",
     "paragraphs": [
-      "A growing number of companies are experimenting with a four-day working week, in which employees work fewer hours for the same salary. Supporters argue that shorter weeks lead to happier, healthier and more focused staff.",
-      "Trials in several countries have reported encouraging results: many firms said productivity remained stable or even increased, while staff reported lower levels of stress and burnout. Most of the companies involved decided to keep the new schedule once the trial had ended.",
-      "Critics, however, warn that the model may not suit every sector. Hospitals, schools and shops, for instance, need to be staffed every day, which means a shorter week could require hiring more people and increase costs."
+      "With input costs rising across most industries, procurement managers are under pressure to protect margins without damaging relationships with key suppliers.",
+      "Experienced negotiators recommend moving the conversation away from price alone. Longer contract terms, guaranteed volumes or faster payment can be valuable to a supplier and may justify a better price in return.",
+      "It is also essential to prepare a clear walk-away position and to understand the supplier's own cost pressures. A negotiation in which both sides feel heard is far more likely to produce an agreement that lasts."
     ],
     "translation_es": [
-      "Un número creciente de empresas está experimentando con una semana laboral de cuatro días, en la que los empleados trabajan menos horas por el mismo sueldo. Quienes la apoyan sostienen que las semanas más cortas generan trabajadores más felices, más sanos y más concentrados.",
-      "Pruebas en varios países han informado resultados alentadores: muchas empresas dijeron que la productividad se mantuvo estable o incluso aumentó, mientras que el personal informó menores niveles de estrés y agotamiento. La mayoría de las empresas participantes decidió mantener el nuevo horario una vez terminada la prueba.",
-      "Sin embargo, los críticos advierten que el modelo puede no servir para todos los sectores. Hospitales, colegios y tiendas, por ejemplo, necesitan personal todos los días, lo que significa que una semana más corta podría requerir contratar a más personas y aumentar los costos."
+      "Con el aumento de los costos de insumos en la mayoría de las industrias, los gerentes de abastecimiento están bajo presión para proteger los márgenes sin dañar la relación con los proveedores clave.",
+      "Los negociadores con experiencia recomiendan no centrar la conversación solo en el precio. Contratos más largos, volúmenes garantizados o pagos más rápidos pueden ser valiosos para un proveedor y justificar un mejor precio a cambio.",
+      "También es fundamental preparar una posición clara de retiro y comprender las presiones de costos del propio proveedor. Una negociación en la que ambas partes se sienten escuchadas tiene muchas más probabilidades de producir un acuerdo duradero."
     ],
     "glossary": [
-      {"word": "experiment with", "definition": "to try something new to see how it works", "translation_es": "experimentar con", "example": "The restaurant is experimenting with a new menu."},
-      {"word": "encouraging", "definition": "giving hope or confidence", "translation_es": "alentador", "example": "The first results are encouraging."},
-      {"word": "productivity", "definition": "how much work is done in a period of time", "translation_es": "productividad", "example": "New software improved productivity."},
-      {"word": "burnout", "definition": "extreme tiredness caused by working too hard", "translation_es": "agotamiento (laboral)", "example": "She took a break to avoid burnout."},
-      {"word": "suit", "definition": "to be right or acceptable for someone or something", "translation_es": "convenir, servir para", "example": "This job doesn't suit me."},
-      {"word": "staff", "definition": "to provide workers for a place", "translation_es": "dotar de personal", "example": "The office is staffed by volunteers."}
+      {"word": "procurement", "definition": "the process of buying goods and services for a company", "translation_es": "abastecimiento, compras", "example": "Procurement launched a new tender."},
+      {"word": "under pressure", "definition": "expected to achieve something difficult", "translation_es": "bajo presión", "example": "The team is under pressure to deliver."},
+      {"word": "in return", "definition": "as an exchange for something", "translation_es": "a cambio", "example": "We offered faster payment in return for a discount."},
+      {"word": "walk-away position", "definition": "the point at which you will stop negotiating", "translation_es": "posición de retiro (límite de negociación)", "example": "Define your walk-away position before the meeting."},
+      {"word": "key supplier", "definition": "a very important supplier", "translation_es": "proveedor clave", "example": "They are a key supplier of spare parts."}
     ],
     "questions": [
-      {"question": "What is a four-day week, according to the article?", "options": ["Working longer days for more money", "Working fewer hours for the same salary", "Working only from home", "Taking unpaid holidays"], "answer_index": 1, "explanation": "Employees work fewer hours for the same salary.", "explanation_es": "Los empleados trabajan menos horas por el mismo sueldo."},
-      {"question": "What happened to productivity in many trials?", "options": ["It fell sharply", "It stayed stable or increased", "It was not measured", "It doubled everywhere"], "answer_index": 1, "explanation": "Many firms said productivity remained stable or even increased.", "explanation_es": "Muchas empresas dijeron que se mantuvo estable o incluso aumentó."},
-      {"question": "Why might the model be difficult for hospitals?", "options": ["Doctors don't want it", "They need staff every day", "It is illegal", "Patients prefer five days"], "answer_index": 1, "explanation": "They need to be staffed every day, which could mean hiring more people.", "explanation_es": "Necesitan personal todos los días, lo que podría implicar contratar más gente."}
+      {"question": "What is the main challenge for procurement managers?", "options": ["Finding new suppliers", "Protecting margins without damaging relationships", "Reducing the number of contracts", "Increasing prices"], "answer_index": 1, "explanation": "They must protect margins without damaging relationships with key suppliers.", "explanation_es": "Deben proteger los márgenes sin dañar la relación con proveedores clave."},
+      {"question": "What do experienced negotiators recommend?", "options": ["Talking only about price", "Offering other benefits, such as guaranteed volumes", "Changing suppliers often", "Avoiding long contracts"], "answer_index": 1, "explanation": "They recommend moving beyond price: longer terms, volumes or faster payment.", "explanation_es": "Recomiendan ir más allá del precio: plazos más largos, volúmenes o pagos más rápidos."},
+      {"question": "Which agreements tend to last?", "options": ["Those where both sides feel heard", "The cheapest ones", "The shortest ones", "Those without a walk-away position"], "answer_index": 0, "explanation": "Agreements where both sides feel heard are more likely to last.", "explanation_es": "Los acuerdos en los que ambas partes se sienten escuchadas tienden a durar más."}
     ]
   },
   {
-    "id": "lib-c1-misinformation",
+    "id": "lib-c1-maintenance",
     "level": "C1",
-    "title": "Can We Inoculate People Against Misinformation?",
+    "topic": "operations",
+    "title": "Predictive Maintenance: From Cost Centre to Competitive Advantage",
     "paragraphs": [
-      "For years, the standard response to false information online has been to debunk it after it spreads. Yet a growing body of research suggests that corrections often arrive too late, reaching only a fraction of the people who saw the original claim.",
-      "Some psychologists are therefore championing an approach known as 'prebunking'. Rather than correcting specific falsehoods, it exposes people to weakened examples of common manipulation techniques, such as emotionally charged language or false dilemmas, so that they learn to recognise them in advance.",
-      "Early studies indicate that short videos explaining these tactics can measurably improve people's ability to spot misleading content. Sceptics caution, though, that the effect may fade over time and that the people most susceptible to misinformation are also the least likely to engage with such material."
+      "For decades, maintenance departments in heavy industry were regarded primarily as a cost centre: a necessary expense to be minimised. That perception is shifting as operators recognise the outsized impact that unplanned downtime has on production and safety.",
+      "Predictive maintenance, which relies on sensors and data analytics to anticipate equipment failures before they occur, allows companies to schedule interventions at the least disruptive moment. Early adopters in mining report double-digit reductions in unplanned stoppages and a measurable extension of component life.",
+      "Yet the technology alone rarely delivers. The most successful programmes pair it with clear ownership, reliable data and a culture in which planners and operators trust the alerts enough to act on them. Without that, sophisticated dashboards risk becoming expensive decorations."
     ],
     "translation_es": [
-      "Durante años, la respuesta habitual a la información falsa en internet ha sido desmentirla después de que se difunde. Sin embargo, un creciente número de investigaciones sugiere que las correcciones a menudo llegan demasiado tarde y alcanzan solo a una fracción de las personas que vieron la afirmación original.",
-      "Por eso, algunos psicólogos están promoviendo un enfoque conocido como 'prebunking' (desmentir por adelantado). En lugar de corregir falsedades específicas, expone a las personas a ejemplos atenuados de técnicas de manipulación comunes, como el lenguaje con alta carga emocional o los falsos dilemas, para que aprendan a reconocerlas de antemano.",
-      "Los primeros estudios indican que videos cortos que explican estas tácticas pueden mejorar de forma medible la capacidad de las personas para detectar contenido engañoso. No obstante, los escépticos advierten que el efecto puede desvanecerse con el tiempo y que las personas más susceptibles a la desinformación son también las menos propensas a interactuar con ese tipo de material."
+      "Durante décadas, los departamentos de mantenimiento de la industria pesada fueron vistos principalmente como un centro de costos: un gasto necesario que había que minimizar. Esa percepción está cambiando a medida que los operadores reconocen el enorme impacto que las detenciones no planificadas tienen en la producción y la seguridad.",
+      "El mantenimiento predictivo, que se basa en sensores y análisis de datos para anticipar fallas de los equipos antes de que ocurran, permite a las empresas programar intervenciones en el momento menos disruptivo. Las empresas mineras pioneras informan reducciones de dos dígitos en las detenciones no planificadas y una extensión medible de la vida útil de los componentes.",
+      "Sin embargo, la tecnología por sí sola rara vez da resultados. Los programas más exitosos la combinan con responsabilidades claras, datos confiables y una cultura en la que planificadores y operadores confían en las alertas lo suficiente como para actuar en consecuencia. Sin eso, los paneles más sofisticados corren el riesgo de convertirse en adornos costosos."
     ],
     "glossary": [
-      {"word": "debunk", "definition": "to show that a belief or claim is false", "translation_es": "desmentir", "example": "The article debunks several popular myths."},
-      {"word": "a growing body of", "definition": "an increasing amount of (evidence, research)", "translation_es": "un creciente conjunto de", "example": "A growing body of evidence links diet to mood."},
-      {"word": "champion", "definition": "to publicly support or defend an idea", "translation_es": "promover, defender", "example": "She has championed women's rights for decades."},
-      {"word": "false dilemma", "definition": "presenting only two options when more exist", "translation_es": "falso dilema", "example": "'You're with us or against us' is a false dilemma."},
-      {"word": "measurably", "definition": "in a way that can be measured", "translation_es": "de forma medible", "example": "The new method measurably reduced errors."},
-      {"word": "susceptible to", "definition": "easily influenced or affected by", "translation_es": "susceptible a", "example": "Children are more susceptible to infections."}
+      {"word": "cost centre", "definition": "a department that adds costs but does not directly generate revenue", "translation_es": "centro de costos", "example": "IT is often treated as a cost centre."},
+      {"word": "downtime", "definition": "time when equipment is not operating", "translation_es": "tiempo de detención", "example": "Unplanned downtime cost us two days of production."},
+      {"word": "outsized", "definition": "much larger than usual or expected", "translation_es": "desproporcionado, enorme", "example": "The decision had an outsized impact on costs."},
+      {"word": "early adopter", "definition": "a company that uses a new technology before most others", "translation_es": "pionero, adoptante temprano", "example": "We were early adopters of autonomous trucks."},
+      {"word": "double-digit", "definition": "a percentage of 10 or more", "translation_es": "de dos dígitos", "example": "We achieved double-digit growth."},
+      {"word": "act on", "definition": "to take action because of information or advice", "translation_es": "actuar en base a", "example": "We need to act on these findings quickly."}
     ],
     "questions": [
-      {"question": "What is the main problem with debunking, according to the article?", "options": ["It is too expensive", "Corrections arrive late and reach few people", "It makes people angry", "It spreads more false information"], "answer_index": 1, "explanation": "Corrections often arrive too late and reach only a fraction of the audience.", "explanation_es": "Las correcciones suelen llegar tarde y alcanzan solo a una fracción del público."},
-      {"question": "How does prebunking work?", "options": ["It deletes false posts", "It teaches people to recognise manipulation techniques in advance", "It fines people who share lies", "It corrects each false claim individually"], "answer_index": 1, "explanation": "It exposes people to weakened examples of manipulation techniques so they learn to recognise them.", "explanation_es": "Expone a las personas a ejemplos atenuados de técnicas de manipulación para que aprendan a reconocerlas."},
-      {"question": "What concern do sceptics raise?", "options": ["Videos are too long", "The effect may fade and may not reach the most vulnerable", "Psychologists disagree on the definition", "It only works for children"], "answer_index": 1, "explanation": "The effect may fade, and the most susceptible people are least likely to engage.", "explanation_es": "El efecto puede desvanecerse y las personas más susceptibles son las menos propensas a participar."}
+      {"question": "How was maintenance traditionally seen?", "options": ["As a source of revenue", "As a cost to be minimised", "As a safety risk", "As a competitive advantage"], "answer_index": 1, "explanation": "It was regarded primarily as a cost centre, an expense to be minimised.", "explanation_es": "Se veía principalmente como un centro de costos, un gasto que había que minimizar."},
+      {"question": "What does predictive maintenance allow companies to do?", "options": ["Eliminate all maintenance", "Schedule interventions at the least disruptive moment", "Replace staff with sensors", "Avoid buying new equipment"], "answer_index": 1, "explanation": "It anticipates failures so interventions can be scheduled at the least disruptive moment.", "explanation_es": "Anticipa fallas para programar intervenciones en el momento menos disruptivo."},
+      {"question": "According to the author, what makes programmes successful?", "options": ["More expensive dashboards", "Technology combined with ownership, reliable data and trust", "Fewer planners", "Stopping production regularly"], "answer_index": 1, "explanation": "Success comes from pairing the technology with clear ownership, reliable data and a culture of trust.", "explanation_es": "El éxito viene de combinar la tecnología con responsabilidades claras, datos confiables y una cultura de confianza."}
     ]
   }
 ]

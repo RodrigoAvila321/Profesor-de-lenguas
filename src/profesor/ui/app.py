@@ -7,20 +7,23 @@ import flet as ft
 from ..config import Settings, SettingsStore
 from ..db import Database
 from ..services.ai import Tutor
+from . import theme as th
 from .widgets import AudioPlayer
 
 WIDE_BREAKPOINT = 840
 
 NAV = [
     # key, label, icon, selected icon, shown in mobile bottom bar
-    ("home", "Home", ft.Icons.HOME_OUTLINED, ft.Icons.HOME_ROUNDED, True),
-    ("reading", "Reading", ft.Icons.MENU_BOOK_OUTLINED, ft.Icons.MENU_BOOK_ROUNDED, True),
-    ("listening", "Listening", ft.Icons.HEADPHONES_OUTLINED, ft.Icons.HEADPHONES_ROUNDED, True),
+    ("home", "Dashboard", ft.Icons.DASHBOARD_OUTLINED, ft.Icons.DASHBOARD_ROUNDED, True),
+    ("reading", "Reading", ft.Icons.ARTICLE_OUTLINED, ft.Icons.ARTICLE_ROUNDED, True),
+    ("listening", "Listening", ft.Icons.HEADSET_OUTLINED, ft.Icons.HEADSET_ROUNDED, True),
     ("speaking", "Speaking", ft.Icons.RECORD_VOICE_OVER_OUTLINED, ft.Icons.RECORD_VOICE_OVER_ROUNDED, True),
-    ("writing", "Writing", ft.Icons.EDIT_NOTE_OUTLINED, ft.Icons.EDIT_NOTE_ROUNDED, True),
-    ("vocabulary", "Words", ft.Icons.STYLE_OUTLINED, ft.Icons.STYLE_ROUNDED, False),
+    ("writing", "Writing", ft.Icons.EDIT_DOCUMENT, ft.Icons.EDIT_DOCUMENT, True),
+    ("vocabulary", "Vocabulary", ft.Icons.TRANSLATE_OUTLINED, ft.Icons.TRANSLATE_ROUNDED, False),
     ("settings", "Settings", ft.Icons.SETTINGS_OUTLINED, ft.Icons.SETTINGS_ROUNDED, False),
 ]
+
+RAIL_FG = ft.Colors.with_opacity(0.70, ft.Colors.WHITE)
 
 
 class App:
@@ -36,7 +39,7 @@ class App:
         self._views: dict = {}
         self.current = "home"
         self._wide: bool | None = None
-        self.body = ft.Container(expand=True, padding=ft.Padding.symmetric(horizontal=16, vertical=12))
+        self.body = ft.Container(expand=True, padding=ft.Padding.symmetric(horizontal=16, vertical=16))
         self.inner = ft.Container()
         self.scroller = ft.Column([self.inner], scroll=ft.ScrollMode.AUTO, expand=True, horizontal_alignment=ft.CrossAxisAlignment.CENTER)
         self.body.content = self.scroller
@@ -46,8 +49,9 @@ class App:
         p = self.page
         p.title = "Profesor de Lenguas"
         p.padding = 0
-        p.theme = ft.Theme(color_scheme_seed=ft.Colors.INDIGO, use_material3=True)
-        p.dark_theme = ft.Theme(color_scheme_seed=ft.Colors.INDIGO, use_material3=True)
+        p.theme = th.build_theme(dark=False)
+        p.dark_theme = th.build_theme(dark=True)
+        p.bgcolor = ft.Colors.SURFACE_CONTAINER_LOW
         self.apply_theme_mode()
         p.on_resize = self._on_resize
         self._layout()
@@ -88,36 +92,78 @@ class App:
             self.rail = ft.NavigationRail(
                 selected_index=self._nav_index(self.current, mobile=False),
                 label_type=ft.NavigationRailLabelType.ALL,
-                min_width=90,
-                group_alignment=-0.85,
+                min_width=96,
+                group_alignment=-0.8,
+                bgcolor=th.NAVY,
+                indicator_color=ft.Colors.with_opacity(0.16, ft.Colors.WHITE),
+                indicator_shape=ft.RoundedRectangleBorder(radius=8),
+                selected_label_text_style=ft.TextStyle(color=ft.Colors.WHITE, size=12, weight=ft.FontWeight.W_600),
+                unselected_label_text_style=ft.TextStyle(color=RAIL_FG, size=12),
                 leading=ft.Container(
                     content=ft.Column(
-                        [ft.Icon(ft.Icons.SCHOOL_ROUNDED, size=34, color=ft.Colors.PRIMARY), ft.Text("Profesor", size=12, weight=ft.FontWeight.BOLD)],
+                        [
+                            ft.Container(
+                                content=ft.Text("PL", size=16, weight=ft.FontWeight.W_800, color=th.NAVY),
+                                bgcolor=ft.Colors.WHITE,
+                                border_radius=8,
+                                width=40,
+                                height=40,
+                                alignment=ft.Alignment.CENTER,
+                            ),
+                            ft.Text("BUSINESS\nENGLISH", size=9, weight=ft.FontWeight.W_700, color=RAIL_FG, text_align=ft.TextAlign.CENTER, style=ft.TextStyle(letter_spacing=1.2)),
+                        ],
                         horizontal_alignment=ft.CrossAxisAlignment.CENTER,
-                        spacing=2,
+                        spacing=6,
                     ),
-                    padding=ft.Padding.only(top=12, bottom=12),
+                    padding=ft.Padding.only(top=18, bottom=18),
                 ),
-                destinations=[ft.NavigationRailDestination(icon=i, selected_icon=si, label=label) for _, label, i, si, _m in NAV],
+                destinations=[
+                    ft.NavigationRailDestination(icon=ft.Icon(i, color=RAIL_FG), selected_icon=ft.Icon(si, color=ft.Colors.WHITE), label=label)
+                    for _, label, i, si, _m in NAV
+                ],
                 on_change=self._on_rail,
             )
             p.appbar = None
             p.navigation_bar = None
-            p.add(ft.SafeArea(content=ft.Row([self.rail, ft.VerticalDivider(width=1), self.body], expand=True, spacing=0), expand=True))
+            p.add(ft.Row([self.rail, ft.SafeArea(content=self.body, expand=True)], expand=True, spacing=0))
         else:
             mobile = [n for n in NAV if n[4]]
             self.bar = ft.NavigationBar(
                 selected_index=self._nav_index(self.current, mobile=True) or 0,
                 destinations=[ft.NavigationBarDestination(icon=i, selected_icon=si, label=label) for _, label, i, si, _m in mobile],
                 on_change=self._on_bar,
-                label_behavior=ft.NavigationBarLabelBehavior.ONLY_SHOW_SELECTED,
+                label_behavior=ft.NavigationBarLabelBehavior.ALWAYS_SHOW,
+                bgcolor=ft.Colors.SURFACE_CONTAINER_LOWEST,
+                indicator_color=ft.Colors.PRIMARY_CONTAINER,
+                border=ft.Border.only(top=ft.BorderSide(1, ft.Colors.OUTLINE_VARIANT)),
             )
             p.navigation_bar = self.bar
             p.appbar = ft.AppBar(
-                title=ft.Row([ft.Icon(ft.Icons.SCHOOL_ROUNDED, color=ft.Colors.PRIMARY), ft.Text("Profesor de Lenguas", weight=ft.FontWeight.BOLD)], spacing=8),
+                bgcolor=th.NAVY,
+                title=ft.Row(
+                    [
+                        ft.Container(
+                            content=ft.Text("PL", size=13, weight=ft.FontWeight.W_800, color=th.NAVY),
+                            bgcolor=ft.Colors.WHITE,
+                            border_radius=6,
+                            width=30,
+                            height=30,
+                            alignment=ft.Alignment.CENTER,
+                        ),
+                        ft.Column(
+                            [
+                                ft.Text("Profesor de Lenguas", size=16, weight=ft.FontWeight.W_700, color=ft.Colors.WHITE),
+                                ft.Text("BUSINESS ENGLISH FOR MANAGERS", size=9, weight=ft.FontWeight.W_600, color=RAIL_FG, style=ft.TextStyle(letter_spacing=1.0)),
+                            ],
+                            spacing=0,
+                            tight=True,
+                        ),
+                    ],
+                    spacing=10,
+                ),
                 actions=[
-                    ft.IconButton(ft.Icons.STYLE_ROUNDED, tooltip="My words", on_click=lambda _: self.page.run_task(self.go, "vocabulary")),
-                    ft.IconButton(ft.Icons.SETTINGS_ROUNDED, tooltip="Settings", on_click=lambda _: self.page.run_task(self.go, "settings")),
+                    ft.IconButton(ft.Icons.TRANSLATE_ROUNDED, icon_color=ft.Colors.WHITE, tooltip="Vocabulary", on_click=lambda _: self.page.run_task(self.go, "vocabulary")),
+                    ft.IconButton(ft.Icons.SETTINGS_OUTLINED, icon_color=ft.Colors.WHITE, tooltip="Settings", on_click=lambda _: self.page.run_task(self.go, "settings")),
                 ],
             )
             p.add(ft.SafeArea(content=self.body, expand=True))

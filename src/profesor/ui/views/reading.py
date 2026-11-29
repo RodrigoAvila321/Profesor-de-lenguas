@@ -4,7 +4,9 @@ import flet as ft
 
 from ... import content
 from ... import levels as lv
+from ...config import TOPICS
 from ...services import news
+from .. import theme as th
 from .. import widgets as w
 from .base import BaseView
 
@@ -33,13 +35,14 @@ class ReadingView(BaseView):
         selector = ft.SegmentedButton(
             selected=[self.mode],
             segments=[
-                ft.Segment(value="news", label=ft.Text("Real news"), icon=ft.Icon(ft.Icons.NEWSPAPER_ROUNDED)),
-                ft.Segment(value="library", label=ft.Text("Graded library"), icon=ft.Icon(ft.Icons.LOCAL_LIBRARY_ROUNDED)),
+                ft.Segment(value="news", label=ft.Text("Business news"), icon=ft.Icon(ft.Icons.NEWSPAPER_ROUNDED)),
+                ft.Segment(value="library", label=ft.Text("Library"), icon=ft.Icon(ft.Icons.LOCAL_LIBRARY_OUTLINED)),
             ],
             on_change=self._on_mode,
+            show_selected_icon=False,
         )
         controls: list[ft.Control] = [
-            w.header("Reading", f"Read formal texts and real news. Your level: {self.level}.", f"Lee textos formales y noticias reales. Tu nivel: {self.level}.", "reading"),
+            w.header("Reading", f"Business and industry news from official sources, adapted to your level. Current level: {self.level}.", f"Noticias de negocios e industria de fuentes oficiales, adaptadas a tu nivel. Nivel actual: {self.level}.", "reading"),
             selector,
             self.list_area,
         ]
@@ -61,8 +64,15 @@ class ReadingView(BaseView):
                     w.card(
                         ft.Row(
                             [
-                                ft.Icon(ft.Icons.ARTICLE_ROUNDED, color=w.SKILL_COLORS["reading"]),
-                                ft.Column([ft.Text(t["title"], weight=ft.FontWeight.BOLD), ft.Text(f"{len(' '.join(t['paragraphs']).split())} words", size=12)], expand=True, spacing=2),
+                                ft.Icon(ft.Icons.ARTICLE_OUTLINED, color=w.SKILL_COLORS["reading"]),
+                                ft.Column(
+                                    [
+                                        ft.Text(t["title"], weight=ft.FontWeight.W_600),
+                                        ft.Row([w.tag(TOPICS.get(t.get("topic", ""), ("Business",))[0], w.SKILL_COLORS["reading"]), ft.Text(f"{len(' '.join(t['paragraphs']).split())} words", size=12, color=w.MUTED)], spacing=8),
+                                    ],
+                                    expand=True,
+                                    spacing=4,
+                                ),
                                 w.level_chip(t["level"], small=True),
                             ],
                             spacing=12,
@@ -71,14 +81,14 @@ class ReadingView(BaseView):
                     )
                 )
             self.list_area.content = ft.Column(
-                [w.bilingual("Short texts written for each level, with translation, glossary and questions. They work offline.", "Textos cortos escritos para cada nivel, con traducción, glosario y preguntas. Funcionan sin internet.", size=13), *items],
+                [w.bilingual("Business texts written for each level, with translation, glossary and questions. Available offline.", "Textos de negocios escritos para cada nivel, con traducción, glosario y preguntas. Disponibles sin conexión.", size=13, color=w.MUTED), *items],
                 spacing=8,
             )
             return
 
         head = ft.Row(
             [
-                ft.Text("Latest headlines from official news sources", weight=ft.FontWeight.W_500, expand=True),
+                ft.Text("Latest business and industry headlines", weight=ft.FontWeight.W_600, expand=True),
                 ft.IconButton(ft.Icons.REFRESH_ROUNDED, tooltip="Reload", on_click=lambda _: self.page.run_task(self._load_news)),
             ]
         )
@@ -91,7 +101,7 @@ class ReadingView(BaseView):
         if not self.app.news_cache:
             rows.append(
                 w.notice(
-                    "No news loaded. Check your internet connection, or use the Graded library.",
+                    "No news could be loaded. Check your internet connection or use the Library.",
                     "No se cargaron noticias. Revisa tu conexión a internet o usa la biblioteca por niveles.",
                     "info",
                 )
@@ -99,8 +109,8 @@ class ReadingView(BaseView):
         if lv.level_index(self.level) <= 2 and self.app.news_cache:
             rows.append(
                 w.bilingual(
-                    "Real news can be hard at your level. Open an article and press \"Adapt to my level\" to get a simpler version.",
-                    "Las noticias reales pueden ser difíciles para tu nivel. Abre un artículo y presiona \"Adapt to my level\" para obtener una versión más simple.",
+                    "Original articles may be above your current level. Open an article and select \"Adapt to my level\" for an accessible version that keeps the key business terms.",
+                    "Los artículos originales pueden superar tu nivel actual. Abre un artículo y selecciona \"Adapt to my level\" para obtener una versión accesible que conserva los términos de negocios clave.",
                     size=13,
                     italic=True,
                 )
@@ -111,12 +121,12 @@ class ReadingView(BaseView):
                 w.card(
                     ft.Column(
                         [
-                            ft.Text(item.title, weight=ft.FontWeight.BOLD, size=15),
+                            ft.Text(item.title, weight=ft.FontWeight.W_600, size=15),
                             ft.Text(item.summary[:180] + ("..." if len(item.summary) > 180 else ""), size=13, color=ft.Colors.ON_SURFACE_VARIANT) if item.summary else ft.Container(),
                             ft.Row(
                                 [
-                                    ft.Text(f"{item.source}{' · ' + item.published if item.published else ''}", size=12, color=w.SKILL_COLORS["reading"], expand=True),
-                                    ft.Icon(ft.Icons.CHECK_CIRCLE_ROUNDED, size=16, color=ft.Colors.GREEN) if item.title in seen else ft.Container(),
+                                    ft.Text(f"{item.source}{' · ' + item.published if item.published else ''}".upper(), size=11, weight=ft.FontWeight.W_600, color=w.SKILL_COLORS["reading"], expand=True),
+                                    ft.Icon(ft.Icons.CHECK_CIRCLE_ROUNDED, size=16, color=th.SUCCESS) if item.title in seen else ft.Container(),
                                 ]
                             ),
                         ],
@@ -147,7 +157,7 @@ class ReadingView(BaseView):
     def _open_library(self, t: dict) -> None:
         self.article = {
             "title": t["title"],
-            "source": "Profesor library",
+            "source": "Profesor Library",
             "published": "",
             "link": "",
             "paragraphs": t["paragraphs"],
@@ -207,7 +217,7 @@ class ReadingView(BaseView):
         self.rating_area = ft.Container(content=self._rating_card())
         meta =[ft.Text(a["source"] + (f" · {a['published']}" if a["published"] else ""), size=13, color=ft.Colors.ON_SURFACE_VARIANT), w.level_chip(a["level"], small=True)]
         if a["adapted"]:
-            meta.append(ft.Container(ft.Text(f"Adapted to {self.level}", size=11, color=ft.Colors.WHITE), bgcolor=ft.Colors.TEAL, border_radius=20, padding=ft.Padding.symmetric(horizontal=8, vertical=2)))
+            meta.append(w.tag(f"Adapted to {self.level}", th.SKILL_COLORS["listening"]))
         toolbar = [
             ft.Switch(label="Spanish translation", value=a["show_es"], on_change=self._toggle_translation),
             ft.TextButton("Listen", icon=ft.Icons.VOLUME_UP_ROUNDED, on_click=lambda _: self.page.run_task(self.play_text, " ".join(a["paragraphs"]))),
@@ -285,12 +295,12 @@ class ReadingView(BaseView):
     def _rating_card(self) -> ft.Control:
         a = self.article
         if a["rated"]:
-            return w.notice("Thanks! Your feedback helps the app choose texts for you.", "¡Gracias! Tu opinión ayuda a la app a elegir textos para ti.", "ok")
-        opts = [("easy", "Easy", ft.Icons.SENTIMENT_VERY_SATISFIED_ROUNDED, ft.Colors.GREEN), ("ok", "Just right", ft.Icons.SENTIMENT_SATISFIED_ROUNDED, ft.Colors.AMBER), ("hard", "Hard", ft.Icons.SENTIMENT_DISSATISFIED_ROUNDED, ft.Colors.RED)]
+            return w.notice("Thank you. Your rating calibrates the difficulty of future texts.", "Gracias. Tu evaluación calibra la dificultad de los próximos textos.", "ok")
+        opts = [("easy", "Easy", ft.Icons.KEYBOARD_ARROW_DOWN_ROUNDED, th.SUCCESS), ("ok", "Appropriate", ft.Icons.DRAG_HANDLE_ROUNDED, th.ACCENT), ("hard", "Challenging", ft.Icons.KEYBOARD_ARROW_UP_ROUNDED, th.DANGER)]
         return w.card(
             ft.Column(
                 [
-                    w.bilingual("How difficult was this text for you?", "¿Qué tan difícil fue este texto para ti?", size=16, weight=ft.FontWeight.W_500),
+                    w.bilingual("How would you rate the difficulty of this text?", "¿Cómo evaluarías la dificultad de este texto?", size=16, weight=ft.FontWeight.W_500),
                     ft.Row(
                         [ft.OutlinedButton(label, icon=ft.Icon(icon, color=color), on_click=lambda _, k=k: self._rate(k)) for k, label, icon, color in opts],
                         wrap=True,

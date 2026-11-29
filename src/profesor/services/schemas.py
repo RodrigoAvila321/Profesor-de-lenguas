@@ -59,7 +59,7 @@ WRITING_FEEDBACK = obj(
                     "correction": STR,
                     "type": {
                         "type": "string",
-                        "enum": ["grammar", "spelling", "vocabulary", "punctuation", "word_order", "style"],
+                        "enum": ["grammar", "spelling", "vocabulary", "punctuation", "word_order", "style", "tone"],
                     },
                     "explanation": STR,
                     "explanation_es": STR,
@@ -76,6 +76,8 @@ WRITING_FEEDBACK = obj(
                 }
             )
         ),
+        "register_feedback": STR,
+        "register_feedback_es": STR,
         "strengths": arr(STR),
         "next_steps": arr(STR),
         "next_steps_es": arr(STR),
@@ -109,6 +111,8 @@ SPEAKING_FEEDBACK = obj(
             )
         ),
         "natural_alternative": STR,
+        "register_feedback": STR,
+        "register_feedback_es": STR,
         "follow_up_question": STR,
         "follow_up_question_es": STR,
     }
@@ -199,5 +203,19 @@ SPEAKING_TASK = obj(
         "sentences": arr(STR),
         "question": STR,
         "question_es": STR,
+    }
+)
+
+SPEAKER = {"type": "string", "enum": ["A", "B"]}
+
+MEETING_DIALOGUE = obj(
+    {
+        "title": STR,
+        "context": STR,
+        "context_es": STR,
+        "speakers": arr(obj({"id": SPEAKER, "name": STR, "role": STR, "gender": {"type": "string", "enum": ["female", "male"]}})),
+        "lines": arr(obj({"speaker": SPEAKER, "text": STR, "translation_es": STR})),
+        "key_phrases": arr(obj({"phrase": STR, "meaning": STR, "meaning_es": STR})),
+        "questions": arr(QUIZ_QUESTION),
     }
 )

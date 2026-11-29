@@ -4,8 +4,9 @@ from dataclasses import replace
 
 import flet as ft
 
-from ...config import CLAUDE_MODELS, STT_PROVIDERS, TTS_PROVIDERS, VOICES, data_dir
+from ...config import CLAUDE_MODELS, STT_PROVIDERS, TOPICS, TTS_PROVIDERS, VOICES, data_dir
 from ...services.news import SOURCES
+from .. import theme as th
 from .. import widgets as w
 from .base import BaseView
 
@@ -32,21 +33,44 @@ class SettingsView(BaseView):
         self.stt = _dropdown("Speech recognition (your voice)", s.stt_provider, STT_PROVIDERS)
         self.stt_model = ft.TextField(label="OpenAI transcription model", value=s.openai_stt_model, dense=True)
         self.tts = _dropdown("Voice engine (audio lessons)", s.tts_provider, TTS_PROVIDERS)
-        self.voice = _dropdown("Voice", s.voice, VOICES)
+        self.voice = _dropdown("Main voice", s.voice, VOICES)
+        self.voice2 = _dropdown("Second voice (meeting simulations)", s.second_voice, VOICES)
+        self.job = ft.TextField(label="Job title", value=s.job_title, hint_text="e.g. Maintenance Manager")
+        self.industry = ft.TextField(label="Industry / sector", value=s.industry, hint_text="e.g. Mining")
+        chosen_topics = set(s.focus_topics or TOPICS.keys())
+        self.topics = {k: ft.Checkbox(label=v[0], value=k in chosen_topics) for k, v in TOPICS.items()}
         self.theme = _dropdown("Theme", s.theme_mode, {"system": "Same as device", "light": "Light", "dark": "Dark"})
         enabled = set(s.enabled_sources or SOURCES.keys())
         self.sources = {sid: ft.Checkbox(label=name, value=sid in enabled) for sid, (name, _url) in SOURCES.items()}
 
         self.set(
             [
-                w.header("Settings", "Connect the AI tutor and choose your voices.", "Conecta el tutor de IA y elige tus voces.", "grammar"),
+                w.header("Settings", "Your professional profile, AI coach and voice preferences.", "Tu perfil profesional, el coach de IA y tus preferencias de voz.", "grammar"),
                 w.card(
                     ft.Column(
                         [
-                            w.section_title("AI tutor (Claude)", ft.Icons.AUTO_AWESOME_ROUNDED),
+                            w.section_title("Professional profile", ft.Icons.BADGE_OUTLINED),
                             w.bilingual(
-                                "Needed for corrections, explanations, news adapted to your level and your study plan. Create a key at console.anthropic.com. Typical cost: a few cents per exercise.",
-                                "Necesaria para las correcciones, explicaciones, noticias adaptadas a tu nivel y tu plan de estudio. Crea una clave en console.anthropic.com. Costo típico: unos centavos de dólar por ejercicio.",
+                                "The AI coach uses your role, sector and priority topics to tailor news, meeting simulations, role-plays and feedback.",
+                                "El coach de IA usa tu cargo, sector y temas prioritarios para adaptar las noticias, simulaciones de reuniones, role-plays y la retroalimentación.",
+                                size=13,
+                            ),
+                            ft.ResponsiveRow([ft.Container(self.job, col={"xs": 12, "md": 6}), ft.Container(self.industry, col={"xs": 12, "md": 6})], spacing=12, run_spacing=10),
+                            w.overline("Priority topics"),
+                            ft.ResponsiveRow([ft.Container(cb, col={"xs": 12, "md": 6}) for cb in self.topics.values()], spacing=0, run_spacing=0),
+                        ],
+                        spacing=10,
+                        horizontal_alignment=ft.CrossAxisAlignment.STRETCH,
+                    ),
+                    padding=20,
+                ),
+                w.card(
+                    ft.Column(
+                        [
+                            w.section_title("AI coach (Claude)", ft.Icons.AUTO_AWESOME_OUTLINED),
+                            w.bilingual(
+                                "Required for corrections, explanations, adapted news and your development plan. Create a key at console.anthropic.com. Typical cost: a few US cents per exercise.",
+                                "Necesaria para las correcciones, explicaciones, noticias adaptadas y tu plan de desarrollo. Crea una clave en console.anthropic.com. Costo típico: algunos centavos de dólar por ejercicio.",
                                 size=13,
                             ),
                             self.anthropic,
@@ -72,6 +96,7 @@ class SettingsView(BaseView):
                             self.stt_model,
                             _full(self.tts),
                             _full(self.voice),
+                            _full(self.voice2),
                             ft.Row(
                                 [
                                     ft.OutlinedButton("Test voice", icon=ft.Icons.VOLUME_UP_ROUNDED, on_click=self._test_voice),
@@ -106,7 +131,7 @@ class SettingsView(BaseView):
                                 f"Tu progreso y tus claves se guardan solo en este dispositivo: {data_dir()}",
                                 size=13,
                             ),
-                            ft.OutlinedButton("Reset my progress", icon=ft.Icons.RESTART_ALT_ROUNDED, on_click=self._confirm_reset, style=ft.ButtonStyle(color=ft.Colors.RED)),
+                            ft.OutlinedButton("Reset my progress", icon=ft.Icons.RESTART_ALT_ROUNDED, on_click=self._confirm_reset, style=ft.ButtonStyle(color=th.DANGER)),
                         ],
                         spacing=10,
                         horizontal_alignment=ft.CrossAxisAlignment.STRETCH,
@@ -127,6 +152,10 @@ class SettingsView(BaseView):
             openai_stt_model=(self.stt_model.value or "gpt-4o-transcribe").strip(),
             tts_provider=self.tts.value or "edge",
             voice=self.voice.value or "en-US-AriaNeural",
+            second_voice=self.voice2.value or "en-GB-RyanNeural",
+            job_title=(self.job.value or "").strip(),
+            industry=(self.industry.value or "").strip(),
+            focus_topics=[k for k, cb in self.topics.items() if cb.value] or list(TOPICS),
             theme_mode=self.theme.value or "system",
             enabled_sources=[] if len(chosen) == len(self.sources) else chosen,
         )
@@ -144,7 +173,7 @@ class SettingsView(BaseView):
         old = self.app.settings
         self.app.settings = self._collect()
         try:
-            await self.play_text("Hello! I'm your English teacher. Let's practise together.")
+            await self.play_text("Good morning. Thank you for joining the meeting. Let's start with a quick update on this quarter's results.")
         finally:
             self.app.settings = old
 

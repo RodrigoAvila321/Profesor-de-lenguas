@@ -1,90 +1,90 @@
 {
   "speaking": {
     "A1": {
-      "sentences": ["My name is Laura and I live in Santiago.", "I have two brothers and one sister.", "I like music, pizza and the beach.", "Today is Monday and it is very hot.", "Can I have a glass of water, please?"],
+      "sentences": ["Good morning, everyone. Let's start the meeting.", "My name is Laura and I am the operations manager.", "The report is ready. I will send it today.", "Can you repeat that, please?", "Thank you for your time. See you next week."],
       "questions": [
-        {"q": "Tell me about your family.", "es": "Háblame de tu familia."},
-        {"q": "What do you do every morning?", "es": "¿Qué haces todas las mañanas?"},
-        {"q": "What is your favourite food? Why?", "es": "¿Cuál es tu comida favorita? ¿Por qué?"},
-        {"q": "Describe your house or apartment.", "es": "Describe tu casa o departamento."}
+        {"q": "Introduce yourself to a new colleague: your name, your job and your team.", "es": "Preséntate a un colega nuevo: tu nombre, tu cargo y tu equipo."},
+        {"q": "Describe your typical working day.", "es": "Describe tu día de trabajo típico."},
+        {"q": "Tell a visitor where your office is and what your company does.", "es": "Dile a un visitante dónde está tu oficina y a qué se dedica tu empresa."},
+        {"q": "Call a colleague to say you will be late for a meeting.", "es": "Llama a un colega para avisarle que llegarás tarde a una reunión."}
       ]
     },
     "A2": {
-      "sentences": ["Last weekend I visited my grandparents in the countryside.", "I usually take the bus to work because it is cheaper.", "Could you tell me where the nearest station is?", "I'm going to start a new course next month.", "We had dinner at a small Italian restaurant."],
+      "sentences": ["Last month we finished the project two weeks early.", "Could we move the meeting to Thursday afternoon?", "Sales were higher than we expected this quarter.", "I'm calling about the order we placed last week.", "Let me check the numbers and get back to you."],
       "questions": [
-        {"q": "What did you do last weekend?", "es": "¿Qué hiciste el fin de semana pasado?"},
-        {"q": "Describe a typical day at your work or school.", "es": "Describe un día típico en tu trabajo o estudios."},
-        {"q": "What are your plans for your next holiday?", "es": "¿Cuáles son tus planes para tus próximas vacaciones?"},
-        {"q": "Tell me about a friend you like spending time with.", "es": "Háblame de un amigo con quien te gusta pasar tiempo."}
+        {"q": "Explain to your team what you did last week and what you will do this week.", "es": "Explica a tu equipo qué hiciste la semana pasada y qué harás esta semana."},
+        {"q": "Call a supplier to ask why your order is late.", "es": "Llama a un proveedor para preguntar por qué tu pedido está atrasado."},
+        {"q": "Describe a problem at work and how you solved it.", "es": "Describe un problema en el trabajo y cómo lo resolviste."},
+        {"q": "Ask your manager for a day off next week and explain why.", "es": "Pide a tu jefe un día libre la próxima semana y explica por qué."}
       ]
     },
     "B1": {
-      "sentences": ["I've been learning English for a few years, but I still need more practice.", "If I had more free time, I would travel around South America.", "The film was better than I expected, especially the ending.", "I think public transport should be cheaper for students.", "She told me that she was looking for a new job."],
+      "sentences": ["Thanks for joining. Today we need to agree on next year's budget.", "If we reduce downtime by five percent, we will meet our production target.", "I see your point, but I think we should look at the costs first.", "Could you send me a summary of the main action points?", "The project has been delayed because one of our suppliers went out of business."],
       "questions": [
-        {"q": "What is the best trip you have ever taken? Why?", "es": "¿Cuál es el mejor viaje que has hecho? ¿Por qué?"},
-        {"q": "Do you prefer working from home or at an office? Explain.", "es": "¿Prefieres trabajar desde casa o en una oficina? Explica."},
-        {"q": "Describe a problem you solved recently.", "es": "Describe un problema que resolviste hace poco."},
-        {"q": "How has technology changed the way you study or work?", "es": "¿Cómo ha cambiado la tecnología tu forma de estudiar o trabajar?"}
+        {"q": "Open a team meeting: welcome people, explain the objective and present the agenda.", "es": "Abre una reunión de equipo: da la bienvenida, explica el objetivo y presenta la agenda."},
+        {"q": "Present last month's main results to your manager: one good result and one problem.", "es": "Presenta a tu jefe los principales resultados del mes pasado: un buen resultado y un problema."},
+        {"q": "A client complains about a late delivery. Apologise and propose a solution.", "es": "Un cliente reclama por una entrega atrasada. Discúlpate y propone una solución."},
+        {"q": "Explain a new safety procedure to your team and why it is important.", "es": "Explica a tu equipo un nuevo procedimiento de seguridad y por qué es importante."}
       ]
     },
     "B2": {
-      "sentences": ["Despite the heavy rain, thousands of people turned up for the concert.", "The government has announced new measures to tackle rising housing costs.", "Had I known about the delay, I would have booked a later flight.", "It's widely believed that regular exercise improves mental health.", "The company is considering whether to expand into new markets."],
+      "sentences": ["Overall, we're on track, although maintenance costs are slightly above budget.", "I'd like to propose a different approach that could save us around ten percent.", "We're willing to commit to higher volumes, provided that the price is fixed for two years.", "To put it simply, the main driver of the variance was the increase in energy prices.", "Before we move on, could we confirm who is responsible for each action?"],
       "questions": [
-        {"q": "Should social media companies be responsible for the content users post? Why?", "es": "¿Deberían las redes sociales ser responsables del contenido que publican los usuarios? ¿Por qué?"},
-        {"q": "What are the advantages and disadvantages of living in a big city?", "es": "¿Cuáles son las ventajas y desventajas de vivir en una gran ciudad?"},
-        {"q": "Describe a decision that changed your life.", "es": "Describe una decisión que cambió tu vida."},
-        {"q": "How can individuals help to fight climate change?", "es": "¿Cómo pueden las personas ayudar a combatir el cambio climático?"}
+        {"q": "Your director asks why maintenance costs are 8% over budget. Explain the causes and your plan.", "es": "Tu director pregunta por qué los costos de mantenimiento están 8% sobre el presupuesto. Explica las causas y tu plan."},
+        {"q": "Negotiate with a supplier: you want a 5% discount in exchange for a longer contract.", "es": "Negocia con un proveedor: quieres un 5% de descuento a cambio de un contrato más largo."},
+        {"q": "Present a proposal to improve a process in your area: the problem, the solution and the benefits.", "es": "Presenta una propuesta para mejorar un proceso de tu área: el problema, la solución y los beneficios."},
+        {"q": "A team member is underperforming. Give them feedback in a constructive way.", "es": "Un integrante del equipo no está rindiendo. Dale retroalimentación de forma constructiva."}
       ]
     },
     "C1": {
-      "sentences": ["The findings, while preliminary, raise serious questions about current safety standards.", "Not until the final report was published did the full extent of the problem become clear.", "Critics argue that the reform does little to address the underlying causes of inequality.", "It remains to be seen whether the agreement will hold in the long term.", "Her proposal was met with a mixture of enthusiasm and scepticism."],
+      "sentences": ["While the headline figures look encouraging, the underlying trend is more concerning.", "I'd urge caution before we commit to a timeline we may not be able to meet.", "Our priority is to mitigate the risk of unplanned shutdowns without compromising safety.", "Let me play devil's advocate for a moment: what happens if commodity prices fall?", "In light of these results, I'd recommend that we re-phase the investment over three years."],
       "questions": [
-        {"q": "To what extent should governments regulate artificial intelligence?", "es": "¿Hasta qué punto deberían los gobiernos regular la inteligencia artificial?"},
-        {"q": "Is a university degree still essential for a successful career? Discuss.", "es": "¿Sigue siendo esencial un título universitario para una carrera exitosa? Discute."},
-        {"q": "What role does the media play in shaping public opinion?", "es": "¿Qué papel juegan los medios en la formación de la opinión pública?"},
-        {"q": "Describe a cultural difference that surprised you and explain why.", "es": "Describe una diferencia cultural que te sorprendió y explica por qué."}
+        {"q": "Present your area's annual results to the board, including one key risk for next year.", "es": "Presenta al directorio los resultados anuales de tu área, incluyendo un riesgo clave para el próximo año."},
+        {"q": "Persuade senior management to invest in predictive maintenance or a similar improvement.", "es": "Persuade a la alta gerencia para que invierta en mantenimiento predictivo u otra mejora similar."},
+        {"q": "Explain a serious incident to the executive committee: what happened, the impact and the corrective actions.", "es": "Explica un incidente grave al comité ejecutivo: qué ocurrió, el impacto y las acciones correctivas."},
+        {"q": "Handle a difficult question from an investor about falling margins.", "es": "Responde una pregunta difícil de un inversionista sobre la caída de los márgenes."}
       ]
     },
     "C2": {
-      "sentences": ["Notwithstanding the committee's reservations, the bill was passed by a narrow margin.", "The novel's ambiguity is precisely what has kept critics debating it for decades.", "Seldom has a single policy provoked such a polarised response from the public.", "The ramifications of the ruling are likely to be felt well beyond the industry.", "His remarks, though ostensibly conciliatory, did little to defuse the tension."],
+      "sentences": ["Notwithstanding the short-term volatility, our fundamentals remain sound.", "The ramifications of this decision will be felt well beyond the current financial year.", "We should be wary of drawing firm conclusions from a single quarter's data.", "Far from being a setback, this delay gives us an opportunity to reassess our priorities.", "I'd be reluctant to endorse the proposal until the assumptions have been stress-tested."],
       "questions": [
-        {"q": "Can economic growth ever be truly sustainable? Argue your position.", "es": "¿Puede el crecimiento económico ser realmente sostenible? Argumenta tu postura."},
-        {"q": "How should societies balance individual privacy and collective security?", "es": "¿Cómo deberían las sociedades equilibrar la privacidad individual y la seguridad colectiva?"},
-        {"q": "Is it ethical to use genetic engineering to enhance human abilities?", "es": "¿Es ético usar la ingeniería genética para mejorar las capacidades humanas?"},
-        {"q": "Reflect on how language shapes the way we think.", "es": "Reflexiona sobre cómo el lenguaje moldea nuestra forma de pensar."}
+        {"q": "Lead a strategic discussion: should the company expand into a new market or consolidate its current operations?", "es": "Lidera una discusión estratégica: ¿la empresa debería expandirse a un nuevo mercado o consolidar sus operaciones actuales?"},
+        {"q": "Respond to a journalist's challenging question about your company's environmental impact.", "es": "Responde la pregunta desafiante de un periodista sobre el impacto ambiental de tu empresa."},
+        {"q": "Mediate a disagreement between two senior managers about budget priorities.", "es": "Media en un desacuerdo entre dos gerentes senior sobre las prioridades del presupuesto."},
+        {"q": "Deliver bad news to your team about a restructuring while maintaining their trust.", "es": "Comunica malas noticias a tu equipo sobre una reestructuración manteniendo su confianza."}
       ]
     }
   },
   "writing": {
     "A1": [
-      {"task": "Write 4-6 sentences about yourself: your name, age, city, family and what you like.", "es": "Escribe 4 a 6 oraciones sobre ti: tu nombre, edad, ciudad, familia y lo que te gusta.", "min_words": 30},
-      {"task": "Write a short message to a friend inviting them to your birthday party. Say the day, time and place.", "es": "Escribe un mensaje corto a un amigo invitándolo a tu cumpleaños. Indica el día, la hora y el lugar.", "min_words": 25},
-      {"task": "Describe your favourite room in your house.", "es": "Describe tu habitación favorita de tu casa.", "min_words": 30}
+      {"task": "Write a short email to introduce yourself to your new team: your name, your job and your experience.", "es": "Escribe un correo breve para presentarte a tu nuevo equipo: tu nombre, tu cargo y tu experiencia.", "min_words": 35},
+      {"task": "Write a message to invite your team to a meeting. Include the day, time, place and topic.", "es": "Escribe un mensaje para invitar a tu equipo a una reunión. Incluye el día, la hora, el lugar y el tema.", "min_words": 30},
+      {"task": "Describe your company and your department in 5-6 sentences.", "es": "Describe tu empresa y tu departamento en 5 a 6 oraciones.", "min_words": 40}
     ],
     "A2": [
-      {"task": "Write an email to a friend about your last holiday: where you went, what you did and what you liked.", "es": "Escribe un correo a un amigo sobre tus últimas vacaciones: adónde fuiste, qué hiciste y qué te gustó.", "min_words": 60},
-      {"task": "Describe your daily routine on a working day.", "es": "Describe tu rutina diaria en un día de trabajo o estudio.", "min_words": 60},
-      {"task": "Write a short review of a restaurant or café you know.", "es": "Escribe una reseña corta de un restaurante o café que conozcas.", "min_words": 50}
+      {"task": "Write an email to a supplier asking about a late order. Ask when it will arrive.", "es": "Escribe un correo a un proveedor preguntando por un pedido atrasado. Pregunta cuándo llegará.", "min_words": 60},
+      {"task": "Write a short update for your manager about what your team did this week.", "es": "Escribe una breve actualización para tu jefe sobre lo que hizo tu equipo esta semana.", "min_words": 60},
+      {"task": "Write an email to reschedule a meeting. Apologise and suggest two new times.", "es": "Escribe un correo para reprogramar una reunión. Discúlpate y sugiere dos nuevos horarios.", "min_words": 50}
     ],
     "B1": [
-      {"task": "Write an email to your manager asking for a day off next week. Explain why and suggest how your work will be covered.", "es": "Escribe un correo a tu jefe pidiendo un día libre la próxima semana. Explica por qué y sugiere cómo se cubrirá tu trabajo.", "min_words": 100},
-      {"task": "Some people think that children should not have smartphones before the age of 14. What do you think? Give reasons.", "es": "Algunas personas piensan que los niños no deberían tener smartphone antes de los 14 años. ¿Qué opinas? Da razones.", "min_words": 120},
-      {"task": "Write a story that begins: 'When I opened the door, I couldn't believe my eyes.'", "es": "Escribe una historia que comience: 'Cuando abrí la puerta, no podía creer lo que veía.'", "min_words": 120}
+      {"task": "Write the minutes of a meeting: topics discussed, decisions and action points with owners and dates.", "es": "Redacta el acta de una reunión: temas tratados, decisiones y tareas con responsables y fechas.", "min_words": 120},
+      {"task": "Write an email to a client apologising for a delay and explaining the steps you are taking.", "es": "Escribe un correo a un cliente disculpándote por un retraso y explicando las medidas que estás tomando.", "min_words": 110},
+      {"task": "Write a short report on your area's monthly KPIs: one that improved, one that got worse, and why.", "es": "Escribe un breve informe sobre los KPIs mensuales de tu área: uno que mejoró, otro que empeoró y por qué.", "min_words": 120}
     ],
     "B2": [
-      {"task": "Write an opinion essay: 'Remote work is better for both employees and companies.' Discuss both sides and give your opinion.", "es": "Escribe un ensayo de opinión: 'El trabajo remoto es mejor para empleados y empresas.' Discute ambos lados y da tu opinión.", "min_words": 200},
-      {"task": "Write a formal complaint to an airline about a cancelled flight and the poor customer service you received.", "es": "Escribe un reclamo formal a una aerolínea por un vuelo cancelado y la mala atención que recibiste.", "min_words": 180},
-      {"task": "Write a report for your city council suggesting ways to improve public spaces for young people.", "es": "Escribe un informe para tu municipio sugiriendo formas de mejorar los espacios públicos para los jóvenes.", "min_words": 200}
+      {"task": "Write an executive summary of a project for senior management: objective, progress, risks and next steps.", "es": "Redacta un resumen ejecutivo de un proyecto para la alta gerencia: objetivo, avance, riesgos y próximos pasos.", "min_words": 180},
+      {"task": "Write a negotiation email to a supplier proposing a longer contract in exchange for a price reduction.", "es": "Escribe un correo de negociación a un proveedor proponiendo un contrato más largo a cambio de una rebaja de precio.", "min_words": 170},
+      {"task": "Write an incident report: what happened, the impact on production or safety, root cause and corrective actions.", "es": "Redacta un informe de incidente: qué ocurrió, el impacto en producción o seguridad, causa raíz y acciones correctivas.", "min_words": 180}
     ],
     "C1": [
-      {"task": "Write an essay discussing whether artificial intelligence will create more jobs than it destroys.", "es": "Escribe un ensayo que discuta si la inteligencia artificial creará más empleos de los que destruirá.", "min_words": 250},
-      {"task": "Write a proposal to your company's management for a sustainability programme, including costs and benefits.", "es": "Escribe una propuesta a la gerencia de tu empresa para un programa de sostenibilidad, incluyendo costos y beneficios.", "min_words": 250},
-      {"task": "Write a review of a book, series or film that made you think differently about an issue.", "es": "Escribe una reseña de un libro, serie o película que te hizo pensar distinto sobre un tema.", "min_words": 220}
+      {"task": "Write a business case to justify an investment in your area (e.g. new equipment or software): costs, benefits, risks and recommendation.", "es": "Redacta un caso de negocio para justificar una inversión en tu área (por ejemplo, equipos o software): costos, beneficios, riesgos y recomendación.", "min_words": 250},
+      {"task": "Write a memo to the executive committee explaining a significant budget variance and your proposed corrective plan.", "es": "Redacta un memorando al comité ejecutivo explicando una desviación presupuestaria significativa y tu plan correctivo.", "min_words": 230},
+      {"task": "Write a diplomatic email declining a request from a senior stakeholder and proposing an alternative.", "es": "Escribe un correo diplomático rechazando una solicitud de un actor senior y proponiendo una alternativa.", "min_words": 180}
     ],
     "C2": [
-      {"task": "Write an article for a quality magazine on the hidden costs of convenience in modern life.", "es": "Escribe un artículo para una revista de calidad sobre los costos ocultos de la comodidad en la vida moderna.", "min_words": 300},
-      {"task": "Write a critical essay: 'Freedom of speech should have no limits.' Evaluate this claim with nuance.", "es": "Escribe un ensayo crítico: 'La libertad de expresión no debería tener límites.' Evalúa esta afirmación con matices.", "min_words": 300},
-      {"task": "Write a reflective piece on what it means to belong to more than one culture.", "es": "Escribe un texto reflexivo sobre lo que significa pertenecer a más de una cultura.", "min_words": 280}
+      {"task": "Write a strategic recommendation for the board on whether to expand into a new market, weighing financial, operational and reputational factors.", "es": "Redacta una recomendación estratégica para el directorio sobre expandirse a un nuevo mercado, evaluando factores financieros, operacionales y reputacionales.", "min_words": 300},
+      {"task": "Write a statement for stakeholders announcing a restructuring, balancing transparency with reassurance.", "es": "Redacta un comunicado para los grupos de interés anunciando una reestructuración, equilibrando transparencia y tranquilidad.", "min_words": 260},
+      {"task": "Write an opinion article for an industry publication on the future of your sector over the next decade.", "es": "Escribe un artículo de opinión para una publicación de la industria sobre el futuro de tu sector en la próxima década.", "min_words": 300}
     ]
   }
 }

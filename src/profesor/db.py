@@ -170,6 +170,13 @@ class Database:
             cursor -= timedelta(days=1)
         return streak
 
+    def sessions_since(self, since: date) -> int:
+        with self._conn() as c:
+            row = c.execute(
+                "SELECT COUNT(*) AS n FROM activities WHERE day >= ? AND kind != 'placement'", (since.isoformat(),)
+            ).fetchone()
+        return int(row["n"])
+
     def seen_titles(self, skill: str) -> set[str]:
         with self._conn() as c:
             rows = c.execute("SELECT title FROM activities WHERE skill=?", (skill,)).fetchall()
