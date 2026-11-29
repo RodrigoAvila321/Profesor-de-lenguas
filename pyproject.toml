@@ -1,0 +1,58 @@
+[project]
+name = "profesor-de-lenguas"
+version = "1.0.0"
+description = "Profesor de Lenguas: aprende inglés con prueba de nivel, Reading, Listening, Speaking y Writing corregidos por IA."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Rodrigo Avila" }]
+dependencies = [
+    "flet==1.1.4",
+    "flet-audio==1.1.4",
+    "flet-audio-recorder==1.1.4",
+    "anthropic>=2.14,<3",
+    "openai>=3.60,<4",
+    "edge-tts>=7.4",
+    "feedparser>=6.0.14",
+    "httpx>=0.29",
+    "beautifulsoup4>=4.15",
+]
+
+[project.optional-dependencies]
+# Free, offline speech recognition for Windows/desktop (not available on iOS).
+local-whisper = ["faster-whisper>=1.2"]
+
+[dependency-groups]
+dev = [
+    "flet-cli==1.1.4",
+    "flet-desktop==1.1.4",
+    "flet-web==1.1.4",
+    "pytest>=8",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.flet]
+org = "com.profesordelenguas"
+product = "Profesor de Lenguas"
+company = "Profesor de Lenguas"
+copyright = "Copyright (C) 2026 Rodrigo Avila"
+# "full" bundles the audio player/recorder on desktop (needed by flet-audio).
+desktop_flavor = "full"
+# The microphone is needed for the Speaking module.
+permissions = ["microphone"]
+icon_background = "#4F46E5"
+
+[tool.flet.app]
+path = "src"
+
+[tool.flet.ios.info]
+NSMicrophoneUsageDescription = "Profesor de Lenguas uses the microphone so you can practise speaking English and get corrections."
+
+[tool.flet.macos.info]
+NSMicrophoneUsageDescription = "Profesor de Lenguas uses the microphone so you can practise speaking English and get corrections."
+
+# To bundle free offline speech recognition in the Windows app, uncomment:
+# [tool.flet.windows]
+# dependencies = ["faster-whisper>=1.2"]

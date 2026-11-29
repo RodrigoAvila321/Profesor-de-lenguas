@@ -1,0 +1,89 @@
+name: Build apps
+
+# Tests on every push; builds the Windows app and the iOS archive on demand
+# (Actions tab -> "Build apps" -> "Run workflow") or when you push a tag like v1.0.0.
+on:
+  push:
+    branches: ["**"]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  PYTHONUTF8: "1"
+  PYTHONIOENCODING: "utf-8"
+  FLET_CLI_VERSION: "1.1.4"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: |
+          python -c "import tomllib; print('\n'.join(tomllib.load(open('pyproject.toml','rb'))['project']['dependencies']))" > requirements-ci.txt
+          pip install -r requirements-ci.txt pytest
+      - name: Run tests
+        run: pytest -q
+
+  windows:
+    needs: test
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Flet CLI
+        run: pip install "flet-cli==${{ env.FLET_CLI_VERSION }}"
+      - name: Build Windows app
+        run: flet build windows --yes --no-rich-output --build-number ${{ github.run_number }}
+      - name: Zip
+        shell: pwsh
+        run: Compress-Archive -Path build/windows/* -DestinationPath ProfesorDeLenguas-Windows.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ProfesorDeLenguas-Windows
+          path: ProfesorDeLenguas-Windows.zip
+
+  ios:
+    needs: test
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Flet CLI
+        run: pip install "flet-cli==${{ env.FLET_CLI_VERSION }}"
+      # Without Apple signing credentials this produces an unsigned .xcarchive.
+      # Open it in Xcode on a Mac (Window > Organizer) to sign it with your Apple ID
+      # and install it, or follow the README to build a signed .ipa locally.
+      - name: Build iOS archive
+        run: flet build ipa --yes --no-rich-output --build-number ${{ github.run_number }}
+      - name: Zip
+        run: cd build && zip -qry ../ProfesorDeLenguas-iOS.zip ipa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ProfesorDeLenguas-iOS
+          path: ProfesorDeLenguas-iOS.zip
+
+  release:
+    needs: [windows, ios]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.zip

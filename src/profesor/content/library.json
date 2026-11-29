@@ -1,0 +1,216 @@
+[
+  {
+    "id": "lib-a1-market",
+    "level": "A1",
+    "title": "A New Market in Town",
+    "paragraphs": [
+      "There is a new market in the town centre. It opens every Saturday at eight o'clock in the morning.",
+      "People sell fruit, vegetables, bread and cheese. The food is fresh and not expensive.",
+      "Many families go to the market. Children like the music and the ice cream."
+    ],
+    "translation_es": [
+      "Hay un mercado nuevo en el centro de la ciudad. Abre todos los sábados a las ocho de la mañana.",
+      "La gente vende fruta, verduras, pan y queso. La comida es fresca y no es cara.",
+      "Muchas familias van al mercado. A los niños les gusta la música y el helado."
+    ],
+    "glossary": [
+      {"word": "market", "definition": "a place where people buy and sell things", "translation_es": "mercado", "example": "I buy fruit at the market."},
+      {"word": "town centre", "definition": "the main part of a town", "translation_es": "centro de la ciudad", "example": "The bank is in the town centre."},
+      {"word": "fresh", "definition": "new, recently made or picked", "translation_es": "fresco", "example": "This bread is fresh."},
+      {"word": "expensive", "definition": "it costs a lot of money", "translation_es": "caro", "example": "The hotel is very expensive."}
+    ],
+    "questions": [
+      {"question": "When does the market open?", "options": ["Every Sunday", "Every Saturday", "Every day", "Every Friday"], "answer_index": 1, "explanation": "The text says it opens every Saturday.", "explanation_es": "El texto dice que abre todos los sábados."},
+      {"question": "How is the food?", "options": ["Old and cheap", "Fresh and expensive", "Fresh and not expensive", "Cold"], "answer_index": 2, "explanation": "The food is fresh and not expensive.", "explanation_es": "La comida es fresca y no es cara."},
+      {"question": "What do children like?", "options": ["The cheese", "The music and the ice cream", "The bread", "The vegetables"], "answer_index": 1, "explanation": "Children like the music and the ice cream.", "explanation_es": "A los niños les gusta la música y el helado."}
+    ]
+  },
+  {
+    "id": "lib-a1-weather",
+    "level": "A1",
+    "title": "Weather for the Weekend",
+    "paragraphs": [
+      "Good morning! Here is the weather for the weekend.",
+      "On Saturday it is sunny and warm. The temperature is twenty-four degrees. It is a good day for the beach.",
+      "On Sunday it is cloudy and windy, and in the evening it rains. Take an umbrella!"
+    ],
+    "translation_es": [
+      "¡Buenos días! Aquí está el clima para el fin de semana.",
+      "El sábado está soleado y cálido. La temperatura es de veinticuatro grados. Es un buen día para ir a la playa.",
+      "El domingo está nublado y con viento, y en la tarde llueve. ¡Lleva un paraguas!"
+    ],
+    "glossary": [
+      {"word": "weekend", "definition": "Saturday and Sunday", "translation_es": "fin de semana", "example": "I visit my parents at the weekend."},
+      {"word": "sunny", "definition": "with a lot of sun", "translation_es": "soleado", "example": "It is sunny today."},
+      {"word": "cloudy", "definition": "with a lot of clouds", "translation_es": "nublado", "example": "The sky is cloudy."},
+      {"word": "umbrella", "definition": "a thing you hold over your head when it rains", "translation_es": "paraguas", "example": "Don't forget your umbrella."}
+    ],
+    "questions": [
+      {"question": "What is the weather like on Saturday?", "options": ["Rainy", "Sunny and warm", "Cold and windy", "Snowy"], "answer_index": 1, "explanation": "Saturday is sunny and warm.", "explanation_es": "El sábado está soleado y cálido."},
+      {"question": "When does it rain?", "options": ["Saturday morning", "Sunday evening", "Saturday evening", "It doesn't rain"], "answer_index": 1, "explanation": "On Sunday, in the evening, it rains.", "explanation_es": "El domingo en la tarde llueve."},
+      {"question": "What is the temperature on Saturday?", "options": ["Fourteen degrees", "Twenty degrees", "Twenty-four degrees", "Forty degrees"], "answer_index": 2, "explanation": "The temperature is twenty-four degrees.", "explanation_es": "La temperatura es de veinticuatro grados."}
+    ]
+  },
+  {
+    "id": "lib-a2-library",
+    "level": "A2",
+    "title": "The Library Gets a Café",
+    "paragraphs": [
+      "The city library opened a small café last month. Now visitors can drink coffee and eat sandwiches while they read.",
+      "The library director said that more young people are visiting since the café opened. 'We want the library to be a friendly place to meet,' she explained.",
+      "Some older visitors are not happy. They think the library should be quiet. The director says there is still a silent room on the second floor."
+    ],
+    "translation_es": [
+      "La biblioteca de la ciudad abrió una pequeña cafetería el mes pasado. Ahora los visitantes pueden tomar café y comer sándwiches mientras leen.",
+      "La directora de la biblioteca dijo que más jóvenes la visitan desde que abrió la cafetería. 'Queremos que la biblioteca sea un lugar amigable para reunirse', explicó.",
+      "Algunos visitantes mayores no están contentos. Piensan que la biblioteca debería ser silenciosa. La directora dice que todavía hay una sala de silencio en el segundo piso."
+    ],
+    "glossary": [
+      {"word": "visitor", "definition": "a person who goes to a place", "translation_es": "visitante", "example": "The museum had many visitors."},
+      {"word": "director", "definition": "the person in charge of an organisation", "translation_es": "director/a", "example": "The director opened the meeting."},
+      {"word": "quiet", "definition": "with little or no noise", "translation_es": "silencioso, tranquilo", "example": "Please be quiet in the library."},
+      {"word": "floor", "definition": "a level of a building", "translation_es": "piso (de un edificio)", "example": "My office is on the third floor."}
+    ],
+    "questions": [
+      {"question": "What did the library open?", "options": ["A new room", "A café", "A shop", "A cinema"], "answer_index": 1, "explanation": "It opened a small café last month.", "explanation_es": "Abrió una pequeña cafetería el mes pasado."},
+      {"question": "Who visits more now?", "options": ["Older people", "Young people", "Tourists", "Teachers"], "answer_index": 1, "explanation": "More young people are visiting since the café opened.", "explanation_es": "Más jóvenes la visitan desde que abrió la cafetería."},
+      {"question": "Where can people find silence?", "options": ["In the café", "On the second floor", "Outside", "Nowhere"], "answer_index": 1, "explanation": "There is still a silent room on the second floor.", "explanation_es": "Todavía hay una sala de silencio en el segundo piso."}
+    ]
+  },
+  {
+    "id": "lib-a2-bikes",
+    "level": "A2",
+    "title": "More People Cycle to Work",
+    "paragraphs": [
+      "A new study shows that more people are cycling to work than five years ago. In some cities, the number of cyclists has doubled.",
+      "Many people say cycling is cheaper than driving and better for their health. Others like it because they don't have to wait in traffic.",
+      "However, cyclists say that cities need more safe bike lanes. Without them, cycling on busy roads can be dangerous."
+    ],
+    "translation_es": [
+      "Un nuevo estudio muestra que más personas van al trabajo en bicicleta que hace cinco años. En algunas ciudades, el número de ciclistas se ha duplicado.",
+      "Muchas personas dicen que andar en bicicleta es más barato que manejar y mejor para su salud. A otras les gusta porque no tienen que esperar en el tráfico.",
+      "Sin embargo, los ciclistas dicen que las ciudades necesitan más ciclovías seguras. Sin ellas, andar en bicicleta por calles con mucho tráfico puede ser peligroso."
+    ],
+    "glossary": [
+      {"word": "study", "definition": "a piece of research", "translation_es": "estudio", "example": "The study shows that sleep is important."},
+      {"word": "double", "definition": "to become two times bigger", "translation_es": "duplicarse", "example": "Prices have doubled."},
+      {"word": "traffic", "definition": "the cars and other vehicles on a road", "translation_es": "tráfico", "example": "There is a lot of traffic in the morning."},
+      {"word": "bike lane", "definition": "a part of the road only for bicycles", "translation_es": "ciclovía", "example": "Use the bike lane, please."}
+    ],
+    "questions": [
+      {"question": "What does the study show?", "options": ["Fewer people cycle", "More people cycle to work", "Cars are cheaper", "Bike lanes are safe"], "answer_index": 1, "explanation": "More people are cycling to work than five years ago.", "explanation_es": "Más personas van en bicicleta al trabajo que hace cinco años."},
+      {"question": "Why do some people like cycling?", "options": ["It is fast on busy roads", "They don't wait in traffic", "It is dangerous", "Their boss pays them"], "answer_index": 1, "explanation": "They don't have to wait in traffic.", "explanation_es": "No tienen que esperar en el tráfico."},
+      {"question": "What do cyclists want?", "options": ["More parking", "More safe bike lanes", "Cheaper bikes", "Fewer cyclists"], "answer_index": 1, "explanation": "They say cities need more safe bike lanes.", "explanation_es": "Dicen que las ciudades necesitan más ciclovías seguras."}
+    ]
+  },
+  {
+    "id": "lib-b1-sleep",
+    "level": "B1",
+    "title": "Why Teenagers Need More Sleep",
+    "paragraphs": [
+      "Doctors say that teenagers need between eight and ten hours of sleep every night, but most of them get far less. Late-night phone use is one of the main reasons.",
+      "Research suggests that the light from screens tells the brain it is still daytime, which makes it harder to fall asleep. As a result, many students arrive at school tired and find it difficult to concentrate.",
+      "Some schools have decided to start classes later in the morning. Early results show that students' attendance and grades have improved."
+    ],
+    "translation_es": [
+      "Los médicos dicen que los adolescentes necesitan entre ocho y diez horas de sueño cada noche, pero la mayoría duerme mucho menos. El uso del teléfono hasta tarde es una de las razones principales.",
+      "Las investigaciones sugieren que la luz de las pantallas le dice al cerebro que todavía es de día, lo que hace más difícil quedarse dormido. Como resultado, muchos estudiantes llegan cansados al colegio y les cuesta concentrarse.",
+      "Algunos colegios han decidido empezar las clases más tarde en la mañana. Los primeros resultados muestran que la asistencia y las notas de los estudiantes han mejorado."
+    ],
+    "glossary": [
+      {"word": "far less", "definition": "much less", "translation_es": "mucho menos", "example": "I spend far less money now."},
+      {"word": "fall asleep", "definition": "to start sleeping", "translation_es": "quedarse dormido", "example": "I fell asleep on the sofa."},
+      {"word": "concentrate", "definition": "to give all your attention to something", "translation_es": "concentrarse", "example": "I can't concentrate with this noise."},
+      {"word": "attendance", "definition": "how often people go to a place, like school", "translation_es": "asistencia", "example": "Attendance at the meeting was low."},
+      {"word": "as a result", "definition": "because of this", "translation_es": "como resultado", "example": "It rained a lot. As a result, the match was cancelled."}
+    ],
+    "questions": [
+      {"question": "How much sleep do teenagers need?", "options": ["Six to seven hours", "Eight to ten hours", "Ten to twelve hours", "Five hours"], "answer_index": 1, "explanation": "Doctors say between eight and ten hours.", "explanation_es": "Los médicos dicen entre ocho y diez horas."},
+      {"question": "Why does screen light make sleeping harder?", "options": ["It is too loud", "It makes the brain think it is daytime", "It makes people hungry", "It is bad for the eyes"], "answer_index": 1, "explanation": "The light tells the brain it is still daytime.", "explanation_es": "La luz le dice al cerebro que todavía es de día."},
+      {"question": "What happened in schools that start later?", "options": ["Students slept in class", "Attendance and grades improved", "Teachers complained", "Nothing changed"], "answer_index": 1, "explanation": "Early results show attendance and grades improved.", "explanation_es": "Los primeros resultados muestran que la asistencia y las notas mejoraron."}
+    ]
+  },
+  {
+    "id": "lib-b1-food-waste",
+    "level": "B1",
+    "title": "Supermarkets Fight Food Waste",
+    "paragraphs": [
+      "Every year, around a third of all food produced in the world is thrown away. Supermarkets are now trying different ideas to reduce this waste.",
+      "Some stores sell 'ugly' fruit and vegetables at lower prices. These products taste exactly the same, but they used to be rejected because of their shape or size.",
+      "Others use apps that let customers buy food close to its expiry date for a fraction of the normal price. Supporters say these ideas save money and help the environment at the same time."
+    ],
+    "translation_es": [
+      "Cada año, alrededor de un tercio de todos los alimentos que se producen en el mundo se bota. Los supermercados ahora están probando distintas ideas para reducir este desperdicio.",
+      "Algunas tiendas venden fruta y verdura 'fea' a precios más bajos. Estos productos saben exactamente igual, pero antes se rechazaban por su forma o tamaño.",
+      "Otras usan aplicaciones que permiten a los clientes comprar comida cerca de su fecha de vencimiento por una fracción del precio normal. Quienes las apoyan dicen que estas ideas ahorran dinero y ayudan al medioambiente al mismo tiempo."
+    ],
+    "glossary": [
+      {"word": "waste", "definition": "things that are thrown away because they are not used", "translation_es": "desperdicio", "example": "We need to reduce plastic waste."},
+      {"word": "throw away", "definition": "to put something in the bin", "translation_es": "botar, tirar a la basura", "example": "Don't throw away that box."},
+      {"word": "reject", "definition": "to refuse to accept something", "translation_es": "rechazar", "example": "They rejected my idea."},
+      {"word": "expiry date", "definition": "the last day you should use a product", "translation_es": "fecha de vencimiento", "example": "Check the expiry date on the milk."},
+      {"word": "a fraction of", "definition": "a small part of", "translation_es": "una fracción de", "example": "It costs a fraction of the price."}
+    ],
+    "questions": [
+      {"question": "How much food is thrown away every year?", "options": ["About half", "About a third", "About ten percent", "Almost all of it"], "answer_index": 1, "explanation": "Around a third of all food produced is thrown away.", "explanation_es": "Alrededor de un tercio de toda la comida producida se bota."},
+      {"question": "Why was 'ugly' fruit rejected before?", "options": ["It tasted bad", "Because of its shape or size", "It was expensive", "It was old"], "answer_index": 1, "explanation": "It used to be rejected because of its shape or size.", "explanation_es": "Antes se rechazaba por su forma o tamaño."},
+      {"question": "What do the apps allow customers to do?", "options": ["Order food from home", "Buy food near its expiry date cheaply", "Grow vegetables", "Complain about prices"], "answer_index": 1, "explanation": "They let customers buy food close to its expiry date for much less.", "explanation_es": "Permiten comprar comida cerca de su vencimiento por mucho menos."}
+    ]
+  },
+  {
+    "id": "lib-b2-four-day-week",
+    "level": "B2",
+    "title": "Is the Four-Day Week the Future of Work?",
+    "paragraphs": [
+      "A growing number of companies are experimenting with a four-day working week, in which employees work fewer hours for the same salary. Supporters argue that shorter weeks lead to happier, healthier and more focused staff.",
+      "Trials in several countries have reported encouraging results: many firms said productivity remained stable or even increased, while staff reported lower levels of stress and burnout. Most of the companies involved decided to keep the new schedule once the trial had ended.",
+      "Critics, however, warn that the model may not suit every sector. Hospitals, schools and shops, for instance, need to be staffed every day, which means a shorter week could require hiring more people and increase costs."
+    ],
+    "translation_es": [
+      "Un número creciente de empresas está experimentando con una semana laboral de cuatro días, en la que los empleados trabajan menos horas por el mismo sueldo. Quienes la apoyan sostienen que las semanas más cortas generan trabajadores más felices, más sanos y más concentrados.",
+      "Pruebas en varios países han informado resultados alentadores: muchas empresas dijeron que la productividad se mantuvo estable o incluso aumentó, mientras que el personal informó menores niveles de estrés y agotamiento. La mayoría de las empresas participantes decidió mantener el nuevo horario una vez terminada la prueba.",
+      "Sin embargo, los críticos advierten que el modelo puede no servir para todos los sectores. Hospitales, colegios y tiendas, por ejemplo, necesitan personal todos los días, lo que significa que una semana más corta podría requerir contratar a más personas y aumentar los costos."
+    ],
+    "glossary": [
+      {"word": "experiment with", "definition": "to try something new to see how it works", "translation_es": "experimentar con", "example": "The restaurant is experimenting with a new menu."},
+      {"word": "encouraging", "definition": "giving hope or confidence", "translation_es": "alentador", "example": "The first results are encouraging."},
+      {"word": "productivity", "definition": "how much work is done in a period of time", "translation_es": "productividad", "example": "New software improved productivity."},
+      {"word": "burnout", "definition": "extreme tiredness caused by working too hard", "translation_es": "agotamiento (laboral)", "example": "She took a break to avoid burnout."},
+      {"word": "suit", "definition": "to be right or acceptable for someone or something", "translation_es": "convenir, servir para", "example": "This job doesn't suit me."},
+      {"word": "staff", "definition": "to provide workers for a place", "translation_es": "dotar de personal", "example": "The office is staffed by volunteers."}
+    ],
+    "questions": [
+      {"question": "What is a four-day week, according to the article?", "options": ["Working longer days for more money", "Working fewer hours for the same salary", "Working only from home", "Taking unpaid holidays"], "answer_index": 1, "explanation": "Employees work fewer hours for the same salary.", "explanation_es": "Los empleados trabajan menos horas por el mismo sueldo."},
+      {"question": "What happened to productivity in many trials?", "options": ["It fell sharply", "It stayed stable or increased", "It was not measured", "It doubled everywhere"], "answer_index": 1, "explanation": "Many firms said productivity remained stable or even increased.", "explanation_es": "Muchas empresas dijeron que se mantuvo estable o incluso aumentó."},
+      {"question": "Why might the model be difficult for hospitals?", "options": ["Doctors don't want it", "They need staff every day", "It is illegal", "Patients prefer five days"], "answer_index": 1, "explanation": "They need to be staffed every day, which could mean hiring more people.", "explanation_es": "Necesitan personal todos los días, lo que podría implicar contratar más gente."}
+    ]
+  },
+  {
+    "id": "lib-c1-misinformation",
+    "level": "C1",
+    "title": "Can We Inoculate People Against Misinformation?",
+    "paragraphs": [
+      "For years, the standard response to false information online has been to debunk it after it spreads. Yet a growing body of research suggests that corrections often arrive too late, reaching only a fraction of the people who saw the original claim.",
+      "Some psychologists are therefore championing an approach known as 'prebunking'. Rather than correcting specific falsehoods, it exposes people to weakened examples of common manipulation techniques, such as emotionally charged language or false dilemmas, so that they learn to recognise them in advance.",
+      "Early studies indicate that short videos explaining these tactics can measurably improve people's ability to spot misleading content. Sceptics caution, though, that the effect may fade over time and that the people most susceptible to misinformation are also the least likely to engage with such material."
+    ],
+    "translation_es": [
+      "Durante años, la respuesta habitual a la información falsa en internet ha sido desmentirla después de que se difunde. Sin embargo, un creciente número de investigaciones sugiere que las correcciones a menudo llegan demasiado tarde y alcanzan solo a una fracción de las personas que vieron la afirmación original.",
+      "Por eso, algunos psicólogos están promoviendo un enfoque conocido como 'prebunking' (desmentir por adelantado). En lugar de corregir falsedades específicas, expone a las personas a ejemplos atenuados de técnicas de manipulación comunes, como el lenguaje con alta carga emocional o los falsos dilemas, para que aprendan a reconocerlas de antemano.",
+      "Los primeros estudios indican que videos cortos que explican estas tácticas pueden mejorar de forma medible la capacidad de las personas para detectar contenido engañoso. No obstante, los escépticos advierten que el efecto puede desvanecerse con el tiempo y que las personas más susceptibles a la desinformación son también las menos propensas a interactuar con ese tipo de material."
+    ],
+    "glossary": [
+      {"word": "debunk", "definition": "to show that a belief or claim is false", "translation_es": "desmentir", "example": "The article debunks several popular myths."},
+      {"word": "a growing body of", "definition": "an increasing amount of (evidence, research)", "translation_es": "un creciente conjunto de", "example": "A growing body of evidence links diet to mood."},
+      {"word": "champion", "definition": "to publicly support or defend an idea", "translation_es": "promover, defender", "example": "She has championed women's rights for decades."},
+      {"word": "false dilemma", "definition": "presenting only two options when more exist", "translation_es": "falso dilema", "example": "'You're with us or against us' is a false dilemma."},
+      {"word": "measurably", "definition": "in a way that can be measured", "translation_es": "de forma medible", "example": "The new method measurably reduced errors."},
+      {"word": "susceptible to", "definition": "easily influenced or affected by", "translation_es": "susceptible a", "example": "Children are more susceptible to infections."}
+    ],
+    "questions": [
+      {"question": "What is the main problem with debunking, according to the article?", "options": ["It is too expensive", "Corrections arrive late and reach few people", "It makes people angry", "It spreads more false information"], "answer_index": 1, "explanation": "Corrections often arrive too late and reach only a fraction of the audience.", "explanation_es": "Las correcciones suelen llegar tarde y alcanzan solo a una fracción del público."},
+      {"question": "How does prebunking work?", "options": ["It deletes false posts", "It teaches people to recognise manipulation techniques in advance", "It fines people who share lies", "It corrects each false claim individually"], "answer_index": 1, "explanation": "It exposes people to weakened examples of manipulation techniques so they learn to recognise them.", "explanation_es": "Expone a las personas a ejemplos atenuados de técnicas de manipulación para que aprendan a reconocerlas."},
+      {"question": "What concern do sceptics raise?", "options": ["Videos are too long", "The effect may fade and may not reach the most vulnerable", "Psychologists disagree on the definition", "It only works for children"], "answer_index": 1, "explanation": "The effect may fade, and the most susceptible people are least likely to engage.", "explanation_es": "El efecto puede desvanecerse y las personas más susceptibles son las menos propensas a participar."}
+    ]
+  }
+]

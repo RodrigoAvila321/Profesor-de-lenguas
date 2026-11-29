@@ -1,0 +1,90 @@
+{
+  "speaking": {
+    "A1": {
+      "sentences": ["My name is Laura and I live in Santiago.", "I have two brothers and one sister.", "I like music, pizza and the beach.", "Today is Monday and it is very hot.", "Can I have a glass of water, please?"],
+      "questions": [
+        {"q": "Tell me about your family.", "es": "Háblame de tu familia."},
+        {"q": "What do you do every morning?", "es": "¿Qué haces todas las mañanas?"},
+        {"q": "What is your favourite food? Why?", "es": "¿Cuál es tu comida favorita? ¿Por qué?"},
+        {"q": "Describe your house or apartment.", "es": "Describe tu casa o departamento."}
+      ]
+    },
+    "A2": {
+      "sentences": ["Last weekend I visited my grandparents in the countryside.", "I usually take the bus to work because it is cheaper.", "Could you tell me where the nearest station is?", "I'm going to start a new course next month.", "We had dinner at a small Italian restaurant."],
+      "questions": [
+        {"q": "What did you do last weekend?", "es": "¿Qué hiciste el fin de semana pasado?"},
+        {"q": "Describe a typical day at your work or school.", "es": "Describe un día típico en tu trabajo o estudios."},
+        {"q": "What are your plans for your next holiday?", "es": "¿Cuáles son tus planes para tus próximas vacaciones?"},
+        {"q": "Tell me about a friend you like spending time with.", "es": "Háblame de un amigo con quien te gusta pasar tiempo."}
+      ]
+    },
+    "B1": {
+      "sentences": ["I've been learning English for a few years, but I still need more practice.", "If I had more free time, I would travel around South America.", "The film was better than I expected, especially the ending.", "I think public transport should be cheaper for students.", "She told me that she was looking for a new job."],
+      "questions": [
+        {"q": "What is the best trip you have ever taken? Why?", "es": "¿Cuál es el mejor viaje que has hecho? ¿Por qué?"},
+        {"q": "Do you prefer working from home or at an office? Explain.", "es": "¿Prefieres trabajar desde casa o en una oficina? Explica."},
+        {"q": "Describe a problem you solved recently.", "es": "Describe un problema que resolviste hace poco."},
+        {"q": "How has technology changed the way you study or work?", "es": "¿Cómo ha cambiado la tecnología tu forma de estudiar o trabajar?"}
+      ]
+    },
+    "B2": {
+      "sentences": ["Despite the heavy rain, thousands of people turned up for the concert.", "The government has announced new measures to tackle rising housing costs.", "Had I known about the delay, I would have booked a later flight.", "It's widely believed that regular exercise improves mental health.", "The company is considering whether to expand into new markets."],
+      "questions": [
+        {"q": "Should social media companies be responsible for the content users post? Why?", "es": "¿Deberían las redes sociales ser responsables del contenido que publican los usuarios? ¿Por qué?"},
+        {"q": "What are the advantages and disadvantages of living in a big city?", "es": "¿Cuáles son las ventajas y desventajas de vivir en una gran ciudad?"},
+        {"q": "Describe a decision that changed your life.", "es": "Describe una decisión que cambió tu vida."},
+        {"q": "How can individuals help to fight climate change?", "es": "¿Cómo pueden las personas ayudar a combatir el cambio climático?"}
+      ]
+    },
+    "C1": {
+      "sentences": ["The findings, while preliminary, raise serious questions about current safety standards.", "Not until the final report was published did the full extent of the problem become clear.", "Critics argue that the reform does little to address the underlying causes of inequality.", "It remains to be seen whether the agreement will hold in the long term.", "Her proposal was met with a mixture of enthusiasm and scepticism."],
+      "questions": [
+        {"q": "To what extent should governments regulate artificial intelligence?", "es": "¿Hasta qué punto deberían los gobiernos regular la inteligencia artificial?"},
+        {"q": "Is a university degree still essential for a successful career? Discuss.", "es": "¿Sigue siendo esencial un título universitario para una carrera exitosa? Discute."},
+        {"q": "What role does the media play in shaping public opinion?", "es": "¿Qué papel juegan los medios en la formación de la opinión pública?"},
+        {"q": "Describe a cultural difference that surprised you and explain why.", "es": "Describe una diferencia cultural que te sorprendió y explica por qué."}
+      ]
+    },
+    "C2": {
+      "sentences": ["Notwithstanding the committee's reservations, the bill was passed by a narrow margin.", "The novel's ambiguity is precisely what has kept critics debating it for decades.", "Seldom has a single policy provoked such a polarised response from the public.", "The ramifications of the ruling are likely to be felt well beyond the industry.", "His remarks, though ostensibly conciliatory, did little to defuse the tension."],
+      "questions": [
+        {"q": "Can economic growth ever be truly sustainable? Argue your position.", "es": "¿Puede el crecimiento económico ser realmente sostenible? Argumenta tu postura."},
+        {"q": "How should societies balance individual privacy and collective security?", "es": "¿Cómo deberían las sociedades equilibrar la privacidad individual y la seguridad colectiva?"},
+        {"q": "Is it ethical to use genetic engineering to enhance human abilities?", "es": "¿Es ético usar la ingeniería genética para mejorar las capacidades humanas?"},
+        {"q": "Reflect on how language shapes the way we think.", "es": "Reflexiona sobre cómo el lenguaje moldea nuestra forma de pensar."}
+      ]
+    }
+  },
+  "writing": {
+    "A1": [
+      {"task": "Write 4-6 sentences about yourself: your name, age, city, family and what you like.", "es": "Escribe 4 a 6 oraciones sobre ti: tu nombre, edad, ciudad, familia y lo que te gusta.", "min_words": 30},
+      {"task": "Write a short message to a friend inviting them to your birthday party. Say the day, time and place.", "es": "Escribe un mensaje corto a un amigo invitándolo a tu cumpleaños. Indica el día, la hora y el lugar.", "min_words": 25},
+      {"task": "Describe your favourite room in your house.", "es": "Describe tu habitación favorita de tu casa.", "min_words": 30}
+    ],
+    "A2": [
+      {"task": "Write an email to a friend about your last holiday: where you went, what you did and what you liked.", "es": "Escribe un correo a un amigo sobre tus últimas vacaciones: adónde fuiste, qué hiciste y qué te gustó.", "min_words": 60},
+      {"task": "Describe your daily routine on a working day.", "es": "Describe tu rutina diaria en un día de trabajo o estudio.", "min_words": 60},
+      {"task": "Write a short review of a restaurant or café you know.", "es": "Escribe una reseña corta de un restaurante o café que conozcas.", "min_words": 50}
+    ],
+    "B1": [
+      {"task": "Write an email to your manager asking for a day off next week. Explain why and suggest how your work will be covered.", "es": "Escribe un correo a tu jefe pidiendo un día libre la próxima semana. Explica por qué y sugiere cómo se cubrirá tu trabajo.", "min_words": 100},
+      {"task": "Some people think that children should not have smartphones before the age of 14. What do you think? Give reasons.", "es": "Algunas personas piensan que los niños no deberían tener smartphone antes de los 14 años. ¿Qué opinas? Da razones.", "min_words": 120},
+      {"task": "Write a story that begins: 'When I opened the door, I couldn't believe my eyes.'", "es": "Escribe una historia que comience: 'Cuando abrí la puerta, no podía creer lo que veía.'", "min_words": 120}
+    ],
+    "B2": [
+      {"task": "Write an opinion essay: 'Remote work is better for both employees and companies.' Discuss both sides and give your opinion.", "es": "Escribe un ensayo de opinión: 'El trabajo remoto es mejor para empleados y empresas.' Discute ambos lados y da tu opinión.", "min_words": 200},
+      {"task": "Write a formal complaint to an airline about a cancelled flight and the poor customer service you received.", "es": "Escribe un reclamo formal a una aerolínea por un vuelo cancelado y la mala atención que recibiste.", "min_words": 180},
+      {"task": "Write a report for your city council suggesting ways to improve public spaces for young people.", "es": "Escribe un informe para tu municipio sugiriendo formas de mejorar los espacios públicos para los jóvenes.", "min_words": 200}
+    ],
+    "C1": [
+      {"task": "Write an essay discussing whether artificial intelligence will create more jobs than it destroys.", "es": "Escribe un ensayo que discuta si la inteligencia artificial creará más empleos de los que destruirá.", "min_words": 250},
+      {"task": "Write a proposal to your company's management for a sustainability programme, including costs and benefits.", "es": "Escribe una propuesta a la gerencia de tu empresa para un programa de sostenibilidad, incluyendo costos y beneficios.", "min_words": 250},
+      {"task": "Write a review of a book, series or film that made you think differently about an issue.", "es": "Escribe una reseña de un libro, serie o película que te hizo pensar distinto sobre un tema.", "min_words": 220}
+    ],
+    "C2": [
+      {"task": "Write an article for a quality magazine on the hidden costs of convenience in modern life.", "es": "Escribe un artículo para una revista de calidad sobre los costos ocultos de la comodidad en la vida moderna.", "min_words": 300},
+      {"task": "Write a critical essay: 'Freedom of speech should have no limits.' Evaluate this claim with nuance.", "es": "Escribe un ensayo crítico: 'La libertad de expresión no debería tener límites.' Evalúa esta afirmación con matices.", "min_words": 300},
+      {"task": "Write a reflective piece on what it means to belong to more than one culture.", "es": "Escribe un texto reflexivo sobre lo que significa pertenecer a más de una cultura.", "min_words": 280}
+    ]
+  }
+}
