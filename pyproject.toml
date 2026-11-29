@@ -15,6 +15,8 @@ dependencies = [
     "feedparser>=6.0.14",
     "httpx>=0.29",
     "beautifulsoup4>=4.15",
+    # Use the OS certificate store (macOS Keychain / Windows) for HTTPS downloads.
+    "truststore>=0.10",
 ]
 
 [project.optional-dependencies]

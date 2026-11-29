@@ -383,3 +383,20 @@ def test_dialogue_voices_match_gender():
     assert a != b and {a, b} <= set(speech.EDGE_VOICES["female"])
     a, b = speech.dialogue_voices(Settings(tts_provider="openai", openai_api_key="k"), ("male", "male"))
     assert a != b and {a, b} <= set(speech.OPENAI_VOICES["male"])
+
+
+def test_main_uses_system_certificates_on_macos(monkeypatch):
+    import importlib.util
+    import pathlib
+    import sys as _sys
+    import truststore
+
+    spec = importlib.util.spec_from_file_location("app_main", pathlib.Path(__file__).parents[1] / "src" / "main.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)  # on Linux: no injection at import time
+    calls = []
+    monkeypatch.setattr(truststore, "inject_into_ssl", lambda: calls.append(1))
+    monkeypatch.setattr(_sys, "platform", "darwin")
+    assert mod.use_system_certificates() is True and calls == [1]
+    monkeypatch.setattr(_sys, "platform", "linux")
+    assert mod.use_system_certificates() is False
