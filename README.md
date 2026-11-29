@@ -135,7 +135,7 @@ La app se actualiza **solo cuando presionas el botón** *Check for updates* (men
 1. Sube la versión en `src/profesor/__init__.py` (`__version__`) y en `pyproject.toml`.
 2. Agrega las novedades en `release-notes.json` (inglés y español).
 3. Si cambiaste dependencias, `src/main.py`, permisos o íconos, sube `RUNTIME_VERSION` en `src/main.py` y `REQUIRES_RUNTIME` en `src/profesor/__init__.py` (así la app pedirá el instalador completo).
-4. Crea y sube la etiqueta: `git tag v1.3.0` y `git push origin v1.3.0`. GitHub Actions compila Mac y Windows, genera el paquete de actualización y publica el *Release*.
+4. En GitHub: **Actions → Build apps → Run workflow**, marca **release** y confirma. GitHub Actions compila Mac y Windows, genera el paquete de actualización, crea la etiqueta `v<versión>` y publica el *Release*. (Subir una etiqueta `v1.3.0` con git produce el mismo resultado.)
 
 ## Compilar para Windows
 

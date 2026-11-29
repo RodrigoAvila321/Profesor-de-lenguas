@@ -42,12 +42,18 @@ def build_zip(dest: Path) -> bytes:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--tag", required=True)
+    ap.add_argument("--tag")
+    ap.add_argument("--print-version", action="store_true", help="print profesor.__version__ and exit")
     ap.add_argument("--out", default="dist")
     ap.add_argument("--repo", default=REPO)
     args = ap.parse_args(argv)
 
     version = read_version()
+    if args.print_version:
+        print(version)
+        return 0
+    if not args.tag:
+        ap.error("--tag is required")
     if args.tag.lstrip("v") != version:
         print(f"Tag {args.tag} does not match profesor.__version__ {version}", file=sys.stderr)
         return 1
