@@ -111,18 +111,35 @@ Alternativa desde Terminal, dentro de la carpeta del proyecto:
 bash abrir-mac.command
 ```
 
-## Descargar la app ya compilada (Mac y Windows)
+## Descargar la app (Mac y Windows)
 
-En la pestaña **Actions** del repositorio → **Build apps**, abre la última ejecución completada y descarga en *Artifacts*:
+Enlaces directos a la **última versión publicada**:
 
-- **Mac:** `ProfesorDeLenguas-macOS` → descomprime y arrastra la app a **Aplicaciones**. Como no está firmada con una cuenta de Apple Developer, la primera vez macOS la bloquea: abre **Ajustes del Sistema → Privacidad y seguridad** y presiona **Abrir igualmente**. Si macOS indica que la app "está dañada", ejecuta en la Terminal `xattr -dr com.apple.quarantine "/Applications/Profesor de Lenguas.app"`.
-- **Windows:** `ProfesorDeLenguas-Windows` → descomprime y ejecuta el `.exe`. Si Windows SmartScreen la detiene, elige **Más información → Ejecutar de todas formas**.
+- **Mac:** <https://github.com/RodrigoAvila321/Profesor-de-lenguas/releases/latest/download/ProfesorDeLenguas-macOS.zip>
+  Descomprime y arrastra la app a **Aplicaciones**. Como no está firmada con una cuenta de Apple Developer, la primera vez macOS la bloquea: abre **Ajustes del Sistema → Privacidad y seguridad** y presiona **Abrir igualmente**. Si macOS indica que la app "está dañada", ejecuta en la Terminal `xattr -dr com.apple.quarantine "/Applications/Profesor de Lenguas.app"`.
+- **Windows:** <https://github.com/RodrigoAvila321/Profesor-de-lenguas/releases/latest/download/ProfesorDeLenguas-Windows.zip>
+  Descomprime la carpeta completa y ejecuta el `.exe`. Si Windows SmartScreen la detiene, elige **Más información → Ejecutar de todas formas**.
 
-Para generar una versión nueva: **Actions → Build apps → Run workflow**.
+Todas las versiones y sus novedades: <https://github.com/RodrigoAvila321/Profesor-de-lenguas/releases>
+
+## Actualizaciones desde la app
+
+La app se actualiza **solo cuando presionas el botón** *Check for updates* (menú lateral, barra superior en celular o **Settings → App updates**):
+
+- **Actualización rápida:** si la nueva versión solo cambia el código de la app, se descarga en segundos, se verifica (SHA-256) y queda activa al cerrar y volver a abrir la app. Tu progreso, vocabulario y ajustes se conservan.
+- **Instalador completo:** si la versión requiere componentes nuevos (por ejemplo, otra versión de Flet), la app lo indica y ofrece descargar el instalador de Mac o Windows.
+- **Protección:** si una actualización no logra iniciar, la app vuelve automáticamente a la versión incluida en el instalador y lo informa.
+
+### Publicar una versión nueva (mantenimiento)
+
+1. Sube la versión en `src/profesor/__init__.py` (`__version__`) y en `pyproject.toml`.
+2. Agrega las novedades en `release-notes.json` (inglés y español).
+3. Si cambiaste dependencias, `src/main.py`, permisos o íconos, sube `RUNTIME_VERSION` en `src/main.py` y `REQUIRES_RUNTIME` en `src/profesor/__init__.py` (así la app pedirá el instalador completo).
+4. Crea y sube la etiqueta: `git tag v1.3.0` y `git push origin v1.3.0`. GitHub Actions compila Mac y Windows, genera el paquete de actualización y publica el *Release*.
 
 ## Compilar para Windows
 
-**Opción A, sin instalar nada (GitHub Actions):** ver la sección anterior.
+**Opción A, sin instalar nada:** descarga la versión publicada (ver "Descargar la app") o ejecuta **Actions → Build apps → Run workflow**.
 
 Si creas un tag (`git tag v1.0.0` y luego `git push --tags`), el workflow además publica un **Release** con los instaladores.
 

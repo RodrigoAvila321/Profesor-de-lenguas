@@ -105,10 +105,23 @@ jobs:
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # Quick-update package (profesor-code.zip) + manifest (update.json) read by
+      # the app's "Check for updates" button via releases/latest/download/update.json.
+      - name: Build quick-update package
+        run: python scripts/make_update.py --tag "${GITHUB_REF_NAME}" --out dist
       - uses: actions/download-artifact@v4
         with:
           path: dist
           merge-multiple: true
       - uses: softprops/action-gh-release@v2
         with:
-          files: dist/*.zip
+          name: Profesor de Lenguas ${{ github.ref_name }}
+          body_path: dist/release-body.md
+          make_latest: true
+          files: |
+            dist/*.zip
+            dist/update.json

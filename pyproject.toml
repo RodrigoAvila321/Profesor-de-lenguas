@@ -1,6 +1,6 @@
 [project]
 name = "profesor-de-lenguas"
-version = "1.0.0"
+version = "1.2.0"
 description = "Profesor de Lenguas: aprende inglés con prueba de nivel, Reading, Listening, Speaking y Writing corregidos por IA."
 readme = "README.md"
 requires-python = ">=3.10"

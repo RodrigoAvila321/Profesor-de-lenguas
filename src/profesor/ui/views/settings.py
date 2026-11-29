@@ -5,7 +5,9 @@ from dataclasses import replace
 import flet as ft
 
 from ...config import CLAUDE_MODELS, STT_PROVIDERS, TOPICS, TTS_PROVIDERS, VOICES, data_dir
+from ... import __version__
 from ...services.news import SOURCES
+from ...services.updater import RELEASES_PAGE
 from .. import theme as th
 from .. import widgets as w
 from .base import BaseView
@@ -139,6 +141,28 @@ class SettingsView(BaseView):
                 ),
                 w.card(ft.Column([w.section_title("Appearance", ft.Icons.PALETTE_ROUNDED), _full(self.theme)], spacing=10), padding=20),
                 ft.Row([ft.FilledButton("Save settings", icon=ft.Icons.SAVE_ROUNDED, on_click=self._save)], alignment=ft.MainAxisAlignment.END),
+                w.card(
+                    ft.Column(
+                        [
+                            w.section_title("App updates", ft.Icons.SYSTEM_UPDATE_ALT_ROUNDED),
+                            ft.Text(f"Installed version: {__version__}", size=14),
+                            w.bilingual(
+                                "Updates are only installed when you press the button. Quick updates take a few seconds; if a version needs new components, the app offers the full installer.",
+                                "Las actualizaciones solo se instalan cuando presionas el botón. Las rápidas toman unos segundos; si una versión necesita componentes nuevos, la app ofrece el instalador completo.",
+                                size=13,
+                            ),
+                            ft.Row(
+                                [
+                                    ft.FilledTonalButton("Check for updates", icon=ft.Icons.SYSTEM_UPDATE_ALT_ROUNDED, on_click=self.app.check_updates),
+                                    ft.TextButton("Release notes", icon=ft.Icons.OPEN_IN_NEW_ROUNDED, url=RELEASES_PAGE),
+                                ],
+                                wrap=True,
+                            ),
+                        ],
+                        spacing=10,
+                    ),
+                    padding=20,
+                ),
                 w.card(
                     ft.Column(
                         [

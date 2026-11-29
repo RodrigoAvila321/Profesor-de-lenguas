@@ -90,7 +90,8 @@ def app(tmp_path):
         return None
 
     return SimpleNamespace(page=FakePage(), settings=settings, db=db, tutor=Tutor(settings), news_cache=[],
-                           is_web=False, go=go, scroll_top=scroll_top, player=None, reset_view=lambda k: None)
+                           is_web=False, go=go, scroll_top=scroll_top, player=None, reset_view=lambda k: None,
+                           check_updates=lambda _=None: None)
 
 
 @pytest.mark.parametrize("key", list(VIEW_CLASSES))

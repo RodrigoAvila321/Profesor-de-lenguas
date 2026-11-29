@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import flet as ft
 
+from .. import __version__
 from ..config import Settings, SettingsStore
 from ..db import Database
 from ..services.ai import Tutor
@@ -57,6 +58,25 @@ class App:
         self._layout()
         first = "home" if self.db.placement_done else "placement"
         p.run_task(self.go, first)
+        p.run_task(self._after_start)
+
+    async def _after_start(self) -> None:
+        from ..services import updater
+
+        try:
+            updater.mark_started_ok()
+            failed = updater.update_failed_before()
+        except Exception:  # noqa: BLE001 - never block the app on update bookkeeping
+            failed = None
+        if failed:
+            from .widgets import snack
+
+            snack(self.page, f"Version {failed} could not start, so the app is using version {__version__}. Try updating again later.", error=True)
+
+    def check_updates(self, _=None) -> None:
+        from .updates import UpdateDialog
+
+        UpdateDialog(self).open()
 
     def apply_theme_mode(self) -> None:
         self.page.theme_mode = {
@@ -121,6 +141,17 @@ class App:
                     ft.NavigationRailDestination(icon=ft.Icon(i, color=RAIL_FG), selected_icon=ft.Icon(si, color=ft.Colors.WHITE), label=label)
                     for _, label, i, si, _m in NAV
                 ],
+                trailing=ft.Container(
+                    content=ft.Column(
+                        [
+                            ft.IconButton(ft.Icons.SYSTEM_UPDATE_ALT_ROUNDED, icon_color=RAIL_FG, tooltip="Check for updates", on_click=self.check_updates),
+                            ft.Text(f"v{__version__}", size=10, color=RAIL_FG),
+                        ],
+                        horizontal_alignment=ft.CrossAxisAlignment.CENTER,
+                        spacing=0,
+                    ),
+                    padding=ft.Padding.only(top=12),
+                ),
                 on_change=self._on_rail,
             )
             p.appbar = None
@@ -162,6 +193,7 @@ class App:
                     spacing=10,
                 ),
                 actions=[
+                    ft.IconButton(ft.Icons.SYSTEM_UPDATE_ALT_ROUNDED, icon_color=ft.Colors.WHITE, tooltip="Check for updates", on_click=self.check_updates),
                     ft.IconButton(ft.Icons.TRANSLATE_ROUNDED, icon_color=ft.Colors.WHITE, tooltip="Vocabulary", on_click=lambda _: self.page.run_task(self.go, "vocabulary")),
                     ft.IconButton(ft.Icons.SETTINGS_OUTLINED, icon_color=ft.Colors.WHITE, tooltip="Settings", on_click=lambda _: self.page.run_task(self.go, "settings")),
                 ],

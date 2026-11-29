@@ -1,3 +1,6 @@
-"""Profesor de Lenguas: an English tutor app (placement, reading, listening, speaking, writing)."""
+"""Profesor de Lenguas: Business English for managers (placement, reading, listening, speaking, writing)."""
 
-__version__ = "1.0.0"
+__version__ = "1.2.0"
+
+# Installer runtime this code needs (see RUNTIME_VERSION in src/main.py).
+REQUIRES_RUNTIME = 1
