@@ -1,90 +1,288 @@
 {
   "speaking": {
     "A1": {
-      "sentences": ["Good morning, everyone. Let's start the meeting.", "My name is Laura and I am the operations manager.", "The report is ready. I will send it today.", "Can you repeat that, please?", "Thank you for your time. See you next week."],
+      "sentences": [
+        "Good morning, everyone. Let's start the meeting.",
+        "My name is Laura and I am the operations manager.",
+        "The report is ready. I will send it today.",
+        "Can you repeat that, please?",
+        "Thank you for your time. See you next week."
+      ],
       "questions": [
-        {"q": "Introduce yourself to a new colleague: your name, your job and your team.", "es": "Preséntate a un colega nuevo: tu nombre, tu cargo y tu equipo."},
-        {"q": "Describe your typical working day.", "es": "Describe tu día de trabajo típico."},
-        {"q": "Tell a visitor where your office is and what your company does.", "es": "Dile a un visitante dónde está tu oficina y a qué se dedica tu empresa."},
-        {"q": "Call a colleague to say you will be late for a meeting.", "es": "Llama a un colega para avisarle que llegarás tarde a una reunión."}
+        {
+          "q": "Introduce yourself to a new colleague: your name, your job and your team.",
+          "es": "Preséntate a un colega nuevo: tu nombre, tu cargo y tu equipo."
+        },
+        {
+          "q": "Describe your typical working day.",
+          "es": "Describe tu día de trabajo típico."
+        },
+        {
+          "q": "Tell a visitor where your office is and what your company does.",
+          "es": "Dile a un visitante dónde está tu oficina y a qué se dedica tu empresa."
+        },
+        {
+          "q": "Call a colleague to say you will be late for a meeting.",
+          "es": "Llama a un colega para avisarle que llegarás tarde a una reunión."
+        }
       ]
     },
     "A2": {
-      "sentences": ["Last month we finished the project two weeks early.", "Could we move the meeting to Thursday afternoon?", "Sales were higher than we expected this quarter.", "I'm calling about the order we placed last week.", "Let me check the numbers and get back to you."],
+      "sentences": [
+        "Last month we finished the project two weeks early.",
+        "Could we move the meeting to Thursday afternoon?",
+        "Sales were higher than we expected this quarter.",
+        "I'm calling about the order we placed last week.",
+        "Let me check the numbers and get back to you."
+      ],
       "questions": [
-        {"q": "Explain to your team what you did last week and what you will do this week.", "es": "Explica a tu equipo qué hiciste la semana pasada y qué harás esta semana."},
-        {"q": "Call a supplier to ask why your order is late.", "es": "Llama a un proveedor para preguntar por qué tu pedido está atrasado."},
-        {"q": "Describe a problem at work and how you solved it.", "es": "Describe un problema en el trabajo y cómo lo resolviste."},
-        {"q": "Ask your manager for a day off next week and explain why.", "es": "Pide a tu jefe un día libre la próxima semana y explica por qué."}
+        {
+          "q": "Explain to your team what you did last week and what you will do this week.",
+          "es": "Explica a tu equipo qué hiciste la semana pasada y qué harás esta semana."
+        },
+        {
+          "q": "Call a supplier to ask why your order is late.",
+          "es": "Llama a un proveedor para preguntar por qué tu pedido está atrasado."
+        },
+        {
+          "q": "Describe a problem at work and how you solved it.",
+          "es": "Describe un problema en el trabajo y cómo lo resolviste."
+        },
+        {
+          "q": "Ask your manager for a day off next week and explain why.",
+          "es": "Pide a tu jefe un día libre la próxima semana y explica por qué."
+        }
       ]
     },
     "B1": {
-      "sentences": ["Thanks for joining. Today we need to agree on next year's budget.", "If we reduce downtime by five percent, we will meet our production target.", "I see your point, but I think we should look at the costs first.", "Could you send me a summary of the main action points?", "The project has been delayed because one of our suppliers went out of business."],
+      "sentences": [
+        "Thanks for joining. Today we need to agree on next year's budget.",
+        "If we reduce downtime by five percent, we will meet our production target.",
+        "I see your point, but I think we should look at the costs first.",
+        "Could you send me a summary of the main action points?",
+        "The project has been delayed because one of our suppliers went out of business."
+      ],
       "questions": [
-        {"q": "Open a team meeting: welcome people, explain the objective and present the agenda.", "es": "Abre una reunión de equipo: da la bienvenida, explica el objetivo y presenta la agenda."},
-        {"q": "Present last month's main results to your manager: one good result and one problem.", "es": "Presenta a tu jefe los principales resultados del mes pasado: un buen resultado y un problema."},
-        {"q": "A client complains about a late delivery. Apologise and propose a solution.", "es": "Un cliente reclama por una entrega atrasada. Discúlpate y propone una solución."},
-        {"q": "Explain a new safety procedure to your team and why it is important.", "es": "Explica a tu equipo un nuevo procedimiento de seguridad y por qué es importante."}
+        {
+          "q": "Open a team meeting: welcome people, explain the objective and present the agenda.",
+          "es": "Abre una reunión de equipo: da la bienvenida, explica el objetivo y presenta la agenda."
+        },
+        {
+          "q": "Present last month's main results to your manager: one good result and one problem.",
+          "es": "Presenta a tu jefe los principales resultados del mes pasado: un buen resultado y un problema."
+        },
+        {
+          "q": "A client complains about a late delivery. Apologise and propose a solution.",
+          "es": "Un cliente reclama por una entrega atrasada. Discúlpate y propone una solución."
+        },
+        {
+          "q": "Explain a new safety procedure to your team and why it is important.",
+          "es": "Explica a tu equipo un nuevo procedimiento de seguridad y por qué es importante."
+        }
       ]
     },
     "B2": {
-      "sentences": ["Overall, we're on track, although maintenance costs are slightly above budget.", "I'd like to propose a different approach that could save us around ten percent.", "We're willing to commit to higher volumes, provided that the price is fixed for two years.", "To put it simply, the main driver of the variance was the increase in energy prices.", "Before we move on, could we confirm who is responsible for each action?"],
+      "sentences": [
+        "Overall, we're on track, although maintenance costs are slightly above budget.",
+        "I'd like to propose a different approach that could save us around ten percent.",
+        "We're willing to commit to higher volumes, provided that the price is fixed for two years.",
+        "To put it simply, the main driver of the variance was the increase in energy prices.",
+        "Before we move on, could we confirm who is responsible for each action?"
+      ],
       "questions": [
-        {"q": "Your director asks why maintenance costs are 8% over budget. Explain the causes and your plan.", "es": "Tu director pregunta por qué los costos de mantenimiento están 8% sobre el presupuesto. Explica las causas y tu plan."},
-        {"q": "Negotiate with a supplier: you want a 5% discount in exchange for a longer contract.", "es": "Negocia con un proveedor: quieres un 5% de descuento a cambio de un contrato más largo."},
-        {"q": "Present a proposal to improve a process in your area: the problem, the solution and the benefits.", "es": "Presenta una propuesta para mejorar un proceso de tu área: el problema, la solución y los beneficios."},
-        {"q": "A team member is underperforming. Give them feedback in a constructive way.", "es": "Un integrante del equipo no está rindiendo. Dale retroalimentación de forma constructiva."}
+        {
+          "q": "Your director asks why maintenance costs are 8% over budget. Explain the causes and your plan.",
+          "es": "Tu director pregunta por qué los costos de mantenimiento están 8% sobre el presupuesto. Explica las causas y tu plan."
+        },
+        {
+          "q": "Negotiate with a supplier: you want a 5% discount in exchange for a longer contract.",
+          "es": "Negocia con un proveedor: quieres un 5% de descuento a cambio de un contrato más largo."
+        },
+        {
+          "q": "Present a proposal to improve a process in your area: the problem, the solution and the benefits.",
+          "es": "Presenta una propuesta para mejorar un proceso de tu área: el problema, la solución y los beneficios."
+        },
+        {
+          "q": "A team member is underperforming. Give them feedback in a constructive way.",
+          "es": "Un integrante del equipo no está rindiendo. Dale retroalimentación de forma constructiva."
+        }
       ]
     },
     "C1": {
-      "sentences": ["While the headline figures look encouraging, the underlying trend is more concerning.", "I'd urge caution before we commit to a timeline we may not be able to meet.", "Our priority is to mitigate the risk of unplanned shutdowns without compromising safety.", "Let me play devil's advocate for a moment: what happens if commodity prices fall?", "In light of these results, I'd recommend that we re-phase the investment over three years."],
+      "sentences": [
+        "While the headline figures look encouraging, the underlying trend is more concerning.",
+        "I'd urge caution before we commit to a timeline we may not be able to meet.",
+        "Our priority is to mitigate the risk of unplanned shutdowns without compromising safety.",
+        "Let me play devil's advocate for a moment: what happens if commodity prices fall?",
+        "In light of these results, I'd recommend that we re-phase the investment over three years."
+      ],
       "questions": [
-        {"q": "Present your area's annual results to the board, including one key risk for next year.", "es": "Presenta al directorio los resultados anuales de tu área, incluyendo un riesgo clave para el próximo año."},
-        {"q": "Persuade senior management to invest in predictive maintenance or a similar improvement.", "es": "Persuade a la alta gerencia para que invierta en mantenimiento predictivo u otra mejora similar."},
-        {"q": "Explain a serious incident to the executive committee: what happened, the impact and the corrective actions.", "es": "Explica un incidente grave al comité ejecutivo: qué ocurrió, el impacto y las acciones correctivas."},
-        {"q": "Handle a difficult question from an investor about falling margins.", "es": "Responde una pregunta difícil de un inversionista sobre la caída de los márgenes."}
+        {
+          "q": "Present your area's annual results to the board, including one key risk for next year.",
+          "es": "Presenta al directorio los resultados anuales de tu área, incluyendo un riesgo clave para el próximo año."
+        },
+        {
+          "q": "Persuade senior management to invest in predictive maintenance or a similar improvement.",
+          "es": "Persuade a la alta gerencia para que invierta en mantenimiento predictivo u otra mejora similar."
+        },
+        {
+          "q": "Explain a serious incident to the executive committee: what happened, the impact and the corrective actions.",
+          "es": "Explica un incidente grave al comité ejecutivo: qué ocurrió, el impacto y las acciones correctivas."
+        },
+        {
+          "q": "Handle a difficult question from an investor about falling margins.",
+          "es": "Responde una pregunta difícil de un inversionista sobre la caída de los márgenes."
+        }
       ]
     },
     "C2": {
-      "sentences": ["Notwithstanding the short-term volatility, our fundamentals remain sound.", "The ramifications of this decision will be felt well beyond the current financial year.", "We should be wary of drawing firm conclusions from a single quarter's data.", "Far from being a setback, this delay gives us an opportunity to reassess our priorities.", "I'd be reluctant to endorse the proposal until the assumptions have been stress-tested."],
+      "sentences": [
+        "Notwithstanding the short-term volatility, our fundamentals remain sound.",
+        "The ramifications of this decision will be felt well beyond the current financial year.",
+        "We should be wary of drawing firm conclusions from a single quarter's data.",
+        "Far from being a setback, this delay gives us an opportunity to reassess our priorities.",
+        "I'd be reluctant to endorse the proposal until the assumptions have been stress-tested."
+      ],
       "questions": [
-        {"q": "Lead a strategic discussion: should the company expand into a new market or consolidate its current operations?", "es": "Lidera una discusión estratégica: ¿la empresa debería expandirse a un nuevo mercado o consolidar sus operaciones actuales?"},
-        {"q": "Respond to a journalist's challenging question about your company's environmental impact.", "es": "Responde la pregunta desafiante de un periodista sobre el impacto ambiental de tu empresa."},
-        {"q": "Mediate a disagreement between two senior managers about budget priorities.", "es": "Media en un desacuerdo entre dos gerentes senior sobre las prioridades del presupuesto."},
-        {"q": "Deliver bad news to your team about a restructuring while maintaining their trust.", "es": "Comunica malas noticias a tu equipo sobre una reestructuración manteniendo su confianza."}
+        {
+          "q": "Lead a strategic discussion: should the company expand into a new market or consolidate its current operations?",
+          "es": "Lidera una discusión estratégica: ¿la empresa debería expandirse a un nuevo mercado o consolidar sus operaciones actuales?"
+        },
+        {
+          "q": "Respond to a journalist's challenging question about your company's environmental impact.",
+          "es": "Responde la pregunta desafiante de un periodista sobre el impacto ambiental de tu empresa."
+        },
+        {
+          "q": "Mediate a disagreement between two senior managers about budget priorities.",
+          "es": "Media en un desacuerdo entre dos gerentes senior sobre las prioridades del presupuesto."
+        },
+        {
+          "q": "Deliver bad news to your team about a restructuring while maintaining their trust.",
+          "es": "Comunica malas noticias a tu equipo sobre una reestructuración manteniendo su confianza."
+        }
       ]
     }
   },
   "writing": {
     "A1": [
-      {"task": "Write a short email to introduce yourself to your new team: your name, your job and your experience.", "es": "Escribe un correo breve para presentarte a tu nuevo equipo: tu nombre, tu cargo y tu experiencia.", "min_words": 35},
-      {"task": "Write a message to invite your team to a meeting. Include the day, time, place and topic.", "es": "Escribe un mensaje para invitar a tu equipo a una reunión. Incluye el día, la hora, el lugar y el tema.", "min_words": 30},
-      {"task": "Describe your company and your department in 5-6 sentences.", "es": "Describe tu empresa y tu departamento en 5 a 6 oraciones.", "min_words": 40}
+      {
+        "task": "Write a short email to introduce yourself to your new team: your name, your job and your experience.",
+        "es": "Escribe un correo breve para presentarte a tu nuevo equipo: tu nombre, tu cargo y tu experiencia.",
+        "min_words": 35,
+        "category": "introduction"
+      },
+      {
+        "task": "Write a message to invite your team to a meeting. Include the day, time, place and topic.",
+        "es": "Escribe un mensaje para invitar a tu equipo a una reunión. Incluye el día, la hora, el lugar y el tema.",
+        "min_words": 30,
+        "category": "meeting_invitation"
+      },
+      {
+        "task": "Describe your company and your department in 5-6 sentences.",
+        "es": "Describe tu empresa y tu departamento en 5 a 6 oraciones.",
+        "min_words": 40,
+        "category": "introduction"
+      }
     ],
     "A2": [
-      {"task": "Write an email to a supplier asking about a late order. Ask when it will arrive.", "es": "Escribe un correo a un proveedor preguntando por un pedido atrasado. Pregunta cuándo llegará.", "min_words": 60},
-      {"task": "Write a short update for your manager about what your team did this week.", "es": "Escribe una breve actualización para tu jefe sobre lo que hizo tu equipo esta semana.", "min_words": 60},
-      {"task": "Write an email to reschedule a meeting. Apologise and suggest two new times.", "es": "Escribe un correo para reprogramar una reunión. Discúlpate y sugiere dos nuevos horarios.", "min_words": 50}
+      {
+        "task": "Write an email to a supplier asking about a late order. Ask when it will arrive.",
+        "es": "Escribe un correo a un proveedor preguntando por un pedido atrasado. Pregunta cuándo llegará.",
+        "min_words": 60,
+        "category": "supplier"
+      },
+      {
+        "task": "Write a short update for your manager about what your team did this week.",
+        "es": "Escribe una breve actualización para tu jefe sobre lo que hizo tu equipo esta semana.",
+        "min_words": 60,
+        "category": "update"
+      },
+      {
+        "task": "Write an email to reschedule a meeting. Apologise and suggest two new times.",
+        "es": "Escribe un correo para reprogramar una reunión. Discúlpate y sugiere dos nuevos horarios.",
+        "min_words": 50,
+        "category": "meeting_invitation"
+      }
     ],
     "B1": [
-      {"task": "Write the minutes of a meeting: topics discussed, decisions and action points with owners and dates.", "es": "Redacta el acta de una reunión: temas tratados, decisiones y tareas con responsables y fechas.", "min_words": 120},
-      {"task": "Write an email to a client apologising for a delay and explaining the steps you are taking.", "es": "Escribe un correo a un cliente disculpándote por un retraso y explicando las medidas que estás tomando.", "min_words": 110},
-      {"task": "Write a short report on your area's monthly KPIs: one that improved, one that got worse, and why.", "es": "Escribe un breve informe sobre los KPIs mensuales de tu área: uno que mejoró, otro que empeoró y por qué.", "min_words": 120}
+      {
+        "task": "Write the minutes of a meeting: topics discussed, decisions and action points with owners and dates.",
+        "es": "Redacta el acta de una reunión: temas tratados, decisiones y tareas con responsables y fechas.",
+        "min_words": 120,
+        "category": "meeting_minutes"
+      },
+      {
+        "task": "Write an email to a client apologising for a delay and explaining the steps you are taking.",
+        "es": "Escribe un correo a un cliente disculpándote por un retraso y explicando las medidas que estás tomando.",
+        "min_words": 110,
+        "category": "apology"
+      },
+      {
+        "task": "Write a short report on your area's monthly KPIs: one that improved, one that got worse, and why.",
+        "es": "Escribe un breve informe sobre los KPIs mensuales de tu área: uno que mejoró, otro que empeoró y por qué.",
+        "min_words": 120,
+        "category": "kpi_report"
+      }
     ],
     "B2": [
-      {"task": "Write an executive summary of a project for senior management: objective, progress, risks and next steps.", "es": "Redacta un resumen ejecutivo de un proyecto para la alta gerencia: objetivo, avance, riesgos y próximos pasos.", "min_words": 180},
-      {"task": "Write a negotiation email to a supplier proposing a longer contract in exchange for a price reduction.", "es": "Escribe un correo de negociación a un proveedor proponiendo un contrato más largo a cambio de una rebaja de precio.", "min_words": 170},
-      {"task": "Write an incident report: what happened, the impact on production or safety, root cause and corrective actions.", "es": "Redacta un informe de incidente: qué ocurrió, el impacto en producción o seguridad, causa raíz y acciones correctivas.", "min_words": 180}
+      {
+        "task": "Write an executive summary of a project for senior management: objective, progress, risks and next steps.",
+        "es": "Redacta un resumen ejecutivo de un proyecto para la alta gerencia: objetivo, avance, riesgos y próximos pasos.",
+        "min_words": 180,
+        "category": "executive_summary"
+      },
+      {
+        "task": "Write a negotiation email to a supplier proposing a longer contract in exchange for a price reduction.",
+        "es": "Escribe un correo de negociación a un proveedor proponiendo un contrato más largo a cambio de una rebaja de precio.",
+        "min_words": 170,
+        "category": "negotiation"
+      },
+      {
+        "task": "Write an incident report: what happened, the impact on production or safety, root cause and corrective actions.",
+        "es": "Redacta un informe de incidente: qué ocurrió, el impacto en producción o seguridad, causa raíz y acciones correctivas.",
+        "min_words": 180,
+        "category": "incident_report"
+      }
     ],
     "C1": [
-      {"task": "Write a business case to justify an investment in your area (e.g. new equipment or software): costs, benefits, risks and recommendation.", "es": "Redacta un caso de negocio para justificar una inversión en tu área (por ejemplo, equipos o software): costos, beneficios, riesgos y recomendación.", "min_words": 250},
-      {"task": "Write a memo to the executive committee explaining a significant budget variance and your proposed corrective plan.", "es": "Redacta un memorando al comité ejecutivo explicando una desviación presupuestaria significativa y tu plan correctivo.", "min_words": 230},
-      {"task": "Write a diplomatic email declining a request from a senior stakeholder and proposing an alternative.", "es": "Escribe un correo diplomático rechazando una solicitud de un actor senior y proponiendo una alternativa.", "min_words": 180}
+      {
+        "task": "Write a business case to justify an investment in your area (e.g. new equipment or software): costs, benefits, risks and recommendation.",
+        "es": "Redacta un caso de negocio para justificar una inversión en tu área (por ejemplo, equipos o software): costos, beneficios, riesgos y recomendación.",
+        "min_words": 250,
+        "category": "business_case"
+      },
+      {
+        "task": "Write a memo to the executive committee explaining a significant budget variance and your proposed corrective plan.",
+        "es": "Redacta un memorando al comité ejecutivo explicando una desviación presupuestaria significativa y tu plan correctivo.",
+        "min_words": 230,
+        "category": "budget_memo"
+      },
+      {
+        "task": "Write a diplomatic email declining a request from a senior stakeholder and proposing an alternative.",
+        "es": "Escribe un correo diplomático rechazando una solicitud de un actor senior y proponiendo una alternativa.",
+        "min_words": 180,
+        "category": "decline"
+      }
     ],
     "C2": [
-      {"task": "Write a strategic recommendation for the board on whether to expand into a new market, weighing financial, operational and reputational factors.", "es": "Redacta una recomendación estratégica para el directorio sobre expandirse a un nuevo mercado, evaluando factores financieros, operacionales y reputacionales.", "min_words": 300},
-      {"task": "Write a statement for stakeholders announcing a restructuring, balancing transparency with reassurance.", "es": "Redacta un comunicado para los grupos de interés anunciando una reestructuración, equilibrando transparencia y tranquilidad.", "min_words": 260},
-      {"task": "Write an opinion article for an industry publication on the future of your sector over the next decade.", "es": "Escribe un artículo de opinión para una publicación de la industria sobre el futuro de tu sector en la próxima década.", "min_words": 300}
+      {
+        "task": "Write a strategic recommendation for the board on whether to expand into a new market, weighing financial, operational and reputational factors.",
+        "es": "Redacta una recomendación estratégica para el directorio sobre expandirse a un nuevo mercado, evaluando factores financieros, operacionales y reputacionales.",
+        "min_words": 300,
+        "category": "proposal"
+      },
+      {
+        "task": "Write a statement for stakeholders announcing a restructuring, balancing transparency with reassurance.",
+        "es": "Redacta un comunicado para los grupos de interés anunciando una reestructuración, equilibrando transparencia y tranquilidad.",
+        "min_words": 260,
+        "category": "announcement"
+      },
+      {
+        "task": "Write an opinion article for an industry publication on the future of your sector over the next decade.",
+        "es": "Escribe un artículo de opinión para una publicación de la industria sobre el futuro de tu sector en la próxima década.",
+        "min_words": 300,
+        "category": "proposal"
+      }
     ]
   }
 }

@@ -29,7 +29,7 @@ Está construida con [Flet](https://flet.dev) (Python + Flutter), de modo que el
 | **2. Reading** (gratuito) | Noticias reales vía RSS de **BBC Business, The Guardian Business, NPR Business, MINING.COM, BBC Technology, BBC World, UN News y GOV.UK**, con su **nivel estimado**. Herramientas **gratuitas, sin tokens**: traducción párrafo por párrafo (MyMemory), **vocabulario clave** detectado automáticamente según tu nivel con definiciones (Free Dictionary API), búsqueda de cualquier palabra y un **ejercicio de vocabulario en contexto**. Además: biblioteca de textos de negocios (A1–C1) sin conexión. **Opcional con IA** (solo si tú lo eliges y consume tokens): adaptar el artículo a tu nivel, resumen ejecutivo, vocabulario y preguntas avanzadas. |
 | **3. Listening** | **Simulaciones de reunión:** diálogos realistas entre dos participantes (por ejemplo, un gerente de planta y una controller financiera), generados para tu cargo y nivel y leídos con **dos voces** distintas. También incluye reportajes de negocios a tu nivel, la biblioteca y la radio real (NPR News Now). Después de cada audio indicas cuánto entendiste y recibes la explicación, el lenguaje clave y la transcripción por participante. |
 | **4. Speaking** | **Pronunciation:** frases que un gerente dice en el trabajo; grabas tu voz y la app marca las palabras que no se reconocieron, con indicaciones de pronunciación. **Role-plays:** abrir una reunión, presentar KPIs, negociar con un proveedor o explicar un incidente al directorio. Recibes corrección, una versión más profesional y una evaluación del impacto de tu respuesta. |
-| **5. Writing** | Consignas de gestión por nivel: correos formales, actas de reunión, resúmenes ejecutivos, informes de incidente, casos de negocio y correos de negociación. Recibes nota, nivel estimado, **evaluación del tono profesional**, texto corregido, errores explicados y **vocabulario de negocios más preciso**. |
+| **5. Writing** | Consignas de gestión por nivel: correos formales, actas de reunión, resúmenes ejecutivos, informes de incidente, casos de negocio y correos de negociación. **Ejemplo profesional (gratis):** debajo de cada tarea, una carta modelo del mismo tipo con su estructura marcada y las **expresiones clave explicadas** (qué significan y por qué se usan); el botón **New example** muestra otra. **Opcional con IA:** nota, nivel estimado, evaluación del tono profesional, texto corregido, errores explicados y vocabulario más preciso. |
 | **Complementos** | Panel con indicadores, progreso por habilidad, historial, libreta de vocabulario con repaso espaciado (sistema Leitner) y tema claro u oscuro. |
 
 El nivel se ajusta automáticamente: cada actividad suma o resta puntos y, al llegar a 100, se avanza al nivel siguiente (o se ajusta hacia abajo si el desempeño lo indica).
@@ -136,6 +136,12 @@ La app se actualiza **solo cuando presionas el botón** *Check for updates* (men
 2. Agrega las novedades en `release-notes.json` (inglés y español).
 3. Si cambiaste dependencias, `src/main.py`, permisos o íconos, sube `RUNTIME_VERSION` en `src/main.py` y `REQUIRES_RUNTIME` en `src/profesor/__init__.py` (así la app pedirá el instalador completo).
 4. En GitHub: **Actions → Build apps → Run workflow**, marca **release** y confirma. GitHub Actions compila Mac y Windows, genera el paquete de actualización, crea la etiqueta `v<versión>` y publica el *Release*. (Subir una etiqueta `v1.3.0` con git produce el mismo resultado.)
+
+## Biblioteca de cartas profesionales
+
+Las cartas de ejemplo de Writing están en [`src/profesor/content/letters.json`](src/profesor/content/letters.json). La app descarga ese archivo desde GitHub (rama principal), lo guarda en el equipo y lo usa sin conexión; si no hay internet, usa la copia incluida en la app. Para agregar cartas basta con sumarlas a ese archivo y subirlo: las apps las verán en su próxima sincronización, sin publicar una versión nueva.
+
+Cada carta indica su tipo (`category`), nivel, contexto (inglés y español), asunto, saludo, párrafos con su función (`role`), cierre, firma y las frases clave con su significado y el motivo de su uso, en inglés y español. Las pruebas verifican que cada frase explicada aparezca literalmente en su carta.
 
 ## Compilar para Windows
 

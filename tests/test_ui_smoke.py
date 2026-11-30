@@ -264,3 +264,29 @@ def test_reading_shows_optional_ai_with_key(app):
     item = content.library("B1")[0]
     view._open_library(item)
     assert "uses anthropic tokens" in all_text(view.root).lower()
+
+
+def test_writing_shows_professional_example(app, monkeypatch):
+    view = VIEW_CLASSES["writing"](app)
+    view.prepare()
+    text = all_text(view.root)
+    assert "Professional example" in text and "Key expressions explained" in text
+    first = view.letter["id"]
+    assert view.letter["category"] == view._task()["category"]
+    view._on_new_example()
+    assert view.letter["id"] != first
+    # Changing the task to a different type shows a letter of that type
+    class E:  # minimal event
+        control = type("C", (), {"value": "1"})()
+    view._on_task(E())
+    assert view.letter["category"] == view._task()["category"]
+    # Free translation through MyMemory (mocked)
+    from profesor.services import free_tools
+    monkeypatch.setattr(free_tools, "translate_paragraphs", lambda paras, email="": ["traducción"] * len(paras))
+
+    class SwitchEvent:
+        control = type("S", (), {"value": True})()
+
+    import asyncio
+    asyncio.run(view._toggle_letter_translation(SwitchEvent()))
+    assert view.letter_translations[view.letter["id"]][0] == "traducción"

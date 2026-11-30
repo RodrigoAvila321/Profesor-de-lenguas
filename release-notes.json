@@ -2,5 +2,9 @@
   "1.2.0": {
     "en": "In-app updates: press \"Check for updates\" to install new versions in seconds. Reading now works without Anthropic tokens: free translation (MyMemory), automatic key vocabulary with definitions, word lookup and a vocabulary-in-context exercise. AI analysis is optional and only runs when you press its button.",
     "es": "Actualizaciones desde la app: presiona \"Check for updates\" para instalar versiones nuevas en segundos. Reading ahora funciona sin tokens de Anthropic: traducción gratuita (MyMemory), vocabulario clave automático con definiciones, búsqueda de palabras y un ejercicio de vocabulario en contexto. El análisis con IA es opcional y solo se ejecuta cuando presionas su botón."
+  },
+  "1.3.0": {
+    "en": "Writing: new \"Professional example\" section with model letters written at professional level (25 letters in 18 types, B1-C1). Press \"New example\" to see another letter of the same type as your task. Key expressions are highlighted and explained: what they mean and why the writer chose them. Free: no Anthropic tokens. The letter library is downloaded from GitHub, so new letters appear without updating the app.",
+    "es": "Writing: nueva sección \"Professional example\" con cartas modelo escritas a nivel profesional (25 cartas en 18 tipos, de B1 a C1). Presiona \"New example\" para ver otra carta del mismo tipo que tu tarea. Las expresiones clave aparecen destacadas y explicadas: qué significan y por qué se eligieron. Gratis: no usa tokens de Anthropic. La biblioteca de cartas se descarga desde GitHub, así que las cartas nuevas aparecen sin actualizar la app."
   }
 }

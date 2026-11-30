@@ -1,0 +1,651 @@
+{
+  "schema": 1,
+  "updated": "2026-11-30",
+  "letters": [
+    {
+      "id": "introduction-01",
+      "category": "introduction",
+      "level": "B1",
+      "title": "Introducing yourself as the new manager",
+      "context": "A new maintenance manager introduces herself to her team on her first day.",
+      "context_es": "Una nueva gerente de mantenimiento se presenta a su equipo en su primer día.",
+      "subject": "Introduction – new Maintenance Manager",
+      "greeting": "Dear team,",
+      "paragraphs": [
+        {"role": "Opening", "text": "I am pleased to introduce myself as the new Maintenance Manager at the Los Andes plant, effective Monday, 3 March."},
+        {"role": "Background", "text": "I have worked in mining maintenance for twelve years, most recently leading the mobile equipment team at Norte Grande. My focus has always been on safety, careful planning and reliable equipment."},
+        {"role": "Next steps", "text": "Over the next few weeks, I would like to meet each of you individually to understand your priorities and the challenges you face. My assistant will contact you to arrange a convenient time."},
+        {"role": "Closing", "text": "I look forward to working with all of you. In the meantime, please feel free to contact me if there is anything you would like to discuss."}
+      ],
+      "closing": "Best regards,",
+      "signature": "Carolina Muñoz\nMaintenance Manager, Los Andes Plant",
+      "phrases": [
+        {"phrase": "I am pleased to introduce myself", "meaning": "A polite, formal way of presenting yourself.", "why": "It is a standard opening for a first message: it sounds positive and confident without being too casual.", "meaning_es": "Forma cortés y formal de presentarse.", "why_es": "Es una apertura estándar para un primer mensaje: suena positiva y segura, sin ser demasiado informal."},
+        {"phrase": "effective Monday, 3 March", "meaning": "Starting from that date.", "why": "'Effective' is the formal word used to say when an appointment, policy or change begins.", "meaning_es": "A partir de esa fecha.", "why_es": "'Effective' es la palabra formal para indicar cuándo comienza un nombramiento, una política o un cambio."},
+        {"phrase": "most recently", "meaning": "In my latest job or position.", "why": "It introduces the most relevant recent experience without listing your whole career.", "meaning_es": "En mi cargo más reciente.", "why_es": "Introduce la experiencia reciente más relevante sin enumerar toda tu carrera."},
+        {"phrase": "arrange a convenient time", "meaning": "Organise a time that suits the other person.", "why": "It shows respect for the reader's schedule; the reader feels consulted, not instructed.", "meaning_es": "Coordinar un horario que le acomode a la otra persona.", "why_es": "Muestra respeto por la agenda del lector: se siente consultado, no instruido."},
+        {"phrase": "please feel free to contact me", "meaning": "You are welcome to contact me at any time.", "why": "A friendly but professional invitation that opens the door to communication; very common in closings.", "meaning_es": "Puedes contactarme cuando quieras.", "why_es": "Invitación amable pero profesional que abre la comunicación; muy común en los cierres."}
+      ]
+    },
+    {
+      "id": "introduction-02",
+      "category": "introduction",
+      "level": "B1",
+      "title": "Introducing your company to a potential client",
+      "context": "A business development manager writes to a mining company that is expanding its plant.",
+      "context_es": "Un gerente de desarrollo de negocios escribe a una empresa minera que está ampliando su planta.",
+      "subject": "Introduction – Andes Industrial Services",
+      "greeting": "Dear Mr Thompson,",
+      "paragraphs": [
+        {"role": "Purpose", "text": "I am writing to introduce Andes Industrial Services, a company specialising in the maintenance of conveyor systems for the mining industry."},
+        {"role": "Credentials", "text": "Over the past ten years, we have supported more than thirty operations in Chile and Peru, helping them reduce unplanned downtime by an average of 15%. Our technicians are available 24/7 and can be on site within six hours."},
+        {"role": "Link to the reader", "text": "I understand that your company is expanding its processing plant next year. I would welcome the opportunity to present our services and explore how we could support your project."},
+        {"role": "Call to action", "text": "Would you be available for a 30-minute call next week? I have attached a brief overview of our services for your reference."}
+      ],
+      "closing": "Kind regards,",
+      "signature": "Andrés Pino\nBusiness Development Manager, Andes Industrial Services",
+      "phrases": [
+        {"phrase": "I am writing to introduce", "meaning": "The purpose of this message is to present (a person or company).", "why": "Formal emails state their purpose in the first line; 'I am writing to...' is the classic way to do it.", "meaning_es": "El propósito de este mensaje es presentar (a una persona o empresa).", "why_es": "Los correos formales declaran su propósito en la primera línea; 'I am writing to...' es la forma clásica de hacerlo."},
+        {"phrase": "specialising in", "meaning": "Focused on a particular type of work.", "why": "It defines your company's expertise in a few words and sounds more professional than 'we do'.", "meaning_es": "Especializada en.", "why_es": "Define la especialidad de la empresa en pocas palabras y suena más profesional que 'we do'."},
+        {"phrase": "I would welcome the opportunity to", "meaning": "I would be glad to have the chance to.", "why": "A polite way to ask for a meeting without pressure; it puts the decision in the reader's hands.", "meaning_es": "Me gustaría tener la oportunidad de.", "why_es": "Forma cortés de pedir una reunión sin presionar; deja la decisión en manos del lector."},
+        {"phrase": "explore how we could support", "meaning": "Discuss possible ways of helping.", "why": "'Explore' and 'could' sound collaborative and open, not like a hard sell.", "meaning_es": "Analizar cómo podríamos apoyar.", "why_es": "'Explore' y 'could' suenan colaborativos y abiertos, no como una venta agresiva."},
+        {"phrase": "for your reference", "meaning": "So that you can consult it if needed.", "why": "Used when attaching documents the reader may want to check, without obliging them to read them now.", "meaning_es": "Para que lo consultes si lo necesitas.", "why_es": "Se usa al adjuntar documentos que el lector puede revisar, sin obligarlo a leerlos ahora."}
+      ]
+    },
+    {
+      "id": "meeting_invitation-01",
+      "category": "meeting_invitation",
+      "level": "B1",
+      "title": "Inviting the team to a safety meeting",
+      "context": "An HSE coordinator invites area leaders to the monthly safety review.",
+      "context_es": "Un coordinador de seguridad invita a los jefes de área a la revisión mensual de seguridad.",
+      "subject": "Invitation: Monthly safety review – Thursday 14 March, 10:00",
+      "greeting": "Dear all,",
+      "paragraphs": [
+        {"role": "Invitation", "text": "You are invited to our monthly safety review, which will take place on Thursday, 14 March, from 10:00 to 11:00 in Meeting Room 2."},
+        {"role": "Agenda", "text": "The main items on the agenda are: (1) last month's incidents and near misses, (2) the new lockout procedure, and (3) safety training for contractors."},
+        {"role": "Preparation", "text": "Please review the attached report before the meeting and come prepared to share any concerns from your area."},
+        {"role": "Request", "text": "Kindly confirm your attendance by Tuesday. If you are unable to attend, please send a member of your team in your place."}
+      ],
+      "closing": "Thank you,",
+      "signature": "Javier Soto\nHSE Coordinator",
+      "phrases": [
+        {"phrase": "will take place", "meaning": "Will happen (at a specific time and place).", "why": "The standard, neutral verb for scheduled events such as meetings, audits or trainings.", "meaning_es": "Se realizará.", "why_es": "Verbo estándar y neutro para eventos programados como reuniones, auditorías o capacitaciones."},
+        {"phrase": "items on the agenda", "meaning": "The topics that will be discussed.", "why": "Listing agenda items in advance helps people prepare and keeps the meeting focused.", "meaning_es": "Los temas de la agenda.", "why_es": "Enumerar los temas de antemano ayuda a prepararse y mantiene la reunión enfocada."},
+        {"phrase": "come prepared to", "meaning": "Arrive ready to (do something).", "why": "A polite but clear instruction that sets expectations for participation.", "meaning_es": "Venir preparado para.", "why_es": "Instrucción cortés pero clara que define lo que se espera de cada participante."},
+        {"phrase": "Kindly confirm your attendance", "meaning": "Please confirm that you will come.", "why": "'Kindly' makes a request formal and polite; common in invitations and notices.", "meaning_es": "Por favor, confirma tu asistencia.", "why_es": "'Kindly' vuelve la petición formal y cortés; es común en invitaciones y avisos."},
+        {"phrase": "in your place", "meaning": "Instead of you.", "why": "It offers a practical alternative so the meeting still has representation from every area.", "meaning_es": "En tu lugar.", "why_es": "Ofrece una alternativa práctica para que todas las áreas sigan representadas."}
+      ]
+    },
+    {
+      "id": "meeting_invitation-02",
+      "category": "meeting_invitation",
+      "level": "B1",
+      "title": "Rescheduling a meeting",
+      "context": "A finance controller has to move a meeting with a colleague because of an urgent inspection.",
+      "context_es": "Un controller financiero debe cambiar una reunión con una colega por una inspección urgente.",
+      "subject": "Rescheduling: Budget review meeting",
+      "greeting": "Dear Laura,",
+      "paragraphs": [
+        {"role": "Purpose and reason", "text": "Unfortunately, I need to reschedule our budget review meeting planned for Wednesday at 15:00, as I have been asked to attend an urgent site inspection."},
+        {"role": "Apology and options", "text": "I apologise for any inconvenience this may cause. Would either of the following times work for you: Thursday at 9:00 or Friday at 14:00?"},
+        {"role": "Flexibility", "text": "If neither option is suitable, please let me know your availability and I will adjust my schedule accordingly."},
+        {"role": "Closing", "text": "Thank you for your understanding."}
+      ],
+      "closing": "Best regards,",
+      "signature": "Martín Rojas\nFinance Controller",
+      "phrases": [
+        {"phrase": "Unfortunately, I need to reschedule", "meaning": "I am sorry, but I have to change the date or time.", "why": "Starting with 'Unfortunately' prepares the reader for bad news and sounds considerate.", "meaning_es": "Lamentablemente, necesito reprogramar.", "why_es": "Empezar con 'Unfortunately' prepara al lector para una mala noticia y suena considerado."},
+        {"phrase": "I apologise for any inconvenience this may cause", "meaning": "I am sorry if this creates problems for you.", "why": "A fixed formal apology used whenever a change affects someone else's plans.", "meaning_es": "Me disculpo por cualquier inconveniente que esto pueda causar.", "why_es": "Disculpa formal fija que se usa cuando un cambio afecta los planes de otra persona."},
+        {"phrase": "Would either of the following times work for you", "meaning": "Is one of these two times possible for you?", "why": "Offering concrete options makes the reply easy and speeds up the decision.", "meaning_es": "¿Te acomoda alguno de estos horarios?", "why_es": "Ofrecer opciones concretas facilita la respuesta y acelera la decisión."},
+        {"phrase": "adjust my schedule accordingly", "meaning": "Change my plans to fit your availability.", "why": "It shows flexibility and puts the other person's time first.", "meaning_es": "Ajustar mi agenda según corresponda.", "why_es": "Muestra flexibilidad y prioriza el tiempo de la otra persona."},
+        {"phrase": "Thank you for your understanding", "meaning": "Thank you for accepting this change.", "why": "A polite closing after announcing an inconvenience; it assumes goodwill from the reader.", "meaning_es": "Gracias por tu comprensión.", "why_es": "Cierre cortés después de anunciar un inconveniente; asume la buena disposición del lector."}
+      ]
+    },
+    {
+      "id": "supplier-01",
+      "category": "supplier",
+      "level": "B1",
+      "title": "Following up on a late order",
+      "context": "A purchasing coordinator asks a supplier about parts needed for a planned shutdown.",
+      "context_es": "Una coordinadora de compras consulta a un proveedor por repuestos necesarios para una detención programada.",
+      "subject": "Order PO-4521 – delivery status",
+      "greeting": "Dear Mr Lee,",
+      "paragraphs": [
+        {"role": "Purpose", "text": "I am writing to follow up on our purchase order PO-4521 for 40 conveyor rollers, which was due to arrive on 5 March."},
+        {"role": "Situation and impact", "text": "As of today, we have not received the shipment or any update on its status. These parts are needed for a planned shutdown on 20 March, so a delay could affect our production schedule."},
+        {"role": "Request", "text": "Could you please confirm the current status of the order and the expected delivery date? If there is a problem, we would appreciate it if you could let us know as soon as possible so that we can plan accordingly."},
+        {"role": "Closing", "text": "Thank you in advance for your prompt reply."}
+      ],
+      "closing": "Kind regards,",
+      "signature": "Paula Díaz\nPurchasing Coordinator",
+      "phrases": [
+        {"phrase": "follow up on", "meaning": "Check the progress of something that is pending.", "why": "A neutral way to remind someone of a pending matter without sounding like a complaint.", "meaning_es": "Hacer seguimiento a.", "why_es": "Forma neutra de recordar un tema pendiente sin que suene a reclamo."},
+        {"phrase": "was due to arrive", "meaning": "Was expected to arrive (according to the plan).", "why": "'Be due to' states the agreed date objectively, which makes the delay clear without blaming.", "meaning_es": "Debía llegar.", "why_es": "'Be due to' indica la fecha acordada de forma objetiva, lo que deja claro el retraso sin culpar."},
+        {"phrase": "As of today", "meaning": "Up to this moment.", "why": "It frames the facts at a specific point in time, which is useful in status follow-ups.", "meaning_es": "A la fecha.", "why_es": "Sitúa los hechos en un momento preciso, útil en los seguimientos de estado."},
+        {"phrase": "we would appreciate it if you could", "meaning": "Please (very polite request).", "why": "Indirect requests sound more courteous in business English than direct orders.", "meaning_es": "Le agradeceríamos que pudiera.", "why_es": "Las peticiones indirectas suenan más corteses en el inglés de negocios que las órdenes directas."},
+        {"phrase": "Thank you in advance for your prompt reply", "meaning": "Thanks for answering quickly.", "why": "It thanks the reader before the action and politely signals that the matter is urgent.", "meaning_es": "Gracias de antemano por su pronta respuesta.", "why_es": "Agradece antes de la acción y señala con cortesía que el tema es urgente."}
+      ]
+    },
+    {
+      "id": "supplier-02",
+      "category": "supplier",
+      "level": "B2",
+      "title": "Requesting a quotation",
+      "context": "A procurement manager asks a new supplier for prices before choosing a vendor.",
+      "context_es": "Un gerente de abastecimiento pide precios a un nuevo proveedor antes de elegir.",
+      "subject": "Request for quotation – hydraulic hoses",
+      "greeting": "Dear Sales Team,",
+      "paragraphs": [
+        {"role": "Purpose", "text": "We are currently reviewing our suppliers of hydraulic components and would like to request a quotation for the items listed below."},
+        {"role": "Details", "text": "• 120 high-pressure hydraulic hoses (1/2 inch, 4,000 psi)\n• 60 quick-release couplings\n• Delivery to our warehouse in Antofagasta"},
+        {"role": "Requirements", "text": "In your quotation, please include unit prices, lead times, payment terms and warranty conditions. We would also be interested in any discount you can offer for an annual agreement."},
+        {"role": "Deadline and closing", "text": "We would be grateful to receive your quotation by 28 March. Should you need any further information, please do not hesitate to contact me."}
+      ],
+      "closing": "Yours faithfully,",
+      "signature": "Roberto Fuentes\nProcurement Manager",
+      "phrases": [
+        {"phrase": "would like to request a quotation", "meaning": "Want to ask for a price offer.", "why": "'Would like to' is the polite form of 'want'; 'quotation' is the formal word for a price offer.", "meaning_es": "Quisiéramos solicitar una cotización.", "why_es": "'Would like to' es la forma cortés de 'want'; 'quotation' es la palabra formal para una oferta de precio."},
+        {"phrase": "lead times", "meaning": "The time between placing an order and receiving it.", "why": "A key procurement term; asking for it avoids surprises in delivery planning.", "meaning_es": "Plazos de entrega.", "why_es": "Término clave en abastecimiento; pedirlo evita sorpresas en la planificación de entregas."},
+        {"phrase": "payment terms", "meaning": "The conditions for paying (e.g. 30 or 60 days).", "why": "Standard commercial term that must be clear before any agreement.", "meaning_es": "Condiciones de pago.", "why_es": "Término comercial estándar que debe quedar claro antes de cualquier acuerdo."},
+        {"phrase": "We would be grateful to receive", "meaning": "Please send us (polite request).", "why": "A formal, courteous way to set a deadline without sounding demanding.", "meaning_es": "Agradeceríamos recibir.", "why_es": "Forma formal y cortés de fijar un plazo sin sonar exigente."},
+        {"phrase": "Should you need any further information", "meaning": "If you need more information.", "why": "Inverted conditional ('Should you...') is typical of formal writing and sounds very polished.", "meaning_es": "En caso de que necesite más información.", "why_es": "El condicional invertido ('Should you...') es típico de la escritura formal y suena muy pulido."},
+        {"phrase": "please do not hesitate to contact me", "meaning": "Please contact me if needed.", "why": "A classic formal closing that invites questions.", "meaning_es": "No dude en contactarme.", "why_es": "Cierre formal clásico que invita a hacer preguntas."},
+        {"phrase": "Yours faithfully", "meaning": "Formal sign-off.", "why": "In British English it is used when you do not know the recipient's name ('Dear Sir or Madam', 'Dear Sales Team'). With a name, use 'Yours sincerely'.", "meaning_es": "Atentamente.", "why_es": "En inglés británico se usa cuando no conoces el nombre del destinatario ('Dear Sir or Madam', 'Dear Sales Team'). Con nombre, se usa 'Yours sincerely'."}
+      ]
+    },
+    {
+      "id": "update-01",
+      "category": "update",
+      "level": "B1",
+      "title": "Weekly update to your manager",
+      "context": "A maintenance supervisor reports the week's progress to his manager.",
+      "context_es": "Un supervisor de mantenimiento informa el avance de la semana a su jefa.",
+      "subject": "Weekly update – week 12",
+      "greeting": "Hi Laura,",
+      "paragraphs": [
+        {"role": "Opening", "text": "Here is a quick update on our team's progress this week."},
+        {"role": "Completed and in progress", "text": "Completed: we finished the inspection of the primary crusher on Tuesday, one day ahead of schedule. In progress: the replacement of the conveyor belt on line 2 is 70% complete and on track to finish on Friday."},
+        {"role": "Issues", "text": "Issues: we are still waiting for two spare motors from our supplier. I have escalated the matter and expect an answer by Thursday."},
+        {"role": "Next week", "text": "Next week, we will focus on the preventive maintenance plan for the mobile fleet. Let me know if you would like to discuss any of these points."}
+      ],
+      "closing": "Best,",
+      "signature": "Tomás Pérez\nMaintenance Supervisor",
+      "phrases": [
+        {"phrase": "Here is a quick update on", "meaning": "This is a short summary of.", "why": "A friendly opening for internal reports; it tells the reader the message will be brief.", "meaning_es": "Aquí va una breve actualización sobre.", "why_es": "Apertura cercana para informes internos; anticipa que el mensaje será breve."},
+        {"phrase": "ahead of schedule", "meaning": "Earlier than planned.", "why": "Common project language to highlight good performance.", "meaning_es": "Antes de lo planificado.", "why_es": "Lenguaje común de proyectos para destacar un buen desempeño."},
+        {"phrase": "on track to", "meaning": "Progressing as planned and likely to (achieve something).", "why": "It reassures the reader that the target will be met.", "meaning_es": "Encaminado a.", "why_es": "Tranquiliza al lector indicando que se cumplirá la meta."},
+        {"phrase": "I have escalated the matter", "meaning": "I have reported the problem to a higher level to get it solved.", "why": "It shows that you are taking action on a problem, not just reporting it.", "meaning_es": "Escalé el tema.", "why_es": "Muestra que estás actuando ante el problema, no solo informándolo."},
+        {"phrase": "Let me know if you would like to discuss", "meaning": "Tell me if you want to talk about this.", "why": "An open, cooperative closing that invites questions without forcing a meeting.", "meaning_es": "Avísame si quieres conversar.", "why_es": "Cierre abierto y colaborativo que invita a preguntar sin forzar una reunión."}
+      ]
+    },
+    {
+      "id": "update-02",
+      "category": "update",
+      "level": "B2",
+      "title": "Monthly project status update",
+      "context": "A project manager reports progress, cost and risks to the steering committee.",
+      "context_es": "Una gerente de proyecto informa avance, costos y riesgos al comité directivo.",
+      "subject": "Project Atlas – status update (March)",
+      "greeting": "Dear members of the Steering Committee,",
+      "paragraphs": [
+        {"role": "Summary", "text": "Please find below the monthly status update for Project Atlas. Overall, the project remains on schedule, although costs are currently 4% above budget."},
+        {"role": "Progress", "text": "Key milestones achieved this month include the completion of the foundation works and the delivery of the main electrical substation."},
+        {"role": "Risks", "text": "The main risk at this stage is the availability of skilled welders, which could delay the installation of the structural steel by up to two weeks. To mitigate this risk, we have engaged a second contractor."},
+        {"role": "Next steps", "text": "In April, we expect to begin the mechanical installation. I will be happy to provide further details at the next committee meeting."}
+      ],
+      "closing": "Kind regards,",
+      "signature": "Ana María Vega\nProject Manager, Project Atlas",
+      "phrases": [
+        {"phrase": "Please find below", "meaning": "The information follows in this message.", "why": "A formal way to introduce content that comes next in the email (for attachments, use 'Please find attached').", "meaning_es": "A continuación encontrará.", "why_es": "Forma formal de presentar el contenido que sigue en el correo (para adjuntos se usa 'Please find attached')."},
+        {"phrase": "remains on schedule", "meaning": "Is still progressing according to the plan.", "why": "Executives want the headline first: status of time, then cost.", "meaning_es": "Se mantiene dentro del plazo.", "why_es": "Los ejecutivos quieren primero el titular: estado del plazo y luego del costo."},
+        {"phrase": "Key milestones achieved", "meaning": "The most important goals that were completed.", "why": "'Milestones' is standard project vocabulary for important checkpoints.", "meaning_es": "Hitos clave alcanzados.", "why_es": "'Milestones' es vocabulario estándar de proyectos para puntos de control importantes."},
+        {"phrase": "To mitigate this risk", "meaning": "To reduce the probability or impact of this risk.", "why": "Presenting a risk together with its mitigation shows control and builds trust.", "meaning_es": "Para mitigar este riesgo.", "why_es": "Presentar un riesgo junto con su mitigación demuestra control y genera confianza."},
+        {"phrase": "we have engaged", "meaning": "We have hired or contracted.", "why": "'Engage' is the formal verb for hiring consultants or contractors.", "meaning_es": "Hemos contratado.", "why_es": "'Engage' es el verbo formal para contratar consultores o contratistas."},
+        {"phrase": "I will be happy to provide further details", "meaning": "I can give more information if you want.", "why": "It keeps the update short while offering depth to those who need it.", "meaning_es": "Con gusto entregaré más detalles.", "why_es": "Mantiene breve la actualización y ofrece más profundidad a quien la necesite."}
+      ]
+    },
+    {
+      "id": "request-01",
+      "category": "request",
+      "level": "B1",
+      "title": "Requesting a day of leave",
+      "context": "An engineer asks his manager for a day off and explains how his work will be covered.",
+      "context_es": "Un ingeniero pide a su jefa un día libre y explica cómo se cubrirá su trabajo.",
+      "subject": "Request for leave – Friday, 22 March",
+      "greeting": "Dear Laura,",
+      "paragraphs": [
+        {"role": "Request", "text": "I would like to request a day of leave on Friday, 22 March, to attend a family commitment."},
+        {"role": "Coverage", "text": "I have checked the team schedule and there are no critical activities planned for that day. Pedro has kindly agreed to cover my responsibilities, and I will brief him on any pending issues before I leave."},
+        {"role": "Additional assurance", "text": "I will also make sure that the weekly report is submitted on Thursday afternoon instead."},
+        {"role": "Closing", "text": "Please let me know if this works for you. I am happy to discuss it if needed."}
+      ],
+      "closing": "Best regards,",
+      "signature": "Felipe Araya\nReliability Engineer",
+      "phrases": [
+        {"phrase": "I would like to request", "meaning": "I am asking for (formally).", "why": "A polite, formal formula for any request to a manager or another department.", "meaning_es": "Quisiera solicitar.", "why_es": "Fórmula cortés y formal para cualquier solicitud a un jefe u otra área."},
+        {"phrase": "a family commitment", "meaning": "A personal obligation with family.", "why": "It explains the reason briefly without giving unnecessary private details.", "meaning_es": "Un compromiso familiar.", "why_es": "Explica el motivo brevemente sin dar detalles privados innecesarios."},
+        {"phrase": "has kindly agreed to cover my responsibilities", "meaning": "Has accepted to do my tasks while I am away.", "why": "Showing that the work is covered makes the request much easier to approve.", "meaning_es": "Aceptó amablemente cubrir mis funciones.", "why_es": "Mostrar que el trabajo queda cubierto facilita mucho la aprobación."},
+        {"phrase": "brief him on any pending issues", "meaning": "Explain the unfinished matters to him.", "why": "'Brief someone on' is common in business for giving someone the essential information.", "meaning_es": "Ponerlo al tanto de los temas pendientes.", "why_es": "'Brief someone on' es común en negocios para entregar la información esencial a alguien."},
+        {"phrase": "Please let me know if this works for you", "meaning": "Tell me if you agree.", "why": "It asks for approval politely, leaving the decision to the manager.", "meaning_es": "Avísame si te parece bien.", "why_es": "Pide la aprobación con cortesía y deja la decisión al jefe."}
+      ]
+    },
+    {
+      "id": "apology-01",
+      "category": "apology",
+      "level": "B1",
+      "title": "Apologising to a client for a delay",
+      "context": "A customer service manager apologises for a late delivery and offers compensation.",
+      "context_es": "Un gerente de servicio al cliente se disculpa por una entrega atrasada y ofrece una compensación.",
+      "subject": "Delay in the delivery of order #8834",
+      "greeting": "Dear Ms Rivera,",
+      "paragraphs": [
+        {"role": "Apology", "text": "Please accept our sincere apologies for the delay in the delivery of your order #8834, which was scheduled for 10 April."},
+        {"role": "Explanation", "text": "The delay was caused by an unexpected failure in one of our production lines. Our team has already repaired the equipment, and your order is now being prepared for dispatch."},
+        {"role": "Solution", "text": "We expect the goods to arrive at your site on 15 April. To compensate for the inconvenience, we will cover the full cost of transport for this shipment."},
+        {"role": "Relationship", "text": "We value our relationship with your company and have taken steps to prevent similar situations in the future. Please do not hesitate to contact me directly if you have any questions."}
+      ],
+      "closing": "Yours sincerely,",
+      "signature": "Ignacio Bravo\nCustomer Service Manager",
+      "phrases": [
+        {"phrase": "Please accept our sincere apologies for", "meaning": "We are truly sorry for.", "why": "A formal apology that takes responsibility; it opens the letter with what the client most needs to hear.", "meaning_es": "Le rogamos aceptar nuestras sinceras disculpas por.", "why_es": "Disculpa formal que asume responsabilidad; abre la carta con lo que el cliente más necesita escuchar."},
+        {"phrase": "was caused by", "meaning": "Happened because of.", "why": "A brief, factual explanation builds credibility without sounding like an excuse.", "meaning_es": "Fue causado por.", "why_es": "Una explicación breve y factual da credibilidad sin sonar a excusa."},
+        {"phrase": "To compensate for the inconvenience", "meaning": "To make up for the problem we caused.", "why": "Offering something concrete turns an apology into an action and protects the relationship.", "meaning_es": "Para compensar el inconveniente.", "why_es": "Ofrecer algo concreto convierte la disculpa en acción y protege la relación."},
+        {"phrase": "We value our relationship with", "meaning": "We consider our relationship with you important.", "why": "It reassures the client that they matter beyond this single order.", "meaning_es": "Valoramos nuestra relación con.", "why_es": "Tranquiliza al cliente mostrando que importa más allá de este pedido."},
+        {"phrase": "have taken steps to prevent", "meaning": "Have done things to stop (it) happening again.", "why": "Clients want to know the problem will not repeat; this phrase answers that concern.", "meaning_es": "Hemos tomado medidas para evitar.", "why_es": "Los clientes quieren saber que el problema no se repetirá; esta frase responde a esa inquietud."},
+        {"phrase": "Yours sincerely", "meaning": "Formal sign-off.", "why": "Used in formal letters when you know the recipient's name (e.g. 'Dear Ms Rivera').", "meaning_es": "Atentamente.", "why_es": "Se usa en cartas formales cuando conoces el nombre del destinatario (por ejemplo, 'Dear Ms Rivera')."}
+      ]
+    },
+    {
+      "id": "apology-02",
+      "category": "apology",
+      "level": "B2",
+      "title": "Responding to a client complaint about service quality",
+      "context": "A service director replies to an unhappy client after a poor technical visit.",
+      "context_es": "Una directora de servicio responde a un cliente molesto tras una visita técnica deficiente.",
+      "subject": "Re: Your feedback on the March service visit",
+      "greeting": "Dear Mr Herrera,",
+      "paragraphs": [
+        {"role": "Acknowledgement", "text": "Thank you for taking the time to share your feedback regarding our technicians' visit on 12 March. I fully understand your frustration, and I apologise that our service did not meet the standards you expect from us."},
+        {"role": "Findings", "text": "Having reviewed the case with the team, I can confirm that the visit started two hours late and that the replacement parts were not available on site. This is not acceptable, and I take full responsibility for it."},
+        {"role": "Corrective actions", "text": "We have now assigned a senior technician to your account and introduced a checklist to ensure that all parts are confirmed 48 hours before each visit."},
+        {"role": "Next step", "text": "I would welcome the opportunity to discuss these changes with you in person. Please let me know a time that suits you."}
+      ],
+      "closing": "Kind regards,",
+      "signature": "Valentina Cruz\nService Director",
+      "phrases": [
+        {"phrase": "Thank you for taking the time to share your feedback", "meaning": "Thank you for telling us your opinion.", "why": "Thanking a complaining client first lowers tension and shows that feedback is valued.", "meaning_es": "Gracias por darse el tiempo de compartir su opinión.", "why_es": "Agradecer primero a un cliente molesto baja la tensión y muestra que sus comentarios se valoran."},
+        {"phrase": "I fully understand your frustration", "meaning": "I understand why you are upset.", "why": "Recognising the client's feelings (empathy) is essential before giving explanations.", "meaning_es": "Entiendo completamente su molestia.", "why_es": "Reconocer los sentimientos del cliente (empatía) es esencial antes de dar explicaciones."},
+        {"phrase": "did not meet the standards you expect", "meaning": "Was not as good as you expected.", "why": "It admits the failure while referring to the client's expectations, not to excuses.", "meaning_es": "No cumplió con los estándares que espera.", "why_es": "Admite la falla refiriéndose a las expectativas del cliente, no a excusas."},
+        {"phrase": "Having reviewed the case", "meaning": "After examining what happened.", "why": "A participle clause that sounds formal and shows the reply is based on an investigation.", "meaning_es": "Tras revisar el caso.", "why_es": "Cláusula de participio que suena formal y muestra que la respuesta se basa en una investigación."},
+        {"phrase": "I take full responsibility", "meaning": "I accept that it was our fault.", "why": "Senior managers who own problems build trust; it avoids blaming individuals.", "meaning_es": "Asumo toda la responsabilidad.", "why_es": "Los líderes que asumen los problemas generan confianza; evita culpar a personas."},
+        {"phrase": "a time that suits you", "meaning": "A time that is convenient for you.", "why": "It puts the client's convenience first when proposing a meeting.", "meaning_es": "Un horario que le acomode.", "why_es": "Prioriza la conveniencia del cliente al proponer una reunión."}
+      ]
+    },
+    {
+      "id": "meeting_minutes-01",
+      "category": "meeting_minutes",
+      "level": "B1",
+      "title": "Minutes of a planning meeting",
+      "context": "The chair of a maintenance planning meeting circulates decisions and action points.",
+      "context_es": "La responsable de una reunión de planificación envía las decisiones y compromisos.",
+      "subject": "Minutes – Maintenance planning meeting, 6 March",
+      "greeting": "Dear all,",
+      "paragraphs": [
+        {"role": "Introduction", "text": "Please find below the minutes of yesterday's maintenance planning meeting. Attendees: Carolina Muñoz (chair), Tomás Pérez, Javier Soto and Paula Díaz."},
+        {"role": "Decisions", "text": "1. The shutdown of line 2 will be brought forward to 18 March.\n2. The budget for spare parts was approved, subject to final confirmation from Finance."},
+        {"role": "Action points", "text": "• Tomás to update the shutdown plan by 10 March.\n• Paula to confirm the delivery dates of the conveyor rollers by 8 March.\n• Javier to organise the safety briefing for contractors."},
+        {"role": "Closing", "text": "The next meeting will be held on 20 March at 10:00. If I have missed or misrepresented anything, please let me know by the end of the week."}
+      ],
+      "closing": "Best regards,",
+      "signature": "Carolina Muñoz\nMaintenance Manager",
+      "phrases": [
+        {"phrase": "Please find below the minutes of", "meaning": "Here is the written record of.", "why": "'Minutes' is the formal word for the official notes of a meeting.", "meaning_es": "A continuación encontrarán el acta de.", "why_es": "'Minutes' es la palabra formal para el acta oficial de una reunión."},
+        {"phrase": "will be brought forward to", "meaning": "Will happen earlier, on (a new date).", "why": "'Bring forward' means move to an earlier date; 'postpone' means move later.", "meaning_es": "Se adelantará al.", "why_es": "'Bring forward' significa adelantar una fecha; 'postpone' significa postergarla."},
+        {"phrase": "subject to final confirmation from", "meaning": "Depending on the final approval of.", "why": "It records a decision while making its condition clear, avoiding misunderstandings.", "meaning_es": "Sujeto a la confirmación final de.", "why_es": "Registra una decisión dejando clara su condición, lo que evita malentendidos."},
+        {"phrase": "Tomás to update", "meaning": "Tomás will update / is responsible for updating.", "why": "Action points use 'name + to + verb + deadline': short, clear and easy to track.", "meaning_es": "Tomás actualizará.", "why_es": "Los compromisos usan 'nombre + to + verbo + plazo': cortos, claros y fáciles de seguir."},
+        {"phrase": "will be held on", "meaning": "Will take place on.", "why": "Passive voice is standard for formal announcements of meetings and events.", "meaning_es": "Se realizará el.", "why_es": "La voz pasiva es estándar en los anuncios formales de reuniones y eventos."},
+        {"phrase": "If I have missed or misrepresented anything", "meaning": "If something is missing or incorrect.", "why": "It invites corrections so the minutes become an agreed record.", "meaning_es": "Si omití o registré algo de forma incorrecta.", "why_es": "Invita a corregir para que el acta sea un registro acordado por todos."}
+      ]
+    },
+    {
+      "id": "kpi_report-01",
+      "category": "kpi_report",
+      "level": "B2",
+      "title": "Monthly KPI report",
+      "context": "A maintenance planner reports availability, reliability and cost KPIs to his manager.",
+      "context_es": "Un planificador de mantenimiento informa a su jefa los KPI de disponibilidad, confiabilidad y costos.",
+      "subject": "Monthly KPI report – February",
+      "greeting": "Dear Laura,",
+      "paragraphs": [
+        {"role": "Introduction", "text": "Please see below a summary of the maintenance KPIs for February."},
+        {"role": "Positive results", "text": "Equipment availability reached 91.5%, slightly above our target of 90%, mainly thanks to fewer breakdowns in the haul truck fleet. Mean time between failures improved from 120 to 138 hours."},
+        {"role": "Variance", "text": "On the other hand, maintenance costs were 6% over budget. This variance is largely explained by the emergency replacement of a crusher bearing, which accounted for USD 85,000."},
+        {"role": "Actions", "text": "For March, we will prioritise condition monitoring of critical bearings to reduce the risk of similar failures. I would be glad to walk you through the figures in more detail if helpful."}
+      ],
+      "closing": "Kind regards,",
+      "signature": "Tomás Pérez\nMaintenance Planner",
+      "phrases": [
+        {"phrase": "slightly above our target", "meaning": "A little higher than our goal.", "why": "Precise qualifiers ('slightly', 'well', 'significantly') make reporting accurate and credible.", "meaning_es": "Levemente sobre nuestra meta.", "why_es": "Los matices precisos ('slightly', 'well', 'significantly') hacen el reporte exacto y creíble."},
+        {"phrase": "mainly thanks to", "meaning": "Mostly because of (something positive).", "why": "It explains the driver behind a good result.", "meaning_es": "Principalmente gracias a.", "why_es": "Explica qué impulsó un buen resultado."},
+        {"phrase": "On the other hand", "meaning": "In contrast.", "why": "A connector that signals the change from good news to bad news.", "meaning_es": "Por otra parte.", "why_es": "Conector que marca el paso de una buena noticia a una mala."},
+        {"phrase": "This variance is largely explained by", "meaning": "Most of this difference is due to.", "why": "Managers must explain variances (differences from budget); this is the standard formula.", "meaning_es": "Esta desviación se explica en gran medida por.", "why_es": "Los gerentes deben explicar las desviaciones respecto del presupuesto; esta es la fórmula estándar."},
+        {"phrase": "accounted for", "meaning": "Represented (an amount or part of a total).", "why": "Useful to quantify how much of a total comes from one cause.", "meaning_es": "Representó.", "why_es": "Útil para cuantificar qué parte de un total proviene de una causa."},
+        {"phrase": "walk you through the figures", "meaning": "Explain the numbers step by step.", "why": "An offer to present the details personally, common in reporting.", "meaning_es": "Explicarte las cifras paso a paso.", "why_es": "Ofrecimiento de presentar los detalles en persona, común en los reportes."}
+      ]
+    },
+    {
+      "id": "executive_summary-01",
+      "category": "executive_summary",
+      "level": "B2",
+      "title": "Executive summary requesting approval",
+      "context": "The head of asset management summarises a project's results and asks for funding for phase two.",
+      "context_es": "La jefa de gestión de activos resume los resultados de un proyecto y pide financiamiento para la segunda fase.",
+      "subject": "Executive summary – Conveyor reliability project",
+      "greeting": "Dear Executive Committee,",
+      "paragraphs": [
+        {"role": "Objective", "text": "The purpose of this summary is to present the results of the conveyor reliability project and request approval for its second phase."},
+        {"role": "Results", "text": "Since January, the project has reduced conveyor-related stoppages by 32% and saved an estimated USD 1.2 million in lost production. These results exceed the initial target of a 20% reduction."},
+        {"role": "Risks", "text": "The main risk for phase two is the limited availability of specialised contractors during the shutdown season. We propose to secure them through a framework agreement signed in advance."},
+        {"role": "Recommendation", "text": "We therefore recommend approving a budget of USD 450,000 for phase two, which is expected to pay back within eight months."}
+      ],
+      "closing": "Kind regards,",
+      "signature": "Ana María Vega\nHead of Asset Management",
+      "phrases": [
+        {"phrase": "The purpose of this summary is to", "meaning": "This summary aims to.", "why": "Executive summaries start by stating their objective so busy readers know what is being asked.", "meaning_es": "El propósito de este resumen es.", "why_es": "Los resúmenes ejecutivos parten declarando su objetivo para que un lector ocupado sepa qué se le pide."},
+        {"phrase": "request approval for", "meaning": "Ask for permission/authorisation for.", "why": "Making the request explicit at the start avoids ambiguity.", "meaning_es": "Solicitar la aprobación de.", "why_es": "Hacer explícita la solicitud desde el inicio evita ambigüedades."},
+        {"phrase": "an estimated", "meaning": "Approximately (based on a calculation).", "why": "It signals that a figure is a calculation, not an exact accounting value, which protects your credibility.", "meaning_es": "Un estimado de.", "why_es": "Indica que la cifra es un cálculo y no un valor contable exacto, lo que protege tu credibilidad."},
+        {"phrase": "exceed the initial target", "meaning": "Are better than the original goal.", "why": "Comparing results with targets is how executives judge success.", "meaning_es": "Superan la meta inicial.", "why_es": "Comparar resultados con metas es como los ejecutivos evalúan el éxito."},
+        {"phrase": "We therefore recommend", "meaning": "For these reasons, we suggest.", "why": "'Therefore' links the recommendation logically to the evidence just presented.", "meaning_es": "Por lo tanto, recomendamos.", "why_es": "'Therefore' conecta lógicamente la recomendación con la evidencia presentada."},
+        {"phrase": "pay back within", "meaning": "Recover its cost in (a period of time).", "why": "The payback period is a key decision criterion for investments.", "meaning_es": "Recuperar la inversión en.", "why_es": "El periodo de recuperación es un criterio clave para decidir inversiones."}
+      ]
+    },
+    {
+      "id": "negotiation-01",
+      "category": "negotiation",
+      "level": "B2",
+      "title": "Proposing a longer contract in exchange for a discount",
+      "context": "A procurement manager proposes a three-year agreement to a key supplier.",
+      "context_es": "Un gerente de abastecimiento propone un acuerdo de tres años a un proveedor clave.",
+      "subject": "Proposal for a three-year supply agreement",
+      "greeting": "Dear Ms Chen,",
+      "paragraphs": [
+        {"role": "Relationship", "text": "Thank you for your continued support over the past two years. We greatly value the quality of your products and the reliability of your deliveries."},
+        {"role": "Proposal", "text": "As we prepare our budget for next year, we are reviewing all major supply contracts. In this context, I would like to propose extending our agreement from one to three years, with a guaranteed minimum volume of 500 tonnes per year."},
+        {"role": "What we ask in return", "text": "In return, we would ask for a 5% reduction in unit prices and payment terms of 60 days. We believe this arrangement would give your company greater visibility of demand while helping us manage rising costs."},
+        {"role": "Next step", "text": "I would be happy to discuss the details at your convenience and look forward to finding an agreement that works for both parties."}
+      ],
+      "closing": "Kind regards,",
+      "signature": "Roberto Fuentes\nProcurement Manager",
+      "phrases": [
+        {"phrase": "Thank you for your continued support", "meaning": "Thank you for supporting us over time.", "why": "Opening a negotiation by valuing the relationship creates a positive climate.", "meaning_es": "Gracias por su apoyo constante.", "why_es": "Abrir una negociación valorando la relación crea un clima positivo."},
+        {"phrase": "In this context", "meaning": "Considering this situation.", "why": "A connector that links the background to the proposal, making it sound logical, not arbitrary.", "meaning_es": "En este contexto.", "why_es": "Conector que vincula los antecedentes con la propuesta, para que suene lógica y no arbitraria."},
+        {"phrase": "In return, we would ask for", "meaning": "In exchange, we would like.", "why": "Negotiation is an exchange; 'in return' makes the give-and-take explicit and fair.", "meaning_es": "A cambio, solicitaríamos.", "why_es": "Negociar es un intercambio; 'in return' hace explícito y justo el dar y recibir."},
+        {"phrase": "We believe this arrangement would", "meaning": "We think this agreement would.", "why": "It presents the benefit for the other party, which makes the proposal persuasive.", "meaning_es": "Creemos que este acuerdo permitiría.", "why_es": "Presenta el beneficio para la otra parte, lo que hace persuasiva la propuesta."},
+        {"phrase": "at your convenience", "meaning": "When it is convenient for you.", "why": "A courteous way to leave the timing to the other party.", "meaning_es": "Cuando le resulte conveniente.", "why_es": "Forma cortés de dejar el momento a elección de la otra parte."},
+        {"phrase": "an agreement that works for both parties", "meaning": "A deal that benefits both sides (win-win).", "why": "It signals a collaborative, not aggressive, negotiation style.", "meaning_es": "Un acuerdo que convenga a ambas partes.", "why_es": "Señala un estilo de negociación colaborativo y no agresivo."}
+      ]
+    },
+    {
+      "id": "negotiation-02",
+      "category": "negotiation",
+      "level": "C1",
+      "title": "Responding to a supplier's price increase",
+      "context": "A category manager answers a supplier who wants to raise prices by 12%.",
+      "context_es": "Una gerente de categoría responde a un proveedor que quiere subir los precios un 12%.",
+      "subject": "Re: Price adjustment for 2027",
+      "greeting": "Dear Mr Novak,",
+      "paragraphs": [
+        {"role": "Acknowledgement", "text": "Thank you for informing us in advance of your proposed price adjustment for 2027."},
+        {"role": "Position", "text": "While we understand the pressures that rising energy and labour costs are placing on your business, an increase of 12% would be difficult for us to absorb, particularly as our own budget has been fixed for the year."},
+        {"role": "Counter-proposal", "text": "We would like to suggest an alternative: a 6% increase effective from January, with a review of prices in July based on actual cost trends. We would also be open to adjusting delivery schedules if this helps you reduce transport costs."},
+        {"role": "Next step", "text": "We hope this proposal provides a reasonable basis for discussion. Please let us know whether you would be available for a call later this week."}
+      ],
+      "closing": "Best regards,",
+      "signature": "Paula Díaz\nCategory Manager",
+      "phrases": [
+        {"phrase": "Thank you for informing us in advance", "meaning": "Thank you for telling us early.", "why": "Recognising the supplier's transparency keeps the tone constructive before disagreeing.", "meaning_es": "Gracias por informarnos con anticipación.", "why_es": "Reconocer la transparencia del proveedor mantiene un tono constructivo antes de discrepar."},
+        {"phrase": "While we understand the pressures", "meaning": "Although we understand the difficulties.", "why": "'While' introduces empathy before the 'no': a diplomatic structure for disagreement.", "meaning_es": "Si bien entendemos las presiones.", "why_es": "'While' introduce empatía antes del 'no': una estructura diplomática para discrepar."},
+        {"phrase": "would be difficult for us to absorb", "meaning": "We could not easily accept/pay this extra cost.", "why": "A soft way to reject a proposal without saying 'no' directly.", "meaning_es": "Nos resultaría difícil absorber.", "why_es": "Forma suave de rechazar una propuesta sin decir 'no' directamente."},
+        {"phrase": "We would like to suggest an alternative", "meaning": "We propose a different option.", "why": "Always pair a rejection with a counter-proposal to keep the negotiation moving.", "meaning_es": "Quisiéramos sugerir una alternativa.", "why_es": "Acompaña siempre un rechazo con una contrapropuesta para que la negociación avance."},
+        {"phrase": "We would also be open to", "meaning": "We would also consider.", "why": "Offering flexibility on another variable makes the counter-offer more attractive.", "meaning_es": "También estaríamos abiertos a.", "why_es": "Ofrecer flexibilidad en otra variable hace más atractiva la contraoferta."},
+        {"phrase": "a reasonable basis for discussion", "meaning": "A fair starting point for talks.", "why": "It frames your offer as fair while signalling that you are willing to negotiate.", "meaning_es": "Una base razonable para conversar.", "why_es": "Presenta tu oferta como justa y a la vez señala disposición a negociar."}
+      ]
+    },
+    {
+      "id": "complaint-01",
+      "category": "complaint",
+      "level": "B2",
+      "title": "Formal complaint to a logistics provider",
+      "context": "A logistics manager complains about damaged goods for the second time in three months.",
+      "context_es": "Un gerente de logística reclama por mercancía dañada por segunda vez en tres meses.",
+      "subject": "Formal complaint – damaged shipment ref. LG-2290",
+      "greeting": "Dear Sir or Madam,",
+      "paragraphs": [
+        {"role": "Purpose", "text": "I am writing to make a formal complaint regarding shipment LG-2290, which was delivered to our Calama warehouse on 2 May."},
+        {"role": "Facts and evidence", "text": "On inspection, we found that four of the twelve crates had been damaged during transport, and two electric motors were unusable as a result. Photographs and the signed delivery note are attached for your reference."},
+        {"role": "Demands", "text": "This is the second incident of this kind in three months, which is a matter of serious concern to us. We therefore request a full replacement of the damaged items within ten working days and a written explanation of the measures you will take to prevent this from happening again."},
+        {"role": "Consequence", "text": "I look forward to your prompt response. Should we not receive a satisfactory reply, we will have to review our contract with your company."}
+      ],
+      "closing": "Yours faithfully,",
+      "signature": "Héctor Molina\nLogistics Manager",
+      "phrases": [
+        {"phrase": "Dear Sir or Madam", "meaning": "Formal greeting when you do not know the recipient's name.", "why": "Used for formal letters to a department or company; it pairs with 'Yours faithfully'.", "meaning_es": "Estimados señores.", "why_es": "Se usa en cartas formales a un área o empresa; va con 'Yours faithfully'."},
+        {"phrase": "to make a formal complaint regarding", "meaning": "To officially complain about.", "why": "Stating 'formal complaint' signals seriousness and creates a written record.", "meaning_es": "Para presentar un reclamo formal respecto de.", "why_es": "Decir 'formal complaint' indica seriedad y deja un registro escrito."},
+        {"phrase": "On inspection", "meaning": "When we examined it.", "why": "A concise formal phrase that introduces factual evidence.", "meaning_es": "Al inspeccionar.", "why_es": "Frase formal y concisa que introduce evidencia objetiva."},
+        {"phrase": "a matter of serious concern to us", "meaning": "Something that worries us a lot.", "why": "It expresses strong dissatisfaction firmly but without aggressive language.", "meaning_es": "Un tema que nos preocupa seriamente.", "why_es": "Expresa una fuerte insatisfacción con firmeza, pero sin lenguaje agresivo."},
+        {"phrase": "Should we not receive a satisfactory reply", "meaning": "If we do not receive an acceptable answer.", "why": "A formal inverted conditional that states a consequence politely but firmly.", "meaning_es": "De no recibir una respuesta satisfactoria.", "why_es": "Condicional invertido formal que plantea una consecuencia con cortesía pero con firmeza."},
+        {"phrase": "Yours faithfully", "meaning": "Formal sign-off.", "why": "Used with 'Dear Sir or Madam' (unknown recipient) in British English.", "meaning_es": "Atentamente.", "why_es": "Se usa con 'Dear Sir or Madam' (destinatario desconocido) en inglés británico."}
+      ]
+    },
+    {
+      "id": "incident_report-01",
+      "category": "incident_report",
+      "level": "B2",
+      "title": "Incident report to senior management",
+      "context": "An HSE coordinator reports a conveyor fire: what happened, impact, root cause and actions.",
+      "context_es": "Un coordinador de seguridad informa un incendio en una correa: qué ocurrió, impacto, causa raíz y acciones.",
+      "subject": "Incident report – conveyor belt fire, line 3 (12 May)",
+      "greeting": "Dear Ms Vega,",
+      "paragraphs": [
+        {"role": "What happened", "text": "This report summarises the incident that occurred on 12 May at 14:20, when a small fire started at the tail pulley of conveyor 3. The fire was extinguished within four minutes by the area operator, and no one was injured."},
+        {"role": "Impact", "text": "Production on line 3 was stopped for six hours, resulting in an estimated loss of 2,500 tonnes. Damage was limited to the belt and one pulley lagging."},
+        {"role": "Root cause", "text": "The preliminary investigation indicates that the fire was caused by friction from a seized idler, which had not been detected during the last inspection."},
+        {"role": "Corrective actions", "text": "As corrective actions, we have replaced all idlers in the affected section, introduced weekly thermal camera checks and reinforced the inspection checklist. The full investigation report will be shared by 20 May."}
+      ],
+      "closing": "Kind regards,",
+      "signature": "Javier Soto\nHSE Coordinator",
+      "phrases": [
+        {"phrase": "This report summarises", "meaning": "This document gives a short overview of.", "why": "Reports open by stating their scope so the reader knows what to expect.", "meaning_es": "Este informe resume.", "why_es": "Los informes parten indicando su alcance para que el lector sepa qué esperar."},
+        {"phrase": "no one was injured", "meaning": "Nobody was hurt.", "why": "In safety reports, people come first: state injuries (or their absence) immediately.", "meaning_es": "Nadie resultó lesionado.", "why_es": "En los informes de seguridad las personas van primero: indica de inmediato si hubo lesionados."},
+        {"phrase": "resulting in an estimated loss of", "meaning": "Which caused an approximate loss of.", "why": "'Resulting in' links an event to its consequence in a compact, formal way.", "meaning_es": "Lo que significó una pérdida estimada de.", "why_es": "'Resulting in' une un evento con su consecuencia de forma compacta y formal."},
+        {"phrase": "The preliminary investigation indicates that", "meaning": "The first findings suggest that.", "why": "'Preliminary' and 'indicates' show the conclusion is provisional, which is accurate and prudent.", "meaning_es": "La investigación preliminar indica que.", "why_es": "'Preliminary' e 'indicates' muestran que la conclusión es provisoria, lo que es preciso y prudente."},
+        {"phrase": "As corrective actions", "meaning": "To fix the problem and prevent repetition.", "why": "Every incident report must close with actions; this phrase introduces them clearly.", "meaning_es": "Como acciones correctivas.", "why_es": "Todo informe de incidente debe cerrar con acciones; esta frase las introduce con claridad."},
+        {"phrase": "will be shared by", "meaning": "Will be sent no later than.", "why": "Committing to a date for the final report shows accountability.", "meaning_es": "Será compartido a más tardar el.", "why_es": "Comprometer una fecha para el informe final demuestra responsabilidad."}
+      ]
+    },
+    {
+      "id": "business_case-01",
+      "category": "business_case",
+      "level": "C1",
+      "title": "Business case for a predictive maintenance pilot",
+      "context": "A maintenance manager asks the executive committee to fund a six-month pilot.",
+      "context_es": "Una gerente de mantenimiento pide al comité ejecutivo financiar un piloto de seis meses.",
+      "subject": "Business case – predictive maintenance pilot",
+      "greeting": "Dear members of the Executive Committee,",
+      "paragraphs": [
+        {"role": "Proposal", "text": "I am seeking approval to launch a six-month predictive maintenance pilot on our primary crushing circuit, at an estimated cost of USD 380,000."},
+        {"role": "Rationale", "text": "Unplanned stoppages of the crushing circuit cost us approximately USD 2.4 million last year. By installing vibration and temperature sensors on critical components, we expect to anticipate failures and schedule interventions during planned downtime."},
+        {"role": "Benefits and risks", "text": "Based on results reported by comparable operations, a conservative estimate suggests a 15% reduction in unplanned downtime, which would pay back the investment within the first year. The main risk lies in data quality; to address it, the pilot includes a dedicated data analyst and clear ownership of each alert."},
+        {"role": "Recommendation", "text": "On balance, I believe the pilot offers a low-risk opportunity with a significant potential return. I would welcome the opportunity to present the proposal in more detail at the next committee meeting."}
+      ],
+      "closing": "Kind regards,",
+      "signature": "Carolina Muñoz\nMaintenance Manager",
+      "phrases": [
+        {"phrase": "I am seeking approval to", "meaning": "I am asking for authorisation to.", "why": "Business cases put the request first; 'seek approval' is the formal verb phrase.", "meaning_es": "Solicito la aprobación para.", "why_es": "Los casos de negocio ponen la solicitud primero; 'seek approval' es la expresión formal."},
+        {"phrase": "Based on results reported by comparable operations", "meaning": "According to what similar companies have achieved.", "why": "Benchmarks make estimates credible and show you did your research.", "meaning_es": "Según los resultados informados por operaciones comparables.", "why_es": "Los referentes hacen creíbles las estimaciones y muestran que investigaste."},
+        {"phrase": "a conservative estimate suggests", "meaning": "A cautious calculation indicates.", "why": "Using conservative numbers protects your credibility if results are lower than expected.", "meaning_es": "Una estimación conservadora sugiere.", "why_es": "Usar cifras conservadoras protege tu credibilidad si los resultados son menores a lo esperado."},
+        {"phrase": "The main risk lies in", "meaning": "The main risk is in / comes from.", "why": "Acknowledging the main risk openly makes the proposal more trustworthy.", "meaning_es": "El principal riesgo radica en.", "why_es": "Reconocer abiertamente el principal riesgo hace la propuesta más confiable."},
+        {"phrase": "to address it", "meaning": "To deal with it / solve it.", "why": "'Address' is the formal verb for dealing with a problem or risk.", "meaning_es": "Para abordarlo.", "why_es": "'Address' es el verbo formal para tratar un problema o riesgo."},
+        {"phrase": "On balance", "meaning": "After considering all the advantages and disadvantages.", "why": "It introduces a final judgement that weighs pros and cons; typical of senior-level writing.", "meaning_es": "En definitiva / Ponderando todo.", "why_es": "Introduce un juicio final que pondera pros y contras; típico de la escritura de alto nivel."}
+      ]
+    },
+    {
+      "id": "budget_memo-01",
+      "category": "budget_memo",
+      "level": "C1",
+      "title": "Explaining a budget variance",
+      "context": "A finance controller explains a 12% cost overrun and the corrective plan.",
+      "context_es": "Un controller financiero explica un sobrecosto del 12% y el plan correctivo.",
+      "subject": "Q3 maintenance budget variance and corrective plan",
+      "greeting": "Dear Mr Silva,",
+      "paragraphs": [
+        {"role": "Purpose", "text": "I am writing to explain the variance in the maintenance budget for the third quarter and to outline the corrective plan we have put in place."},
+        {"role": "Main causes", "text": "Actual spending reached USD 4.6 million against a budget of USD 4.1 million, an overrun of 12%. Roughly two thirds of this variance is attributable to two unplanned events: the failure of a mill gearbox and the emergency hire of a mobile crane."},
+        {"role": "Other causes", "text": "The remaining third reflects higher prices for spare parts, which rose by an average of 8% compared with the assumptions used in the budget."},
+        {"role": "Corrective plan", "text": "To bring spending back in line, we will defer non-critical projects worth USD 300,000 to the first quarter, renegotiate two service contracts and increase the frequency of gearbox inspections. With these measures, we expect to close the year within 3% of the approved budget."}
+      ],
+      "closing": "Kind regards,",
+      "signature": "Martín Rojas\nFinance Controller, Operations",
+      "phrases": [
+        {"phrase": "to outline the corrective plan", "meaning": "To describe the main points of the plan to fix the problem.", "why": "'Outline' means give the key points, not every detail; ideal for senior readers.", "meaning_es": "Para describir a grandes rasgos el plan correctivo.", "why_es": "'Outline' significa dar los puntos clave, no todos los detalles; ideal para lectores de alto nivel."},
+        {"phrase": "against a budget of", "meaning": "Compared with a budget of.", "why": "Standard finance language to compare actual figures with planned figures.", "meaning_es": "Frente a un presupuesto de.", "why_es": "Lenguaje financiero estándar para comparar cifras reales con las planificadas."},
+        {"phrase": "is attributable to", "meaning": "Is caused by.", "why": "A formal, precise way to assign causes in financial explanations.", "meaning_es": "Es atribuible a.", "why_es": "Forma formal y precisa de asignar causas en explicaciones financieras."},
+        {"phrase": "The remaining third reflects", "meaning": "The rest (one third) is explained by.", "why": "Breaking a variance into parts shows rigour and full understanding of the numbers.", "meaning_es": "El tercio restante refleja.", "why_es": "Desglosar una desviación en partes muestra rigor y comprensión total de las cifras."},
+        {"phrase": "To bring spending back in line", "meaning": "To make spending match the budget again.", "why": "It introduces the corrective plan with a clear objective.", "meaning_es": "Para volver a alinear el gasto (con el presupuesto).", "why_es": "Introduce el plan correctivo con un objetivo claro."},
+        {"phrase": "within 3% of the approved budget", "meaning": "No more than 3% above or below the approved budget.", "why": "A measurable commitment that the reader can later check.", "meaning_es": "Dentro de un 3% del presupuesto aprobado.", "why_es": "Un compromiso medible que el lector podrá verificar después."}
+      ]
+    },
+    {
+      "id": "decline-01",
+      "category": "decline",
+      "level": "C1",
+      "title": "Declining a request from a senior stakeholder",
+      "context": "A maintenance manager cannot accelerate a shutdown requested by the commercial area and proposes an alternative.",
+      "context_es": "Una gerente de mantenimiento no puede adelantar una detención pedida por el área comercial y propone una alternativa.",
+      "subject": "Re: Request to accelerate the shutdown schedule",
+      "greeting": "Dear Andrea,",
+      "paragraphs": [
+        {"role": "Acknowledgement", "text": "Thank you for your message and for explaining the commercial reasons behind the request to bring the shutdown forward by one week."},
+        {"role": "Decision and reason", "text": "I have carefully reviewed the plan with the maintenance and safety teams. Regrettably, we are not in a position to accelerate the schedule without compromising either the scope of the work or the safety of the people involved, particularly as several critical parts will only arrive on 14 June."},
+        {"role": "Alternative", "text": "That said, I would like to propose an alternative: we could keep the original dates but split the shutdown into two phases, which would allow line 1 to restart three days earlier than planned."},
+        {"role": "Relationship", "text": "I appreciate that this is not the answer you were hoping for, and I am happy to discuss the options with you and the commercial team at your earliest convenience."}
+      ],
+      "closing": "Best regards,",
+      "signature": "Carolina Muñoz\nMaintenance Manager",
+      "phrases": [
+        {"phrase": "Thank you for your message and for explaining", "meaning": "Thank you for writing and for giving your reasons.", "why": "Acknowledging the other person's reasons first shows respect before saying no.", "meaning_es": "Gracias por tu mensaje y por explicar.", "why_es": "Reconocer primero las razones del otro muestra respeto antes de decir que no."},
+        {"phrase": "Regrettably, we are not in a position to", "meaning": "Unfortunately, we cannot.", "why": "A diplomatic, impersonal way to refuse: it refers to circumstances, not unwillingness.", "meaning_es": "Lamentablemente, no estamos en condiciones de.", "why_es": "Forma diplomática e impersonal de rechazar: alude a las circunstancias, no a la falta de voluntad."},
+        {"phrase": "without compromising", "meaning": "Without putting at risk or reducing.", "why": "It justifies the refusal with values the reader cannot argue against (safety, quality).", "meaning_es": "Sin comprometer.", "why_es": "Justifica el rechazo con valores que el lector no puede discutir (seguridad, calidad)."},
+        {"phrase": "That said", "meaning": "However / Even so.", "why": "A connector that moves from the refusal to something positive.", "meaning_es": "Dicho esto.", "why_es": "Conector que pasa del rechazo a algo positivo."},
+        {"phrase": "I appreciate that this is not the answer you were hoping for", "meaning": "I understand you wanted a different answer.", "why": "Recognising disappointment protects the relationship with a senior colleague.", "meaning_es": "Entiendo que esta no es la respuesta que esperabas.", "why_es": "Reconocer la decepción protege la relación con un colega de alto nivel."},
+        {"phrase": "at your earliest convenience", "meaning": "As soon as it is convenient for you.", "why": "A polite way to ask for prompt action without sounding pushy.", "meaning_es": "Apenas te sea posible.", "why_es": "Forma cortés de pedir una acción pronta sin sonar insistente."}
+      ]
+    },
+    {
+      "id": "decline-02",
+      "category": "decline",
+      "level": "B2",
+      "title": "Declining a supplier's proposal politely",
+      "context": "The head of asset management declines a software proposal but keeps the door open.",
+      "context_es": "La jefa de gestión de activos rechaza una propuesta de software, pero deja la puerta abierta.",
+      "subject": "Re: Proposal for fleet monitoring software",
+      "greeting": "Dear Mr Ortega,",
+      "paragraphs": [
+        {"role": "Appreciation", "text": "Thank you for presenting your fleet monitoring solution to our team last week. We were impressed by the functionality of the platform and the clarity of your presentation."},
+        {"role": "Decision and reason", "text": "After careful consideration, we have decided not to proceed with the proposal at this time. Our IT department is currently consolidating our existing systems, and we are unable to take on a new platform until that process is complete."},
+        {"role": "Open door", "text": "We would, however, like to keep in touch, as we expect to review our options again in the second half of next year."},
+        {"role": "Closing", "text": "Thank you once again for your time and interest in working with us."}
+      ],
+      "closing": "Kind regards,",
+      "signature": "Ana María Vega\nHead of Asset Management",
+      "phrases": [
+        {"phrase": "We were impressed by", "meaning": "We liked very much / We thought highly of.", "why": "Starting with genuine praise softens the refusal that follows.", "meaning_es": "Nos impresionó.", "why_es": "Comenzar con un elogio genuino suaviza el rechazo que viene después."},
+        {"phrase": "After careful consideration", "meaning": "After thinking about it seriously.", "why": "It shows the proposal was taken seriously, which makes the 'no' more respectful.", "meaning_es": "Tras un cuidadoso análisis.", "why_es": "Muestra que la propuesta se tomó en serio, lo que hace más respetuoso el 'no'."},
+        {"phrase": "we have decided not to proceed with", "meaning": "We will not continue with.", "why": "A clear but neutral way to say no in business.", "meaning_es": "Hemos decidido no seguir adelante con.", "why_es": "Forma clara pero neutra de decir que no en los negocios."},
+        {"phrase": "at this time", "meaning": "For now.", "why": "It signals the decision is not permanent, keeping future business possible.", "meaning_es": "Por ahora.", "why_es": "Indica que la decisión no es definitiva y mantiene abierta la posibilidad de negocios futuros."},
+        {"phrase": "keep in touch", "meaning": "Stay in contact.", "why": "It maintains the relationship after a refusal.", "meaning_es": "Mantenernos en contacto.", "why_es": "Mantiene la relación después de un rechazo."},
+        {"phrase": "Thank you once again for your time", "meaning": "Thanks again for the time you spent.", "why": "Ending with thanks leaves a positive final impression.", "meaning_es": "Gracias nuevamente por su tiempo.", "why_es": "Terminar agradeciendo deja una impresión final positiva."}
+      ]
+    },
+    {
+      "id": "announcement-01",
+      "category": "announcement",
+      "level": "C1",
+      "title": "Announcing an organisational change",
+      "context": "A general manager announces the merger of two departments to all employees.",
+      "context_es": "Un gerente general anuncia a todos los trabajadores la fusión de dos áreas.",
+      "subject": "Changes to our operations structure",
+      "greeting": "Dear colleagues,",
+      "paragraphs": [
+        {"role": "Announcement", "text": "I am writing to inform you of changes to the structure of our operations, which will take effect on 1 July."},
+        {"role": "What and why", "text": "Following a detailed review, we have decided to merge the maintenance and reliability departments into a single Asset Management area. The aim is to simplify decision-making, avoid duplicated work and strengthen our focus on equipment availability."},
+        {"role": "Reassurance", "text": "I want to be clear that this change is not driven by headcount reduction. All current roles will continue, although some reporting lines will change. Each manager will meet their team over the coming two weeks to explain how the changes affect them."},
+        {"role": "Invitation to dialogue", "text": "I recognise that changes of this kind can create uncertainty, and I encourage you to share any questions or concerns with your manager or with me directly. Thank you for your continued commitment."}
+      ],
+      "closing": "Kind regards,",
+      "signature": "Ricardo Silva\nGeneral Manager, Operations",
+      "phrases": [
+        {"phrase": "I am writing to inform you of", "meaning": "This message is to tell you about.", "why": "A formal opening for official announcements.", "meaning_es": "Les escribo para informarles sobre.", "why_es": "Apertura formal para anuncios oficiales."},
+        {"phrase": "which will take effect on", "meaning": "Which will start to apply on.", "why": "'Take effect' is the standard phrase for when a change or rule begins.", "meaning_es": "Que entrarán en vigencia el.", "why_es": "'Take effect' es la frase estándar para indicar cuándo comienza un cambio o una norma."},
+        {"phrase": "Following a detailed review", "meaning": "After a thorough analysis.", "why": "It shows the decision was carefully considered, not improvised.", "meaning_es": "Tras una revisión detallada.", "why_es": "Muestra que la decisión fue analizada con cuidado y no improvisada."},
+        {"phrase": "I want to be clear that", "meaning": "I want to state plainly that.", "why": "It addresses the main fear directly (job losses) and prevents rumours.", "meaning_es": "Quiero ser claro en que.", "why_es": "Aborda directamente el principal temor (despidos) y evita rumores."},
+        {"phrase": "is not driven by", "meaning": "Is not motivated by.", "why": "'Driven by' explains the real motivation behind a decision.", "meaning_es": "No responde a.", "why_es": "'Driven by' explica la motivación real detrás de una decisión."},
+        {"phrase": "reporting lines", "meaning": "Who reports to whom in the organisation.", "why": "Key organisational vocabulary when structures change.", "meaning_es": "Líneas de reporte (dependencias jerárquicas).", "why_es": "Vocabulario organizacional clave cuando cambian las estructuras."},
+        {"phrase": "I recognise that changes of this kind can create uncertainty", "meaning": "I understand these changes may worry people.", "why": "Acknowledging emotions in change communication builds trust.", "meaning_es": "Reconozco que cambios de este tipo pueden generar incertidumbre.", "why_es": "Reconocer las emociones al comunicar cambios genera confianza."}
+      ]
+    },
+    {
+      "id": "proposal-01",
+      "category": "proposal",
+      "level": "C1",
+      "title": "Strategic recommendation to the board",
+      "context": "A general manager recommends a phased approach to a major expansion project.",
+      "context_es": "Un gerente general recomienda un enfoque por etapas para un gran proyecto de expansión.",
+      "subject": "Recommendation on the proposed northern expansion",
+      "greeting": "Dear members of the Board,",
+      "paragraphs": [
+        {"role": "Context", "text": "Further to our discussion at the last board meeting, I am pleased to submit my recommendation on the proposed expansion of our northern operations."},
+        {"role": "Opportunity and cost", "text": "The opportunity is significant: the new deposit could increase annual production by 18% and extend the life of the operation by at least eight years. However, the project would require capital expenditure of USD 650 million at a time when copper prices remain volatile."},
+        {"role": "Recommendation", "text": "Having weighed the financial, operational and reputational factors, I recommend that we proceed in two stages: first, a detailed feasibility study and a community engagement programme over the next twelve months; second, a final investment decision subject to the study's results."},
+        {"role": "Justification", "text": "This phased approach would allow us to secure the opportunity while limiting our exposure to market and social risks. I would be glad to answer any questions ahead of the next meeting."}
+      ],
+      "closing": "Yours sincerely,",
+      "signature": "Ricardo Silva\nGeneral Manager, Operations",
+      "phrases": [
+        {"phrase": "Further to our discussion at", "meaning": "Following what we discussed at.", "why": "A formal link to a previous conversation; very common at senior level.", "meaning_es": "En relación con lo conversado en.", "why_es": "Enlace formal con una conversación anterior; muy común en niveles directivos."},
+        {"phrase": "I am pleased to submit", "meaning": "I am happy to present (formally).", "why": "'Submit' is used for formally delivering a document for evaluation.", "meaning_es": "Tengo el agrado de presentar.", "why_es": "'Submit' se usa para entregar formalmente un documento para su evaluación."},
+        {"phrase": "at a time when", "meaning": "In a period in which.", "why": "It introduces relevant context (here, a risk) in an elegant way.", "meaning_es": "En un momento en que.", "why_es": "Introduce contexto relevante (aquí, un riesgo) de forma elegante."},
+        {"phrase": "Having weighed the financial, operational and reputational factors", "meaning": "After considering all these factors.", "why": "It shows a balanced, multi-dimensional analysis before the recommendation.", "meaning_es": "Tras ponderar los factores financieros, operacionales y reputacionales.", "why_es": "Muestra un análisis equilibrado y multidimensional antes de la recomendación."},
+        {"phrase": "subject to the study's results", "meaning": "Depending on what the study finds.", "why": "It makes the final decision conditional, reducing risk for the board.", "meaning_es": "Sujeto a los resultados del estudio.", "why_es": "Condiciona la decisión final, lo que reduce el riesgo para el directorio."},
+        {"phrase": "limiting our exposure to", "meaning": "Reducing how much we are affected by.", "why": "'Exposure' is the standard term for vulnerability to risks in finance and strategy.", "meaning_es": "Limitando nuestra exposición a.", "why_es": "'Exposure' es el término estándar para la vulnerabilidad frente a riesgos en finanzas y estrategia."}
+      ]
+    },
+    {
+      "id": "follow_up-01",
+      "category": "follow_up",
+      "level": "B1",
+      "title": "Follow-up after a client meeting",
+      "context": "A business development manager thanks a client and confirms the next steps.",
+      "context_es": "Un gerente de desarrollo de negocios agradece a una clienta y confirma los próximos pasos.",
+      "subject": "Thank you for today's meeting",
+      "greeting": "Dear Ms Rivera,",
+      "paragraphs": [
+        {"role": "Thanks", "text": "Thank you for taking the time to meet with us today. It was very helpful to hear about your plans for the new processing plant."},
+        {"role": "Attachments", "text": "As agreed, I am attaching our proposal for the maintenance support contract, together with the references you requested."},
+        {"role": "Next steps", "text": "To summarise the next steps: your team will review the proposal by 30 April, and we will organise a site visit in the first week of May to confirm the scope of work."},
+        {"role": "Closing", "text": "If you have any questions in the meantime, please do not hesitate to get in touch. We look forward to continuing the conversation."}
+      ],
+      "closing": "Kind regards,",
+      "signature": "Andrés Pino\nBusiness Development Manager",
+      "phrases": [
+        {"phrase": "Thank you for taking the time to meet with us", "meaning": "Thank you for meeting us.", "why": "'Taking the time' recognises that the client's time is valuable.", "meaning_es": "Gracias por darse el tiempo de reunirse con nosotros.", "why_es": "'Taking the time' reconoce que el tiempo del cliente es valioso."},
+        {"phrase": "As agreed", "meaning": "As we decided together.", "why": "It reminds the reader that the action was jointly agreed.", "meaning_es": "Según lo acordado.", "why_es": "Recuerda al lector que la acción se acordó en conjunto."},
+        {"phrase": "together with", "meaning": "And also / along with.", "why": "A neat way to mention several attachments in one sentence.", "meaning_es": "Junto con.", "why_es": "Forma ordenada de mencionar varios adjuntos en una sola oración."},
+        {"phrase": "To summarise the next steps", "meaning": "In short, what happens next is.", "why": "Confirming next steps in writing prevents misunderstandings and keeps momentum.", "meaning_es": "Para resumir los próximos pasos.", "why_es": "Confirmar por escrito los próximos pasos evita malentendidos y mantiene el impulso."},
+        {"phrase": "in the meantime", "meaning": "Until then.", "why": "It refers to the period before the next planned contact.", "meaning_es": "Mientras tanto.", "why_es": "Se refiere al periodo previo al próximo contacto planificado."},
+        {"phrase": "get in touch", "meaning": "Contact (us).", "why": "Slightly less formal than 'contact me', friendly and professional.", "meaning_es": "Ponerse en contacto.", "why_es": "Algo menos formal que 'contact me'; cercano y profesional."}
+      ]
+    }
+  ]
+}
