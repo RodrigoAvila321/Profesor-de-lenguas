@@ -88,12 +88,16 @@ def _cache_path(*parts: str) -> Path:
     return cache_dir() / f"tts_{key}.mp3"
 
 
-async def synthesize(settings: Settings, text: str, slow: bool = False, voice: str | None = None) -> bytes:
-    """Return MP3 bytes for `text`. Results are cached on disk."""
+async def synthesize(
+    settings: Settings, text: str, slow: bool = False, voice: str | None = None, provider: str | None = None
+) -> bytes:
+    """Return MP3 bytes for `text`. Results are cached on disk.
+
+    `provider` forces "edge" (free) or "openai"; by default it follows the settings."""
     text = re.sub(r"\s+", " ", text).strip()
     if not text:
         raise SpeechError("Nothing to read.")
-    provider = _provider(settings)
+    provider = provider or _provider(settings)
     voice = voice or (settings.openai_tts_voice if provider == "openai" else settings.voice)
     cached = _cache_path(provider, voice, "slow" if slow else "normal", text)
     if cached.exists() and cached.stat().st_size > 0:

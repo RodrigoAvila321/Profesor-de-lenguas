@@ -67,6 +67,32 @@ DARK = ft.ColorScheme(
 )
 
 
+# System fonts with simplified Chinese glyphs (macOS, then Windows, then common Linux/open fonts).
+# Listing them as fallbacks keeps Latin text in the default font while Han characters are drawn in
+# their simplified-Chinese form instead of whichever CJK font the OS would pick (often Japanese).
+CJK_FALLBACK = [
+    "PingFang SC",
+    "Hiragino Sans GB",
+    "Heiti SC",
+    "Microsoft YaHei UI",
+    "Microsoft YaHei",
+    "Noto Sans CJK SC",
+    "Noto Sans SC",
+    "Source Han Sans SC",
+]
+_TEXT_THEME_KEYS = (
+    "display_large", "display_medium", "display_small",
+    "headline_large", "headline_medium", "headline_small",
+    "title_large", "title_medium", "title_small",
+    "body_large", "body_medium", "body_small",
+    "label_large", "label_medium", "label_small",
+)
+
+
+def text_style(**kwargs) -> ft.TextStyle:
+    return ft.TextStyle(font_family_fallback=list(CJK_FALLBACK), **kwargs)
+
+
 def _button_style() -> ft.ButtonStyle:
     return ft.ButtonStyle(
         shape=ft.RoundedRectangleBorder(radius=6),
@@ -84,6 +110,7 @@ def build_theme(dark: bool = False) -> ft.Theme:
         visual_density=ft.VisualDensity.COMFORTABLE,
         filled_button_theme=ft.FilledButtonTheme(style=_button_style()),
         outlined_button_theme=ft.OutlinedButtonTheme(style=_button_style()),
+        text_theme=ft.TextTheme(**{key: text_style() for key in _TEXT_THEME_KEYS}),
         text_button_theme=ft.TextButtonTheme(style=ft.ButtonStyle(shape=ft.RoundedRectangleBorder(radius=6), text_style=ft.TextStyle(weight=ft.FontWeight.W_600))),
         button_theme=ft.ButtonTheme(style=_button_style()),
         segmented_button_theme=ft.SegmentedButtonTheme(style=ft.ButtonStyle(shape=ft.RoundedRectangleBorder(radius=6))),

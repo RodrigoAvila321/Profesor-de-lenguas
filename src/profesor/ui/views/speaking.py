@@ -48,7 +48,7 @@ class SpeakingView(BaseView):
         if not self.settings.has_stt:
             controls.append(self.need_stt_notice())
         elif self.app.is_web:
-            controls.append(w.notice("Recording works in the Windows and iOS apps (not in the browser preview).", "La grabación funciona en las apps de Windows e iOS (no en la vista del navegador).", "warn"))
+            controls.append(w.notice("Recording works in the Mac and Windows apps (not in the browser preview).", "La grabación funciona en las apps de Mac y Windows (no en la vista del navegador).", "warn"))
         controls.append(self._task_card())
         self.result_area = ft.Container(content=self.result, visible=self.result is not None)
         self.status_area = ft.Container(visible=False)
@@ -179,7 +179,7 @@ class SpeakingView(BaseView):
 
     async def _process(self, path: str) -> None:
         if path.startswith("blob:"):
-            self.toast("Recording in the browser preview cannot be transcribed. Use the desktop or iOS app.", error=True)
+            self.toast("Recording in the browser preview cannot be transcribed. Use the Mac or Windows app.", error=True)
             return
 
         async def transcribe():

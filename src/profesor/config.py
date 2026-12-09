@@ -79,6 +79,9 @@ class Settings:
     second_voice: str = "en-GB-RyanNeural"
     # Free translation (MyMemory): an optional email raises the daily limit (~5k -> ~50k chars).
     mymemory_email: str = ""
+    # Course being studied: "en" (Business English) or "zh" (Mandarin Chinese from zero).
+    language: str = "en"
+    zh_voice: str = "zh-CN-XiaoxiaoNeural"
 
     @property
     def profile_text(self) -> str:

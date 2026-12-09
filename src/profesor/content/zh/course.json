@@ -1,0 +1,2681 @@
+{
+ "schema": 1,
+ "tones": [
+  {
+   "tone": 1,
+   "mark": "ā",
+   "name": "Primer tono",
+   "shape": "alto y sostenido",
+   "tip": "Como cantar una nota larga y aguda sin cambiarla. Es el tono de «mamá» en chino.",
+   "example": "妈",
+   "pinyin": "mā",
+   "meaning": "mamá"
+  },
+  {
+   "tone": 2,
+   "mark": "á",
+   "name": "Segundo tono",
+   "shape": "sube",
+   "tip": "Sube de medio a alto, como cuando preguntas sorprendido «¿sí?».",
+   "example": "麻",
+   "pinyin": "má",
+   "meaning": "cáñamo"
+  },
+  {
+   "tone": 3,
+   "mark": "ǎ",
+   "name": "Tercer tono",
+   "shape": "baja y vuelve a subir",
+   "tip": "Baja hasta lo más grave y vuelve a subir. En una frase normal casi solo se oye la parte baja.",
+   "example": "马",
+   "pinyin": "mǎ",
+   "meaning": "caballo"
+  },
+  {
+   "tone": 4,
+   "mark": "à",
+   "name": "Cuarto tono",
+   "shape": "baja fuerte",
+   "tip": "Cae rápido de alto a bajo, como una orden seca: «¡No!».",
+   "example": "骂",
+   "pinyin": "mà",
+   "meaning": "regañar"
+  },
+  {
+   "tone": 0,
+   "mark": "a",
+   "name": "Tono neutro",
+   "shape": "corto y suave",
+   "tip": "Sílaba breve y relajada, sin marca. Aparece en partículas y en la segunda sílaba de muchas palabras.",
+   "example": "吗",
+   "pinyin": "ma",
+   "meaning": "partícula de pregunta"
+  }
+ ],
+ "initials": [
+  {
+   "p": "b",
+   "tip": "Como una «p» suave, sin soltar aire.",
+   "ex": "八",
+   "py": "bā"
+  },
+  {
+   "p": "p",
+   "tip": "«p» con un soplo de aire fuerte.",
+   "ex": "跑",
+   "py": "pǎo"
+  },
+  {
+   "p": "m",
+   "tip": "Igual que en español.",
+   "ex": "妈",
+   "py": "mā"
+  },
+  {
+   "p": "f",
+   "tip": "Igual que en español.",
+   "ex": "飞",
+   "py": "fēi"
+  },
+  {
+   "p": "d",
+   "tip": "Como una «t» suave, sin aire.",
+   "ex": "大",
+   "py": "dà"
+  },
+  {
+   "p": "t",
+   "tip": "«t» con un soplo de aire.",
+   "ex": "他",
+   "py": "tā"
+  },
+  {
+   "p": "n",
+   "tip": "Igual que en español.",
+   "ex": "你",
+   "py": "nǐ"
+  },
+  {
+   "p": "l",
+   "tip": "Igual que en español.",
+   "ex": "来",
+   "py": "lái"
+  },
+  {
+   "p": "g",
+   "tip": "Como una «k» suave, sin aire (no como la «g» de «gente»).",
+   "ex": "哥",
+   "py": "gē"
+  },
+  {
+   "p": "k",
+   "tip": "«k» con un soplo de aire.",
+   "ex": "看",
+   "py": "kàn"
+  },
+  {
+   "p": "h",
+   "tip": "Como la «j» española, pero más suave.",
+   "ex": "好",
+   "py": "hǎo"
+  },
+  {
+   "p": "j",
+   "tip": "Como una «ch» suave con la punta de la lengua abajo, sin aire.",
+   "ex": "九",
+   "py": "jiǔ"
+  },
+  {
+   "p": "q",
+   "tip": "Como «ch» con soplo de aire y labios en sonrisa.",
+   "ex": "七",
+   "py": "qī"
+  },
+  {
+   "p": "x",
+   "tip": "Entre «s» y «sh», con la lengua abajo y labios en sonrisa.",
+   "ex": "小",
+   "py": "xiǎo"
+  },
+  {
+   "p": "zh",
+   "tip": "«ch» con la punta de la lengua doblada hacia atrás, sin aire.",
+   "ex": "中",
+   "py": "zhōng"
+  },
+  {
+   "p": "ch",
+   "tip": "Como «zh», pero soltando aire.",
+   "ex": "吃",
+   "py": "chī"
+  },
+  {
+   "p": "sh",
+   "tip": "«sh» inglesa con la lengua doblada hacia atrás.",
+   "ex": "是",
+   "py": "shì"
+  },
+  {
+   "p": "r",
+   "tip": "Parecida a la «r» inglesa de «red», con la lengua hacia atrás; nunca vibra.",
+   "ex": "人",
+   "py": "rén"
+  },
+  {
+   "p": "z",
+   "tip": "Como «ds» en «adsorber», sin aire.",
+   "ex": "字",
+   "py": "zì"
+  },
+  {
+   "p": "c",
+   "tip": "Como «ts» con un soplo de aire.",
+   "ex": "菜",
+   "py": "cài"
+  },
+  {
+   "p": "s",
+   "tip": "Igual que la «s» española.",
+   "ex": "四",
+   "py": "sì"
+  },
+  {
+   "p": "y",
+   "tip": "Como la «i» española al inicio de sílaba.",
+   "ex": "一",
+   "py": "yī"
+  },
+  {
+   "p": "w",
+   "tip": "Como la «u» española al inicio de sílaba («hue»).",
+   "ex": "五",
+   "py": "wǔ"
+  }
+ ],
+ "finals": [
+  {
+   "p": "a",
+   "tip": "Como la «a» española.",
+   "ex": "八",
+   "py": "bā"
+  },
+  {
+   "p": "o",
+   "tip": "Como «uo» rápido.",
+   "ex": "我",
+   "py": "wǒ"
+  },
+  {
+   "p": "e",
+   "tip": "Sonido de garganta, entre «e» y «a», con la boca relajada (como la «e» del inglés «the»).",
+   "ex": "喝",
+   "py": "hē"
+  },
+  {
+   "p": "i",
+   "tip": "Como la «i». Después de z, c, s, zh, ch, sh y r se vuelve un zumbido sin vocal clara.",
+   "ex": "你",
+   "py": "nǐ"
+  },
+  {
+   "p": "u",
+   "tip": "Como la «u» española.",
+   "ex": "五",
+   "py": "wǔ"
+  },
+  {
+   "p": "ü",
+   "tip": "Di «i» con los labios redondeados como para «u» (la «u» francesa). Tras j, q, x, y se escribe «u».",
+   "ex": "女",
+   "py": "nǚ"
+  },
+  {
+   "p": "ai",
+   "tip": "Como «ai» en «aire».",
+   "ex": "爱",
+   "py": "ài"
+  },
+  {
+   "p": "ei",
+   "tip": "Como «ei» en «rey».",
+   "ex": "北",
+   "py": "běi"
+  },
+  {
+   "p": "ao",
+   "tip": "Como «au» en «aula».",
+   "ex": "好",
+   "py": "hǎo"
+  },
+  {
+   "p": "ou",
+   "tip": "Como «ou» con la o cerrada.",
+   "ex": "手",
+   "py": "shǒu"
+  },
+  {
+   "p": "an",
+   "tip": "«an» con la n en la punta de la lengua.",
+   "ex": "饭",
+   "py": "fàn"
+  },
+  {
+   "p": "en",
+   "tip": "«en» con la e relajada (casi «an» corto).",
+   "ex": "门",
+   "py": "mén"
+  },
+  {
+   "p": "ang",
+   "tip": "«an» nasal, terminando en la garganta como en el inglés «song».",
+   "ex": "忙",
+   "py": "máng"
+  },
+  {
+   "p": "eng",
+   "tip": "Como «ang», pero con la e relajada.",
+   "ex": "冷",
+   "py": "lěng"
+  },
+  {
+   "p": "ong",
+   "tip": "«ung» nasal, con la boca redondeada.",
+   "ex": "东",
+   "py": "dōng"
+  },
+  {
+   "p": "er",
+   "tip": "Vocal relajada terminada con la lengua doblada hacia atrás, como «ar» en inglés americano.",
+   "ex": "二",
+   "py": "èr"
+  },
+  {
+   "p": "ie",
+   "tip": "Como «ie» en «pie».",
+   "ex": "写",
+   "py": "xiě"
+  },
+  {
+   "p": "iu",
+   "tip": "Abreviatura de «iou»: suena «iou».",
+   "ex": "六",
+   "py": "liù"
+  },
+  {
+   "p": "ian",
+   "tip": "Se pronuncia «ien», no «ian».",
+   "ex": "天",
+   "py": "tiān"
+  },
+  {
+   "p": "in / ing",
+   "tip": "«in» corto; «ing» nasal en la garganta.",
+   "ex": "请",
+   "py": "qǐng"
+  },
+  {
+   "p": "ui",
+   "tip": "Abreviatura de «uei»: suena «uei».",
+   "ex": "水",
+   "py": "shuǐ"
+  },
+  {
+   "p": "un",
+   "tip": "Abreviatura de «uen»; tras j, q, x es «ün».",
+   "ex": "准",
+   "py": "zhǔn"
+  },
+  {
+   "p": "üe",
+   "tip": "«ü» seguida de «e»; tras j, q, x se escribe «ue».",
+   "ex": "学",
+   "py": "xué"
+  }
+ ],
+ "tone_rules": [
+  {
+   "title": "Dos terceros tonos seguidos",
+   "rule": "Si dos sílabas de tercer tono van juntas, la primera se pronuncia en segundo tono. Se sigue escribiendo con la marca original.",
+   "example": "你好",
+   "written": "nǐ hǎo",
+   "said": "ní hǎo",
+   "meaning": "hola"
+  },
+  {
+   "title": "不 (bù) antes de cuarto tono",
+   "rule": "不 se pronuncia bú (segundo tono) cuando la sílaba siguiente es de cuarto tono.",
+   "example": "不是",
+   "written": "bù shì",
+   "said": "bú shì",
+   "meaning": "no es"
+  },
+  {
+   "title": "一 (yī) cambia según lo que sigue",
+   "rule": "Antes de cuarto tono se dice yí; antes de los tonos 1, 2 y 3 se dice yì. Al contar o al final de la palabra se mantiene yī.",
+   "example": "一个",
+   "written": "yī gè",
+   "said": "yí ge",
+   "meaning": "uno (con clasificador)"
+  },
+  {
+   "title": "¿Dónde va la marca del tono?",
+   "rule": "Sobre la «a» o la «e» si aparecen; en «ou», sobre la «o»; en los demás casos, sobre la última vocal (guǐ, liù).",
+   "example": "好",
+   "written": "hǎo",
+   "said": "hǎo",
+   "meaning": "bueno"
+  }
+ ],
+ "tone_drills": [
+  {
+   "syllable": "ma",
+   "chars": [
+    "妈",
+    "麻",
+    "马",
+    "骂"
+   ],
+   "pinyin": [
+    "mā",
+    "má",
+    "mǎ",
+    "mà"
+   ]
+  },
+  {
+   "syllable": "ba",
+   "chars": [
+    "八",
+    "拔",
+    "把",
+    "爸"
+   ],
+   "pinyin": [
+    "bā",
+    "bá",
+    "bǎ",
+    "bà"
+   ]
+  },
+  {
+   "syllable": "yi",
+   "chars": [
+    "衣",
+    "姨",
+    "椅",
+    "意"
+   ],
+   "pinyin": [
+    "yī",
+    "yí",
+    "yǐ",
+    "yì"
+   ]
+  },
+  {
+   "syllable": "wu",
+   "chars": [
+    "屋",
+    "无",
+    "五",
+    "雾"
+   ],
+   "pinyin": [
+    "wū",
+    "wú",
+    "wǔ",
+    "wù"
+   ]
+  },
+  {
+   "syllable": "tang",
+   "chars": [
+    "汤",
+    "糖",
+    "躺",
+    "烫"
+   ],
+   "pinyin": [
+    "tāng",
+    "táng",
+    "tǎng",
+    "tàng"
+   ]
+  },
+  {
+   "syllable": "shi",
+   "chars": [
+    "诗",
+    "十",
+    "使",
+    "是"
+   ],
+   "pinyin": [
+    "shī",
+    "shí",
+    "shǐ",
+    "shì"
+   ]
+  },
+  {
+   "syllable": "fei",
+   "chars": [
+    "飞",
+    "肥",
+    "匪",
+    "费"
+   ],
+   "pinyin": [
+    "fēi",
+    "féi",
+    "fěi",
+    "fèi"
+   ]
+  },
+  {
+   "syllable": "tu",
+   "chars": [
+    "秃",
+    "图",
+    "土",
+    "兔"
+   ],
+   "pinyin": [
+    "tū",
+    "tú",
+    "tǔ",
+    "tù"
+   ]
+  },
+  {
+   "syllable": "ji",
+   "chars": [
+    "鸡",
+    "急",
+    "几",
+    "记"
+   ],
+   "pinyin": [
+    "jī",
+    "jí",
+    "jǐ",
+    "jì"
+   ]
+  },
+  {
+   "syllable": "xi",
+   "chars": [
+    "西",
+    "习",
+    "洗",
+    "戏"
+   ],
+   "pinyin": [
+    "xī",
+    "xí",
+    "xǐ",
+    "xì"
+   ]
+  },
+  {
+   "syllable": "you",
+   "chars": [
+    "优",
+    "油",
+    "有",
+    "又"
+   ],
+   "pinyin": [
+    "yōu",
+    "yóu",
+    "yǒu",
+    "yòu"
+   ]
+  },
+  {
+   "syllable": "shu",
+   "chars": [
+    "书",
+    "熟",
+    "鼠",
+    "树"
+   ],
+   "pinyin": [
+    "shū",
+    "shú",
+    "shǔ",
+    "shù"
+   ]
+  },
+  {
+   "syllable": "mai",
+   "chars": [
+    null,
+    "埋",
+    "买",
+    "卖"
+   ],
+   "pinyin": [
+    "māi",
+    "mái",
+    "mǎi",
+    "mài"
+   ]
+  },
+  {
+   "syllable": "tian",
+   "chars": [
+    "天",
+    "田",
+    "舔",
+    null
+   ],
+   "pinyin": [
+    "tiān",
+    "tián",
+    "tiǎn",
+    "tiàn"
+   ]
+  },
+  {
+   "syllable": "hao",
+   "chars": [
+    null,
+    "毫",
+    "好",
+    "号"
+   ],
+   "pinyin": [
+    "hāo",
+    "háo",
+    "hǎo",
+    "hào"
+   ]
+  }
+ ],
+ "strokes": [
+  {
+   "name": "横",
+   "pinyin": "héng",
+   "es": "Horizontal",
+   "how": "De izquierda a derecha, recto y con una ligera subida.",
+   "char": "一",
+   "index": 0
+  },
+  {
+   "name": "竖",
+   "pinyin": "shù",
+   "es": "Vertical",
+   "how": "De arriba hacia abajo, recto.",
+   "char": "十",
+   "index": 1
+  },
+  {
+   "name": "撇",
+   "pinyin": "piě",
+   "es": "Diagonal a la izquierda",
+   "how": "Baja curvándose hacia la izquierda y termina fino.",
+   "char": "人",
+   "index": 0
+  },
+  {
+   "name": "捺",
+   "pinyin": "nà",
+   "es": "Diagonal a la derecha",
+   "how": "Baja hacia la derecha y se ensancha al final.",
+   "char": "人",
+   "index": 1
+  },
+  {
+   "name": "点",
+   "pinyin": "diǎn",
+   "es": "Punto",
+   "how": "Trazo corto inclinado hacia abajo a la derecha.",
+   "char": "六",
+   "index": 0
+  },
+  {
+   "name": "提",
+   "pinyin": "tí",
+   "es": "Subida",
+   "how": "Trazo corto que sube rápido hacia la derecha.",
+   "char": "汉",
+   "index": 2
+  },
+  {
+   "name": "折",
+   "pinyin": "zhé",
+   "es": "Quiebre",
+   "how": "Cambia de dirección en ángulo sin levantar el lápiz.",
+   "char": "口",
+   "index": 1
+  },
+  {
+   "name": "钩",
+   "pinyin": "gōu",
+   "es": "Gancho",
+   "how": "Al final del trazo se hace un pequeño gancho.",
+   "char": "小",
+   "index": 0
+  }
+ ],
+ "stroke_rules": [
+  {
+   "rule": "先横后竖",
+   "es": "Primero la horizontal, luego la vertical",
+   "char": "十",
+   "detail": "Cuando una horizontal y una vertical se cruzan, va primero la horizontal."
+  },
+  {
+   "rule": "先撇后捺",
+   "es": "Primero la diagonal izquierda, luego la derecha",
+   "char": "八",
+   "detail": "El trazo que baja a la izquierda va antes que el que baja a la derecha."
+  },
+  {
+   "rule": "从上到下",
+   "es": "De arriba hacia abajo",
+   "char": "三",
+   "detail": "Los trazos y componentes de arriba se escriben primero."
+  },
+  {
+   "rule": "从左到右",
+   "es": "De izquierda a derecha",
+   "char": "好",
+   "detail": "Primero el componente de la izquierda (女) y luego el de la derecha (子)."
+  },
+  {
+   "rule": "从外到内",
+   "es": "De afuera hacia adentro",
+   "char": "月",
+   "detail": "Primero el marco exterior y luego lo de adentro."
+  },
+  {
+   "rule": "先里头后封口",
+   "es": "Primero lo de adentro, luego se cierra",
+   "char": "回",
+   "detail": "En un recinto cerrado, el trazo inferior que cierra la caja va al final."
+  },
+  {
+   "rule": "先中间后两边",
+   "es": "Primero el centro, luego los lados",
+   "char": "小",
+   "detail": "Si hay un trazo central con otros simétricos, el central va primero."
+  }
+ ],
+ "radicals": [
+  {
+   "r": "亻",
+   "full": "人",
+   "pinyin": "rén",
+   "es": "persona",
+   "hint": "Una persona de pie vista de lado. Cuando va a la izquierda de un carácter se estrecha así.",
+   "examples": [
+    "你",
+    "他",
+    "什",
+    "们",
+    "休",
+    "作",
+    "住",
+    "体"
+   ]
+  },
+  {
+   "r": "口",
+   "full": "口",
+   "pinyin": "kǒu",
+   "es": "boca",
+   "hint": "Una boca abierta. Aparece en acciones de la boca (comer, beber, llamar) y en partículas habladas.",
+   "examples": [
+    "中",
+    "吗",
+    "吃",
+    "喝",
+    "右",
+    "号",
+    "叫",
+    "回"
+   ]
+  },
+  {
+   "r": "氵",
+   "full": "水",
+   "pinyin": "shuǐ",
+   "es": "agua",
+   "hint": "Tres gotas de agua: líquidos, lavar, ríos.",
+   "examples": [
+    "汉",
+    "没",
+    "汽",
+    "洗",
+    "渴"
+   ]
+  },
+  {
+   "r": "扌",
+   "full": "手",
+   "pinyin": "shǒu",
+   "es": "mano",
+   "hint": "Una mano con sus dedos: acciones que se hacen con las manos.",
+   "examples": [
+    "我",
+    "打",
+    "找"
+   ]
+  },
+  {
+   "r": "讠",
+   "full": "言",
+   "pinyin": "yán",
+   "es": "palabra, hablar",
+   "hint": "Forma simplificada de 言 (palabras que salen de la boca): hablar, leer, preguntar.",
+   "examples": [
+    "认",
+    "记",
+    "识",
+    "诉",
+    "话",
+    "试",
+    "语",
+    "说"
+   ]
+  },
+  {
+   "r": "女",
+   "full": "女",
+   "pinyin": "nǚ",
+   "es": "mujer",
+   "hint": "Una mujer arrodillada con los brazos cruzados: parentesco femenino.",
+   "examples": [
+    "她",
+    "好",
+    "奶",
+    "妈",
+    "姐",
+    "妹",
+    "要"
+   ]
+  },
+  {
+   "r": "木",
+   "full": "木",
+   "pinyin": "mù",
+   "es": "árbol, madera",
+   "hint": "Un árbol con tronco, ramas y raíces: objetos de madera.",
+   "examples": [
+    "本",
+    "机",
+    "休",
+    "来",
+    "床",
+    "条",
+    "杯",
+    "果"
+   ]
+  },
+  {
+   "r": "日",
+   "full": "日",
+   "pinyin": "rì",
+   "es": "sol, día",
+   "hint": "El sol dibujado cuadrado con un punto al centro: tiempo y luz.",
+   "examples": [
+    "是",
+    "早",
+    "间",
+    "时",
+    "明",
+    "星",
+    "昨",
+    "晚"
+   ]
+  },
+  {
+   "r": "月",
+   "full": "月",
+   "pinyin": "yuè",
+   "es": "luna; carne",
+   "hint": "Una media luna. A la izquierda suele indicar partes del cuerpo (viene de 肉, carne).",
+   "examples": [
+    "有",
+    "朋",
+    "明",
+    "服",
+    "期"
+   ]
+  },
+  {
+   "r": "艹",
+   "full": "草",
+   "pinyin": "cǎo",
+   "es": "hierba, planta",
+   "hint": "Dos brotes de hierba encima del carácter: plantas, verduras, flores.",
+   "examples": [
+    "花",
+    "茶",
+    "菜"
+   ]
+  },
+  {
+   "r": "宀",
+   "full": "宀",
+   "pinyin": "mián",
+   "es": "techo",
+   "hint": "Un techo con chimenea: casas y lo que hay bajo techo.",
+   "examples": [
+    "字",
+    "客",
+    "家"
+   ]
+  },
+  {
+   "r": "辶",
+   "full": "辶",
+   "pinyin": "chuò",
+   "es": "caminar, avanzar",
+   "hint": "Un camino con pasos que se escribe al final por debajo: movimiento y distancia.",
+   "examples": [
+    "边",
+    "过",
+    "这",
+    "还",
+    "进",
+    "远",
+    "送",
+    "道"
+   ]
+  },
+  {
+   "r": "忄",
+   "full": "心",
+   "pinyin": "xīn",
+   "es": "corazón, sentimiento",
+   "hint": "El corazón (心) escrito de pie a la izquierda: emociones y estados de ánimo.",
+   "examples": [
+    "忙",
+    "快",
+    "慢"
+   ]
+  },
+  {
+   "r": "心",
+   "full": "心",
+   "pinyin": "xīn",
+   "es": "corazón, mente",
+   "hint": "Un corazón con sus cavidades; abajo del carácter indica pensar o sentir.",
+   "examples": [
+    "忘",
+    "怎",
+    "息",
+    "您",
+    "想"
+   ]
+  },
+  {
+   "r": "纟",
+   "full": "糸",
+   "pinyin": "sī",
+   "es": "seda, hilo",
+   "hint": "Un hilo de seda enrollado: hilos, unir, tejer.",
+   "examples": [
+    "绍",
+    "给"
+   ]
+  },
+  {
+   "r": "饣",
+   "full": "食",
+   "pinyin": "shí",
+   "es": "comida",
+   "hint": "Forma simplificada de 食 (comida): comer, platos, restaurantes.",
+   "examples": [
+    "饭",
+    "饿",
+    "馆"
+   ]
+  },
+  {
+   "r": "钅",
+   "full": "金",
+   "pinyin": "jīn",
+   "es": "metal, oro",
+   "hint": "Forma simplificada de 金: metales y dinero.",
+   "examples": [
+    "钱",
+    "错"
+   ]
+  },
+  {
+   "r": "土",
+   "full": "土",
+   "pinyin": "tǔ",
+   "es": "tierra",
+   "hint": "Un brote que sale del suelo: tierra, lugares.",
+   "examples": [
+    "在",
+    "生",
+    "去",
+    "地",
+    "场",
+    "里",
+    "坐",
+    "块"
+   ]
+  },
+  {
+   "r": "门",
+   "full": "门",
+   "pinyin": "mén",
+   "es": "puerta",
+   "hint": "Una puerta de dos hojas vista de frente.",
+   "examples": [
+    "们",
+    "问",
+    "间"
+   ]
+  },
+  {
+   "r": "囗",
+   "full": "囗",
+   "pinyin": "wéi",
+   "es": "recinto, cerca",
+   "hint": "Un cerco que encierra algo: país, volver, imagen.",
+   "examples": [
+    "四",
+    "回",
+    "国",
+    "图"
+   ]
+  },
+  {
+   "r": "贝",
+   "full": "贝",
+   "pinyin": "bèi",
+   "es": "concha; dinero",
+   "hint": "Una concha: en la antigüedad se usaba como moneda, por eso indica valor.",
+   "examples": [
+    "贵"
+   ]
+  },
+  {
+   "r": "车",
+   "full": "车",
+   "pinyin": "chē",
+   "es": "vehículo",
+   "hint": "Un carro visto desde arriba: el eje y las ruedas.",
+   "examples": []
+  },
+  {
+   "r": "目",
+   "full": "目",
+   "pinyin": "mù",
+   "es": "ojo",
+   "hint": "Un ojo dibujado en vertical: mirar, dormir.",
+   "examples": [
+    "看",
+    "真",
+    "着",
+    "睡"
+   ]
+  },
+  {
+   "r": "页",
+   "full": "页",
+   "pinyin": "yè",
+   "es": "cabeza; página",
+   "hint": "Originalmente una cabeza sobre un cuerpo; hoy también significa página.",
+   "examples": []
+  },
+  {
+   "r": "⻊",
+   "full": "足",
+   "pinyin": "zú",
+   "es": "pie",
+   "hint": "El pie (足) escrito a la izquierda: correr, seguir, camino.",
+   "examples": [
+    "跑",
+    "路",
+    "跟"
+   ]
+  },
+  {
+   "r": "走",
+   "full": "走",
+   "pinyin": "zǒu",
+   "es": "caminar",
+   "hint": "Una persona dando pasos: levantarse, irse.",
+   "examples": [
+    "起"
+   ]
+  },
+  {
+   "r": "王",
+   "full": "玉",
+   "pinyin": "yù",
+   "es": "jade",
+   "hint": "Como componente a la izquierda representa el jade (玉): objetos valiosos y redondos.",
+   "examples": [
+    "玩",
+    "现",
+    "班",
+    "球"
+   ]
+  },
+  {
+   "r": "灬",
+   "full": "火",
+   "pinyin": "huǒ",
+   "es": "fuego",
+   "hint": "El fuego (火) escrito como cuatro puntos en la parte de abajo: calor, cocinar.",
+   "examples": [
+    "点",
+    "热"
+   ]
+  },
+  {
+   "r": "火",
+   "full": "火",
+   "pinyin": "huǒ",
+   "es": "fuego",
+   "hint": "Una fogata con chispas a los lados.",
+   "examples": []
+  },
+  {
+   "r": "子",
+   "full": "子",
+   "pinyin": "zǐ",
+   "es": "niño",
+   "hint": "Un bebé envuelto con los brazos abiertos.",
+   "examples": [
+    "好",
+    "学",
+    "字",
+    "孩"
+   ]
+  },
+  {
+   "r": "大",
+   "full": "大",
+   "pinyin": "dà",
+   "es": "grande",
+   "hint": "Una persona con brazos y piernas abiertos: algo grande.",
+   "examples": [
+    "天",
+    "太",
+    "买"
+   ]
+  },
+  {
+   "r": "力",
+   "full": "力",
+   "pinyin": "lì",
+   "es": "fuerza",
+   "hint": "Un brazo haciendo fuerza: trabajo, movimiento.",
+   "examples": [
+    "边",
+    "动",
+    "男"
+   ]
+  },
+  {
+   "r": "刂",
+   "full": "刀",
+   "pinyin": "dāo",
+   "es": "cuchillo",
+   "hint": "El cuchillo (刀) en vertical a la derecha: cortar, separar.",
+   "examples": [
+    "师",
+    "别",
+    "到",
+    "前",
+    "班"
+   ]
+  },
+  {
+   "r": "又",
+   "full": "又",
+   "pinyin": "yòu",
+   "es": "mano; otra vez",
+   "hint": "Una mano derecha estilizada.",
+   "examples": [
+    "友",
+    "对",
+    "汉",
+    "欢",
+    "鸡",
+    "服",
+    "难"
+   ]
+  },
+  {
+   "r": "见",
+   "full": "见",
+   "pinyin": "jiàn",
+   "es": "ver",
+   "hint": "Un ojo grande sobre unas piernas: alguien que mira.",
+   "examples": [
+    "视",
+    "现",
+    "觉"
+   ]
+  },
+  {
+   "r": "疒",
+   "full": "疒",
+   "pinyin": "nè",
+   "es": "enfermedad",
+   "hint": "Una cama inclinada donde descansa un enfermo.",
+   "examples": [
+    "病"
+   ]
+  },
+  {
+   "r": "广",
+   "full": "广",
+   "pinyin": "guǎng",
+   "es": "cobertizo, edificio",
+   "hint": "Un techo abierto por un lado: tiendas, camas, edificios.",
+   "examples": [
+    "床",
+    "店"
+   ]
+  },
+  {
+   "r": "阝",
+   "full": "阜 / 邑",
+   "pinyin": "fù",
+   "es": "colina (izq.) / ciudad (der.)",
+   "hint": "Parece una oreja: a la izquierda significa colina; a la derecha, ciudad.",
+   "examples": [
+    "那",
+    "院",
+    "都"
+   ]
+  },
+  {
+   "r": "彳",
+   "full": "彳",
+   "pinyin": "chì",
+   "es": "paso",
+   "hint": "Dos personas caminando una detrás de otra: pasos y movimiento.",
+   "examples": [
+    "行",
+    "很",
+    "得"
+   ]
+  },
+  {
+   "r": "攵",
+   "full": "攴",
+   "pinyin": "pū",
+   "es": "golpear, acción",
+   "hint": "Una mano con un palo: indica una acción (enseñar, poner).",
+   "examples": [
+    "放",
+    "教"
+   ]
+  },
+  {
+   "r": "禾",
+   "full": "禾",
+   "pinyin": "hé",
+   "es": "cereal",
+   "hint": "Una espiga madura que se inclina: cosechas y cereales.",
+   "examples": [
+    "和"
+   ]
+  },
+  {
+   "r": "⺮",
+   "full": "竹",
+   "pinyin": "zhú",
+   "es": "bambú",
+   "hint": "Dos ramas de bambú encima del carácter: objetos de bambú, como pinceles o listas.",
+   "examples": [
+    "笑",
+    "第",
+    "等",
+    "答"
+   ]
+  },
+  {
+   "r": "雨",
+   "full": "雨",
+   "pinyin": "yǔ",
+   "es": "lluvia",
+   "hint": "Gotas que caen bajo el cielo.",
+   "examples": [
+    "零"
+   ]
+  },
+  {
+   "r": "马",
+   "full": "马",
+   "pinyin": "mǎ",
+   "es": "caballo",
+   "hint": "Un caballo simplificado; como componente suele dar el sonido «ma».",
+   "examples": [
+    "吗",
+    "妈"
+   ]
+  },
+  {
+   "r": "冫",
+   "full": "冰",
+   "pinyin": "bīng",
+   "es": "hielo",
+   "hint": "Dos gotas congeladas: frío, hielo.",
+   "examples": [
+    "习",
+    "次",
+    "冷",
+    "净",
+    "准"
+   ]
+  },
+  {
+   "r": "夕",
+   "full": "夕",
+   "pinyin": "xī",
+   "es": "atardecer",
+   "hint": "Una luna que empieza a salir: la tarde, la noche.",
+   "examples": [
+    "多",
+    "外",
+    "名",
+    "岁"
+   ]
+  },
+  {
+   "r": "田",
+   "full": "田",
+   "pinyin": "tián",
+   "es": "campo",
+   "hint": "Un campo de cultivo dividido en parcelas.",
+   "examples": [
+    "里",
+    "男",
+    "果",
+    "备",
+    "累"
+   ]
+  },
+  {
+   "r": "欠",
+   "full": "欠",
+   "pinyin": "qiàn",
+   "es": "bostezo, aliento",
+   "hint": "Una persona con la boca abierta: cantar, respirar.",
+   "examples": [
+    "次",
+    "欢",
+    "歌"
+   ]
+  }
+ ],
+ "sentences": [
+  {
+   "zh": "你好！",
+   "tokens": [
+    {
+     "t": "你",
+     "py": "nǐ"
+    },
+    {
+     "t": "好",
+     "py": "hǎo"
+    },
+    {
+     "t": "！",
+     "py": ""
+    }
+   ],
+   "es": "Hola.",
+   "need_lesson": 4
+  },
+  {
+   "zh": "我是学生。",
+   "tokens": [
+    {
+     "t": "我",
+     "py": "wǒ"
+    },
+    {
+     "t": "是",
+     "py": "shì"
+    },
+    {
+     "t": "学生",
+     "py": "xuéshēng"
+    },
+    {
+     "t": "。",
+     "py": ""
+    }
+   ],
+   "es": "Soy estudiante.",
+   "need_lesson": 8
+  },
+  {
+   "zh": "他是我的老师。",
+   "tokens": [
+    {
+     "t": "他",
+     "py": "tā"
+    },
+    {
+     "t": "是",
+     "py": "shì"
+    },
+    {
+     "t": "我",
+     "py": "wǒ"
+    },
+    {
+     "t": "的",
+     "py": "de"
+    },
+    {
+     "t": "老师",
+     "py": "lǎoshī"
+    },
+    {
+     "t": "。",
+     "py": ""
+    }
+   ],
+   "es": "Él es mi profesor.",
+   "need_lesson": 8
+  },
+  {
+   "zh": "我们下午开会。",
+   "tokens": [
+    {
+     "t": "我们",
+     "py": "wǒmen"
+    },
+    {
+     "t": "下午",
+     "py": "xiàwǔ"
+    },
+    {
+     "t": "开会",
+     "py": "kāihuì"
+    },
+    {
+     "t": "。",
+     "py": ""
+    }
+   ],
+   "es": "Tenemos reunión en la tarde.",
+   "need_lesson": 19
+  },
+  {
+   "zh": "你叫什么名字？",
+   "tokens": [
+    {
+     "t": "你",
+     "py": "nǐ"
+    },
+    {
+     "t": "叫",
+     "py": "jiào"
+    },
+    {
+     "t": "什么",
+     "py": "shénme"
+    },
+    {
+     "t": "名字",
+     "py": "míngzi"
+    },
+    {
+     "t": "？",
+     "py": ""
+    }
+   ],
+   "es": "¿Cómo te llamas?",
+   "need_lesson": 20
+  },
+  {
+   "zh": "我女儿今年六岁。",
+   "tokens": [
+    {
+     "t": "我",
+     "py": "wǒ"
+    },
+    {
+     "t": "女儿",
+     "py": "nǚ'ér"
+    },
+    {
+     "t": "今年",
+     "py": "jīnnián"
+    },
+    {
+     "t": "六",
+     "py": "liù"
+    },
+    {
+     "t": "岁",
+     "py": "suì"
+    },
+    {
+     "t": "。",
+     "py": ""
+    }
+   ],
+   "es": "Mi hija tiene seis años.",
+   "need_lesson": 22
+  },
+  {
+   "zh": "这是什么？",
+   "tokens": [
+    {
+     "t": "这",
+     "py": "zhè"
+    },
+    {
+     "t": "是",
+     "py": "shì"
+    },
+    {
+     "t": "什么",
+     "py": "shénme"
+    },
+    {
+     "t": "？",
+     "py": ""
+    }
+   ],
+   "es": "¿Qué es esto?",
+   "need_lesson": 25
+  },
+  {
+   "zh": "这是我的书。",
+   "tokens": [
+    {
+     "t": "这",
+     "py": "zhè"
+    },
+    {
+     "t": "是",
+     "py": "shì"
+    },
+    {
+     "t": "我",
+     "py": "wǒ"
+    },
+    {
+     "t": "的",
+     "py": "de"
+    },
+    {
+     "t": "书",
+     "py": "shū"
+    },
+    {
+     "t": "。",
+     "py": ""
+    }
+   ],
+   "es": "Este es mi libro.",
+   "need_lesson": 25
+  },
+  {
+   "zh": "你是中国人吗？",
+   "tokens": [
+    {
+     "t": "你",
+     "py": "nǐ"
+    },
+    {
+     "t": "是",
+     "py": "shì"
+    },
+    {
+     "t": "中国",
+     "py": "Zhōngguó"
+    },
+    {
+     "t": "人",
+     "py": "rén"
+    },
+    {
+     "t": "吗",
+     "py": "ma"
+    },
+    {
+     "t": "？",
+     "py": ""
+    }
+   ],
+   "es": "¿Eres chino?",
+   "need_lesson": 30
+  },
+  {
+   "zh": "我不是中国人。",
+   "tokens": [
+    {
+     "t": "我",
+     "py": "wǒ"
+    },
+    {
+     "t": "不",
+     "py": "bú"
+    },
+    {
+     "t": "是",
+     "py": "shì"
+    },
+    {
+     "t": "中国",
+     "py": "Zhōngguó"
+    },
+    {
+     "t": "人",
+     "py": "rén"
+    },
+    {
+     "t": "。",
+     "py": ""
+    }
+   ],
+   "es": "No soy chino.",
+   "need_lesson": 30
+  },
+  {
+   "zh": "他正在打电话。",
+   "tokens": [
+    {
+     "t": "他",
+     "py": "tā"
+    },
+    {
+     "t": "正在",
+     "py": "zhèngzài"
+    },
+    {
+     "t": "打电话",
+     "py": "dǎ diànhuà"
+    },
+    {
+     "t": "。",
+     "py": ""
+    }
+   ],
+   "es": "Él está hablando por teléfono.",
+   "need_lesson": 30
+  },
+  {
+   "zh": "你去过中国吗？",
+   "tokens": [
+    {
+     "t": "你",
+     "py": "nǐ"
+    },
+    {
+     "t": "去",
+     "py": "qù"
+    },
+    {
+     "t": "过",
+     "py": "guo"
+    },
+    {
+     "t": "中国",
+     "py": "Zhōngguó"
+    },
+    {
+     "t": "吗",
+     "py": "ma"
+    },
+    {
+     "t": "？",
+     "py": ""
+    }
+   ],
+   "es": "¿Has estado en China?",
+   "need_lesson": 30
+  },
+  {
+   "zh": "明天见！",
+   "tokens": [
+    {
+     "t": "明天",
+     "py": "míngtiān"
+    },
+    {
+     "t": "见",
+     "py": "jiàn"
+    },
+    {
+     "t": "！",
+     "py": ""
+    }
+   ],
+   "es": "¡Hasta mañana!",
+   "need_lesson": 31
+  },
+  {
+   "zh": "你明白吗？",
+   "tokens": [
+    {
+     "t": "你",
+     "py": "nǐ"
+    },
+    {
+     "t": "明白",
+     "py": "míngbai"
+    },
+    {
+     "t": "吗",
+     "py": "ma"
+    },
+    {
+     "t": "？",
+     "py": ""
+    }
+   ],
+   "es": "¿Entiendes?",
+   "need_lesson": 31
+  },
+  {
+   "zh": "我的朋友是医生。",
+   "tokens": [
+    {
+     "t": "我",
+     "py": "wǒ"
+    },
+    {
+     "t": "的",
+     "py": "de"
+    },
+    {
+     "t": "朋友",
+     "py": "péngyou"
+    },
+    {
+     "t": "是",
+     "py": "shì"
+    },
+    {
+     "t": "医生",
+     "py": "yīshēng"
+    },
+    {
+     "t": "。",
+     "py": ""
+    }
+   ],
+   "es": "Mi amigo es médico.",
+   "need_lesson": 31
+  },
+  {
+   "zh": "我们是好朋友。",
+   "tokens": [
+    {
+     "t": "我们",
+     "py": "wǒmen"
+    },
+    {
+     "t": "是",
+     "py": "shì"
+    },
+    {
+     "t": "好",
+     "py": "hǎo"
+    },
+    {
+     "t": "朋友",
+     "py": "péngyou"
+    },
+    {
+     "t": "。",
+     "py": ""
+    }
+   ],
+   "es": "Somos buenos amigos.",
+   "need_lesson": 31
+  },
+  {
+   "zh": "她是我姐姐。",
+   "tokens": [
+    {
+     "t": "她",
+     "py": "tā"
+    },
+    {
+     "t": "是",
+     "py": "shì"
+    },
+    {
+     "t": "我",
+     "py": "wǒ"
+    },
+    {
+     "t": "姐姐",
+     "py": "jiějie"
+    },
+    {
+     "t": "。",
+     "py": ""
+    }
+   ],
+   "es": "Ella es mi hermana mayor.",
+   "need_lesson": 32
+  },
+  {
+   "zh": "我坐飞机去北京。",
+   "tokens": [
+    {
+     "t": "我",
+     "py": "wǒ"
+    },
+    {
+     "t": "坐",
+     "py": "zuò"
+    },
+    {
+     "t": "飞机",
+     "py": "fēijī"
+    },
+    {
+     "t": "去",
+     "py": "qù"
+    },
+    {
+     "t": "北京",
+     "py": "Běijīng"
+    },
+    {
+     "t": "。",
+     "py": ""
+    }
+   ],
+   "es": "Voy a Pekín en avión.",
+   "need_lesson": 33
+  },
+  {
+   "zh": "外边下雨了。",
+   "tokens": [
+    {
+     "t": "外边",
+     "py": "wàibian"
+    },
+    {
+     "t": "下雨",
+     "py": "xià yǔ"
+    },
+    {
+     "t": "了",
+     "py": "le"
+    },
+    {
+     "t": "。",
+     "py": ""
+    }
+   ],
+   "es": "Afuera empezó a llover.",
+   "need_lesson": 33
+  },
+  {
+   "zh": "我的手机呢？",
+   "tokens": [
+    {
+     "t": "我",
+     "py": "wǒ"
+    },
+    {
+     "t": "的",
+     "py": "de"
+    },
+    {
+     "t": "手机",
+     "py": "shǒujī"
+    },
+    {
+     "t": "呢",
+     "py": "ne"
+    },
+    {
+     "t": "？",
+     "py": ""
+    }
+   ],
+   "es": "¿Y mi celular? (¿Dónde está?)",
+   "need_lesson": 34
+  },
+  {
+   "zh": "现在几点？",
+   "tokens": [
+    {
+     "t": "现在",
+     "py": "xiànzài"
+    },
+    {
+     "t": "几",
+     "py": "jǐ"
+    },
+    {
+     "t": "点",
+     "py": "diǎn"
+    },
+    {
+     "t": "？",
+     "py": ""
+    }
+   ],
+   "es": "¿Qué hora es?",
+   "need_lesson": 35
+  },
+  {
+   "zh": "现在三点半。",
+   "tokens": [
+    {
+     "t": "现在",
+     "py": "xiànzài"
+    },
+    {
+     "t": "三",
+     "py": "sān"
+    },
+    {
+     "t": "点",
+     "py": "diǎn"
+    },
+    {
+     "t": "半",
+     "py": "bàn"
+    },
+    {
+     "t": "。",
+     "py": ""
+    }
+   ],
+   "es": "Son las tres y media.",
+   "need_lesson": 35
+  },
+  {
+   "zh": "你在哪儿工作？",
+   "tokens": [
+    {
+     "t": "你",
+     "py": "nǐ"
+    },
+    {
+     "t": "在",
+     "py": "zài"
+    },
+    {
+     "t": "哪儿",
+     "py": "nǎr"
+    },
+    {
+     "t": "工作",
+     "py": "gōngzuò"
+    },
+    {
+     "t": "？",
+     "py": ""
+    }
+   ],
+   "es": "¿Dónde trabajas?",
+   "need_lesson": 35
+  },
+  {
+   "zh": "洗手间在哪儿？",
+   "tokens": [
+    {
+     "t": "洗手间",
+     "py": "xǐshǒujiān"
+    },
+    {
+     "t": "在",
+     "py": "zài"
+    },
+    {
+     "t": "哪儿",
+     "py": "nǎr"
+    },
+    {
+     "t": "？",
+     "py": ""
+    }
+   ],
+   "es": "¿Dónde está el baño?",
+   "need_lesson": 37
+  },
+  {
+   "zh": "我会说一点儿汉语。",
+   "tokens": [
+    {
+     "t": "我",
+     "py": "wǒ"
+    },
+    {
+     "t": "会",
+     "py": "huì"
+    },
+    {
+     "t": "说",
+     "py": "shuō"
+    },
+    {
+     "t": "一点儿",
+     "py": "yìdiǎnr"
+    },
+    {
+     "t": "汉语",
+     "py": "Hànyǔ"
+    },
+    {
+     "t": "。",
+     "py": ""
+    }
+   ],
+   "es": "Hablo un poco de chino.",
+   "need_lesson": 37
+  },
+  {
+   "zh": "太贵了！",
+   "tokens": [
+    {
+     "t": "太",
+     "py": "tài"
+    },
+    {
+     "t": "贵",
+     "py": "guì"
+    },
+    {
+     "t": "了",
+     "py": "le"
+    },
+    {
+     "t": "！",
+     "py": ""
+    }
+   ],
+   "es": "¡Es demasiado caro!",
+   "need_lesson": 38
+  },
+  {
+   "zh": "我要一杯茶。",
+   "tokens": [
+    {
+     "t": "我",
+     "py": "wǒ"
+    },
+    {
+     "t": "要",
+     "py": "yào"
+    },
+    {
+     "t": "一",
+     "py": "yì"
+    },
+    {
+     "t": "杯",
+     "py": "bēi"
+    },
+    {
+     "t": "茶",
+     "py": "chá"
+    },
+    {
+     "t": "。",
+     "py": ""
+    }
+   ],
+   "es": "Quiero una taza de té.",
+   "need_lesson": 38
+  },
+  {
+   "zh": "你家有几口人？",
+   "tokens": [
+    {
+     "t": "你",
+     "py": "nǐ"
+    },
+    {
+     "t": "家",
+     "py": "jiā"
+    },
+    {
+     "t": "有",
+     "py": "yǒu"
+    },
+    {
+     "t": "几",
+     "py": "jǐ"
+    },
+    {
+     "t": "口",
+     "py": "kǒu"
+    },
+    {
+     "t": "人",
+     "py": "rén"
+    },
+    {
+     "t": "？",
+     "py": ""
+    }
+   ],
+   "es": "¿Cuántas personas hay en tu familia?",
+   "need_lesson": 39
+  },
+  {
+   "zh": "我家有四口人。",
+   "tokens": [
+    {
+     "t": "我",
+     "py": "wǒ"
+    },
+    {
+     "t": "家",
+     "py": "jiā"
+    },
+    {
+     "t": "有",
+     "py": "yǒu"
+    },
+    {
+     "t": "四",
+     "py": "sì"
+    },
+    {
+     "t": "口",
+     "py": "kǒu"
+    },
+    {
+     "t": "人",
+     "py": "rén"
+    },
+    {
+     "t": "。",
+     "py": ""
+    }
+   ],
+   "es": "En mi familia somos cuatro.",
+   "need_lesson": 39
+  },
+  {
+   "zh": "今天天气很好。",
+   "tokens": [
+    {
+     "t": "今天",
+     "py": "jīntiān"
+    },
+    {
+     "t": "天气",
+     "py": "tiānqì"
+    },
+    {
+     "t": "很",
+     "py": "hěn"
+    },
+    {
+     "t": "好",
+     "py": "hǎo"
+    },
+    {
+     "t": "。",
+     "py": ""
+    }
+   ],
+   "es": "Hoy hace buen tiempo.",
+   "need_lesson": 39
+  },
+  {
+   "zh": "对不起。没关系。",
+   "tokens": [
+    {
+     "t": "对不起",
+     "py": "duìbuqǐ"
+    },
+    {
+     "t": "。",
+     "py": ""
+    },
+    {
+     "t": "没关系",
+     "py": "méi guānxi"
+    },
+    {
+     "t": "。",
+     "py": ""
+    }
+   ],
+   "es": "Perdón. — No hay problema.",
+   "need_lesson": 40
+  },
+  {
+   "zh": "请再说一次。",
+   "tokens": [
+    {
+     "t": "请",
+     "py": "qǐng"
+    },
+    {
+     "t": "再",
+     "py": "zài"
+    },
+    {
+     "t": "说",
+     "py": "shuō"
+    },
+    {
+     "t": "一",
+     "py": "yí"
+    },
+    {
+     "t": "次",
+     "py": "cì"
+    },
+    {
+     "t": "。",
+     "py": ""
+    }
+   ],
+   "es": "Por favor, dilo otra vez.",
+   "need_lesson": 40
+  },
+  {
+   "zh": "我早上七点起床。",
+   "tokens": [
+    {
+     "t": "我",
+     "py": "wǒ"
+    },
+    {
+     "t": "早上",
+     "py": "zǎoshang"
+    },
+    {
+     "t": "七",
+     "py": "qī"
+    },
+    {
+     "t": "点",
+     "py": "diǎn"
+    },
+    {
+     "t": "起床",
+     "py": "qǐchuáng"
+    },
+    {
+     "t": "。",
+     "py": ""
+    }
+   ],
+   "es": "Me levanto a las siete de la mañana.",
+   "need_lesson": 40
+  },
+  {
+   "zh": "我们一起去吃饭吧！",
+   "tokens": [
+    {
+     "t": "我们",
+     "py": "wǒmen"
+    },
+    {
+     "t": "一起",
+     "py": "yìqǐ"
+    },
+    {
+     "t": "去",
+     "py": "qù"
+    },
+    {
+     "t": "吃饭",
+     "py": "chīfàn"
+    },
+    {
+     "t": "吧",
+     "py": "ba"
+    },
+    {
+     "t": "！",
+     "py": ""
+    }
+   ],
+   "es": "¡Vamos a comer juntos!",
+   "need_lesson": 40
+  },
+  {
+   "zh": "认识你很高兴。",
+   "tokens": [
+    {
+     "t": "认识",
+     "py": "rènshi"
+    },
+    {
+     "t": "你",
+     "py": "nǐ"
+    },
+    {
+     "t": "很",
+     "py": "hěn"
+    },
+    {
+     "t": "高兴",
+     "py": "gāoxìng"
+    },
+    {
+     "t": "。",
+     "py": ""
+    }
+   ],
+   "es": "Encantado de conocerte.",
+   "need_lesson": 41
+  },
+  {
+   "zh": "多少钱？",
+   "tokens": [
+    {
+     "t": "多少",
+     "py": "duōshao"
+    },
+    {
+     "t": "钱",
+     "py": "qián"
+    },
+    {
+     "t": "？",
+     "py": ""
+    }
+   ],
+   "es": "¿Cuánto cuesta?",
+   "need_lesson": 41
+  },
+  {
+   "zh": "请问，火车站在哪里？",
+   "tokens": [
+    {
+     "t": "请问",
+     "py": "qǐngwèn"
+    },
+    {
+     "t": "，",
+     "py": ""
+    },
+    {
+     "t": "火车",
+     "py": "huǒchē"
+    },
+    {
+     "t": "站",
+     "py": "zhàn"
+    },
+    {
+     "t": "在",
+     "py": "zài"
+    },
+    {
+     "t": "哪里",
+     "py": "nǎlǐ"
+    },
+    {
+     "t": "？",
+     "py": ""
+    }
+   ],
+   "es": "Disculpe, ¿dónde está la estación de tren?",
+   "need_lesson": 41
+  },
+  {
+   "zh": "他比我高。",
+   "tokens": [
+    {
+     "t": "他",
+     "py": "tā"
+    },
+    {
+     "t": "比",
+     "py": "bǐ"
+    },
+    {
+     "t": "我",
+     "py": "wǒ"
+    },
+    {
+     "t": "高",
+     "py": "gāo"
+    },
+    {
+     "t": "。",
+     "py": ""
+    }
+   ],
+   "es": "Él es más alto que yo.",
+   "need_lesson": 41
+  },
+  {
+   "zh": "我没有钱。",
+   "tokens": [
+    {
+     "t": "我",
+     "py": "wǒ"
+    },
+    {
+     "t": "没有",
+     "py": "méiyǒu"
+    },
+    {
+     "t": "钱",
+     "py": "qián"
+    },
+    {
+     "t": "。",
+     "py": ""
+    }
+   ],
+   "es": "No tengo dinero.",
+   "need_lesson": 41
+  },
+  {
+   "zh": "医院在学校旁边。",
+   "tokens": [
+    {
+     "t": "医院",
+     "py": "yīyuàn"
+    },
+    {
+     "t": "在",
+     "py": "zài"
+    },
+    {
+     "t": "学校",
+     "py": "xuéxiào"
+    },
+    {
+     "t": "旁边",
+     "py": "pángbiān"
+    },
+    {
+     "t": "。",
+     "py": ""
+    }
+   ],
+   "es": "El hospital está al lado de la escuela.",
+   "need_lesson": 44
+  },
+  {
+   "zh": "他在学校学习汉语。",
+   "tokens": [
+    {
+     "t": "他",
+     "py": "tā"
+    },
+    {
+     "t": "在",
+     "py": "zài"
+    },
+    {
+     "t": "学校",
+     "py": "xuéxiào"
+    },
+    {
+     "t": "学习",
+     "py": "xuéxí"
+    },
+    {
+     "t": "汉语",
+     "py": "Hànyǔ"
+    },
+    {
+     "t": "。",
+     "py": ""
+    }
+   ],
+   "es": "Él estudia chino en la escuela.",
+   "need_lesson": 44
+  },
+  {
+   "zh": "这个菜很好吃。",
+   "tokens": [
+    {
+     "t": "这",
+     "py": "zhè"
+    },
+    {
+     "t": "个",
+     "py": "ge"
+    },
+    {
+     "t": "菜",
+     "py": "cài"
+    },
+    {
+     "t": "很",
+     "py": "hěn"
+    },
+    {
+     "t": "好吃",
+     "py": "hǎochī"
+    },
+    {
+     "t": "。",
+     "py": ""
+    }
+   ],
+   "es": "Este plato está muy rico.",
+   "need_lesson": 46
+  },
+  {
+   "zh": "今天星期几？",
+   "tokens": [
+    {
+     "t": "今天",
+     "py": "jīntiān"
+    },
+    {
+     "t": "星期",
+     "py": "xīngqī"
+    },
+    {
+     "t": "几",
+     "py": "jǐ"
+    },
+    {
+     "t": "？",
+     "py": ""
+    }
+   ],
+   "es": "¿Qué día de la semana es hoy?",
+   "need_lesson": 47
+  },
+  {
+   "zh": "谢谢！不客气。",
+   "tokens": [
+    {
+     "t": "谢谢",
+     "py": "xièxie"
+    },
+    {
+     "t": "！",
+     "py": ""
+    },
+    {
+     "t": "不客气",
+     "py": "bù kèqì"
+    },
+    {
+     "t": "。",
+     "py": ""
+    }
+   ],
+   "es": "Gracias. — De nada.",
+   "need_lesson": 48
+  },
+  {
+   "zh": "你喜欢吃什么？",
+   "tokens": [
+    {
+     "t": "你",
+     "py": "nǐ"
+    },
+    {
+     "t": "喜欢",
+     "py": "xǐhuan"
+    },
+    {
+     "t": "吃",
+     "py": "chī"
+    },
+    {
+     "t": "什么",
+     "py": "shénme"
+    },
+    {
+     "t": "？",
+     "py": ""
+    }
+   ],
+   "es": "¿Qué te gusta comer?",
+   "need_lesson": 48
+  },
+  {
+   "zh": "我喜欢吃米饭。",
+   "tokens": [
+    {
+     "t": "我",
+     "py": "wǒ"
+    },
+    {
+     "t": "喜欢",
+     "py": "xǐhuan"
+    },
+    {
+     "t": "吃",
+     "py": "chī"
+    },
+    {
+     "t": "米饭",
+     "py": "mǐfàn"
+    },
+    {
+     "t": "。",
+     "py": ""
+    }
+   ],
+   "es": "Me gusta comer arroz.",
+   "need_lesson": 48
+  },
+  {
+   "zh": "我不知道。",
+   "tokens": [
+    {
+     "t": "我",
+     "py": "wǒ"
+    },
+    {
+     "t": "不",
+     "py": "bù"
+    },
+    {
+     "t": "知道",
+     "py": "zhīdào"
+    },
+    {
+     "t": "。",
+     "py": ""
+    }
+   ],
+   "es": "No lo sé.",
+   "need_lesson": 49
+  },
+  {
+   "zh": "我想喝茶。",
+   "tokens": [
+    {
+     "t": "我",
+     "py": "wǒ"
+    },
+    {
+     "t": "想",
+     "py": "xiǎng"
+    },
+    {
+     "t": "喝",
+     "py": "hē"
+    },
+    {
+     "t": "茶",
+     "py": "chá"
+    },
+    {
+     "t": "。",
+     "py": ""
+    }
+   ],
+   "es": "Quiero tomar té.",
+   "need_lesson": 50
+  },
+  {
+   "zh": "我很累，想休息。",
+   "tokens": [
+    {
+     "t": "我",
+     "py": "wǒ"
+    },
+    {
+     "t": "很",
+     "py": "hěn"
+    },
+    {
+     "t": "累",
+     "py": "lèi"
+    },
+    {
+     "t": "，",
+     "py": ""
+    },
+    {
+     "t": "想",
+     "py": "xiǎng"
+    },
+    {
+     "t": "休息",
+     "py": "xiūxi"
+    },
+    {
+     "t": "。",
+     "py": ""
+    }
+   ],
+   "es": "Estoy muy cansado; quiero descansar.",
+   "need_lesson": 50
+  },
+  {
+   "zh": "你想喝什么？",
+   "tokens": [
+    {
+     "t": "你",
+     "py": "nǐ"
+    },
+    {
+     "t": "想",
+     "py": "xiǎng"
+    },
+    {
+     "t": "喝",
+     "py": "hē"
+    },
+    {
+     "t": "什么",
+     "py": "shénme"
+    },
+    {
+     "t": "？",
+     "py": ""
+    }
+   ],
+   "es": "¿Qué quieres beber?",
+   "need_lesson": 50
+  }
+ ]
+}

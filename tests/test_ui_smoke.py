@@ -89,9 +89,14 @@ def app(tmp_path):
     async def scroll_top():
         return None
 
+    async def set_language(lang):
+        return None
+
     return SimpleNamespace(page=FakePage(), settings=settings, db=db, tutor=Tutor(settings), news_cache=[],
                            is_web=False, go=go, scroll_top=scroll_top, player=None, reset_view=lambda k: None,
-                           check_updates=lambda _=None: None)
+                           check_updates=lambda _=None: None, language="en", set_language=set_language,
+                           home_key=lambda: "home", reset_all_views=lambda keep=(): None,
+                           save_settings=lambda s: None)
 
 
 @pytest.mark.parametrize("key", list(VIEW_CLASSES))

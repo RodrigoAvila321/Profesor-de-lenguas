@@ -45,7 +45,20 @@ CREATE TABLE IF NOT EXISTS vocab (
     next_review TEXT NOT NULL,
     created_at TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS zh_items (
+    key TEXT PRIMARY KEY,
+    kind TEXT NOT NULL,
+    box INTEGER NOT NULL DEFAULT 1,
+    next_review TEXT NOT NULL,
+    learned_at TEXT NOT NULL,
+    reviews INTEGER NOT NULL DEFAULT 0,
+    lapses INTEGER NOT NULL DEFAULT 0
+);
 """
+
+# Activities of the Chinese course are stored with this skill name; they never touch the
+# English skill levels.
+ZH_SKILL = "zh"
 
 # Leitner boxes: days until the next review for each box.
 BOX_INTERVALS = {1: 1, 2: 2, 3: 4, 4: 8, 5: 16}
@@ -144,11 +157,13 @@ class Database:
             )
         return {"level": new_level, "points": new_points, "change": change, "previous": current["level"]}
 
-    def recent_activities(self, limit: int = 10) -> list[dict]:
+    def recent_activities(self, limit: int = 10, language: str = "en") -> list[dict]:
+        op = "=" if language == "zh" else "!="
         with self._conn() as c:
             rows = c.execute(
-                "SELECT ts, skill, kind, title, level, points_delta FROM activities ORDER BY id DESC LIMIT ?",
-                (limit,),
+                f"SELECT ts, skill, kind, title, level, points_delta, result FROM activities WHERE skill {op} ? "
+                "ORDER BY id DESC LIMIT ?",
+                (ZH_SKILL, limit),
             ).fetchall()
         return [dict(r) for r in rows]
 
@@ -173,7 +188,8 @@ class Database:
     def sessions_since(self, since: date) -> int:
         with self._conn() as c:
             row = c.execute(
-                "SELECT COUNT(*) AS n FROM activities WHERE day >= ? AND kind != 'placement'", (since.isoformat(),)
+                "SELECT COUNT(*) AS n FROM activities WHERE day >= ? AND kind != 'placement' AND skill != ?",
+                (since.isoformat(), ZH_SKILL),
             ).fetchone()
         return int(row["n"])
 
@@ -223,8 +239,84 @@ class Database:
         with self._conn() as c:
             c.execute("DELETE FROM vocab WHERE id=?", (word_id,))
 
+    # -- Mandarin Chinese ---------------------------------------------------
+    def zh_learn(self, kind: str, key: str, today: date | None = None) -> bool:
+        """Add a character ("char") or word ("word") to the review deck. False if already there."""
+        today = today or date.today()
+        with self._conn() as c:
+            cur = c.execute(
+                "INSERT OR IGNORE INTO zh_items(key, kind, box, next_review, learned_at) VALUES(?, ?, 1, ?, ?)",
+                (f"{kind}:{key}", kind, (today + timedelta(days=1)).isoformat(), datetime.now().isoformat(timespec="seconds")),
+            )
+            return cur.rowcount > 0
+
+    def zh_learned(self, kind: str) -> dict[str, dict]:
+        with self._conn() as c:
+            rows = c.execute("SELECT * FROM zh_items WHERE kind=?", (kind,)).fetchall()
+        return {r["key"].split(":", 1)[1]: dict(r) for r in rows}
+
+    def zh_due(self, today: date | None = None, limit: int = 20) -> list[dict]:
+        today = (today or date.today()).isoformat()
+        with self._conn() as c:
+            rows = c.execute(
+                "SELECT * FROM zh_items WHERE next_review <= ? ORDER BY box, next_review LIMIT ?", (today, limit)
+            ).fetchall()
+        out = []
+        for r in rows:
+            item = dict(r)
+            item["item"] = item["key"].split(":", 1)[1]
+            out.append(item)
+        return out
+
+    def zh_due_count(self, today: date | None = None) -> int:
+        today = (today or date.today()).isoformat()
+        with self._conn() as c:
+            return int(c.execute("SELECT COUNT(*) AS n FROM zh_items WHERE next_review <= ?", (today,)).fetchone()["n"])
+
+    def zh_review(self, kind: str, key: str, ok: bool, today: date | None = None) -> None:
+        today = today or date.today()
+        full = f"{kind}:{key}"
+        with self._conn() as c:
+            row = c.execute("SELECT box FROM zh_items WHERE key=?", (full,)).fetchone()
+            if not row:
+                return
+            box = min(5, row["box"] + 1) if ok else 1
+            nxt = today + timedelta(days=BOX_INTERVALS[box])
+            c.execute(
+                "UPDATE zh_items SET box=?, next_review=?, reviews=reviews+1, lapses=lapses+? WHERE key=?",
+                (box, nxt.isoformat(), 0 if ok else 1, full),
+            )
+
+    def zh_progress(self) -> dict:
+        return self.get("zh_progress", {}) or {}
+
+    def zh_update_progress(self, section: str, **values) -> dict:
+        """Merge values into one section of the course progress (lists are merged as sets)."""
+        data = self.zh_progress()
+        sec = dict(data.get(section, {}))
+        for k, v in values.items():
+            if isinstance(v, (list, set, tuple)):
+                merged = list(dict.fromkeys(list(sec.get(k, [])) + list(v)))
+                sec[k] = merged
+            elif k.startswith("best_") and isinstance(v, (int, float)):
+                sec[k] = max(v, sec.get(k, 0))
+            else:
+                sec[k] = v
+        data[section] = sec
+        self.set("zh_progress", data)
+        return sec
+
+    def zh_log(self, kind: str, title: str, result: dict | None = None) -> None:
+        now = datetime.now()
+        with self._conn() as c:
+            c.execute(
+                "INSERT INTO activities(ts, day, skill, kind, title, level, points_delta, result) "
+                "VALUES(?, ?, ?, ?, ?, 'HSK1', 0, ?)",
+                (now.isoformat(timespec="seconds"), now.date().isoformat(), ZH_SKILL, kind, title[:200], json.dumps(result or {}, ensure_ascii=False)),
+            )
+
     def reset(self) -> None:
         with self._conn() as c:
             c.executescript(
-                "DELETE FROM profile; DELETE FROM skill_levels; DELETE FROM activities;"
+                "DELETE FROM profile; DELETE FROM skill_levels; DELETE FROM activities; DELETE FROM zh_items;"
             )

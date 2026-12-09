@@ -1,15 +1,18 @@
-# Profesor de Lenguas · Business English for Managers
+# Profesor de Lenguas · Business English y chino mandarín
 
-Plataforma en Python para que **profesionales de nivel gerencial** desarrollen su inglés de negocios en las cuatro habilidades: **Reading, Listening, Speaking y Writing**. Parte de una **evaluación de nivel en contextos laborales** y continúa con práctica basada en situaciones reales de gestión: reuniones y presentaciones, correos y negociación, KPIs y reportes, y operaciones e industria.
+Aplicación de escritorio para **Mac y Windows** con dos idiomas, que se eligen en la pestaña **Idioma** del menú izquierdo (cada uno guarda su propio avance):
 
-Está construida con [Flet](https://flet.dev) (Python + Flutter), de modo que el mismo código se compila para **Windows** e **iOS**. Toda la interfaz se presenta **primero en inglés**, con un botón **"Ver traducción"** para consultar el español cuando sea necesario.
+- **Inglés de negocios** para **profesionales de nivel gerencial**, en las cuatro habilidades: **Reading, Listening, Speaking y Writing**. Parte de una **evaluación de nivel en contextos laborales** y continúa con práctica basada en situaciones reales de gestión: reuniones y presentaciones, correos y negociación, KPIs y reportes, y operaciones e industria. La interfaz se presenta **primero en inglés**, con un botón **"Ver traducción"** para consultar el español.
+- **Chino mandarín desde cero**, explicado en español: pinyin y tonos, trazos, radicales y los 300 caracteres del HSK 1, con **escritura en pantalla** revisada trazo a trazo, audio y repaso espaciado. Gratis y sin tokens (ver [Chino mandarín](#chino-mandarín-desde-cero)).
 
-| Escritorio | Celular |
+Está construida con [Flet](https://flet.dev) (Python + Flutter).
+
+| Inglés de negocios | Chino mandarín |
 |---|---|
-| ![Panel ejecutivo](docs/screenshots/desktop-dashboard.png) | ![Panel en celular](docs/screenshots/phone-dashboard.png) |
-| ![Simulación de reunión](docs/screenshots/desktop-meeting.png) | ![Simulación de reunión en celular](docs/screenshots/phone-meeting.png) |
-| ![Revisión de un correo a proveedor](docs/screenshots/desktop-writing.png) | |
-| ![Noticia de negocios con herramientas de estudio](docs/screenshots/desktop-reading.png) | |
+| ![Panel ejecutivo](docs/screenshots/desktop-dashboard.png) | ![Panel de chino mandarín](docs/screenshots/desktop-chinese-dashboard.png) |
+| ![Simulación de reunión](docs/screenshots/desktop-meeting.png) | ![Calcando el carácter 好](docs/screenshots/desktop-chinese-writing.png) |
+| ![Revisión de un correo a proveedor](docs/screenshots/desktop-writing.png) | ![Los cuatro tonos del pinyin](docs/screenshots/desktop-chinese-pinyin.png) |
+| ![Noticia de negocios con herramientas de estudio](docs/screenshots/desktop-reading.png) | ![Pestaña Idioma](docs/screenshots/desktop-language.png) |
 
 *(Las capturas usan datos de ejemplo.)*
 
@@ -36,15 +39,34 @@ El nivel se ajusta automáticamente: cada actividad suma o resta puntos y, al ll
 
 ---
 
+## Chino mandarín desde cero
+
+Pensado para quien no sabe nada de chino. Usa **caracteres simplificados** (los de China continental) y todas las explicaciones están en **español**. Es **gratis**: no usa tokens de Anthropic ni requiere claves, y el contenido viene incluido en la app (funciona sin conexión; solo el audio necesita internet).
+
+**Método.** Sigue el orden que recomiendan los cursos y guías para principiantes: primero el sonido (pinyin y tonos), luego las piezas con las que se construye la escritura (trazos y su orden, radicales) y después los caracteres y las palabras más frecuentes. Para escribir cada carácter se usa la secuencia **mirar → calcar → escribir de memoria**, con corrección trazo a trazo y repaso espaciado, la misma que emplean herramientas como Skritter o Hanzi Writer.
+
+| Etapa | Qué aprendes |
+|---|---|
+| **1. Pinyin y tonos** | Los 4 tonos y el tono neutro (con su curva de entonación y audio), las 23 consonantes y 23 vocales/finales con una pista de pronunciación para hispanohablantes, los cambios de tono (3.º + 3.º, 不 y 一) y dos prácticas de oído: *¿Qué tono escuchaste?* y *Escucha y elige el pinyin*. |
+| **2. Trazos** | Los 8 trazos básicos (横, 竖, 撇, 捺, 点, 提, 折, 钩) y las 7 reglas del orden de escritura (de arriba abajo, de izquierda a derecha, primero la horizontal, «cerrar la puerta» al final…), cada una con un carácter de ejemplo animado que puedes calcar. |
+| **3. Radicales** | 48 radicales frecuentes (亻 persona, 氵 agua, 口 boca, 女 mujer…) con su significado, una pista para recordarlos y los caracteres del HSK 1 donde aparecen. Incluye una prueba. |
+| **4. Caracteres HSK 1** | Los **300 caracteres** del HSK 1 (estándar HSK 3.0) en 50 lecciones de 6, de los más simples a los más complejos. Para cada uno: pinyin, significado, número de trazos, radical, cómo se forma (pictograma, ideograma o semántico-fonético, con sus componentes) y las palabras del HSK 1 que lo usan. Escritura en tres pasos: **Ver orden** (animación), **Calcar** (escribes sobre una guía) y **De memoria** (sin guía). La app revisa cada trazo (posición, dirección y forma), avisa si va al revés y muestra una pista después de 3 errores en el mismo trazo. |
+| **5. Palabras y frases** | Las **500 palabras** del HSK 1 ordenadas según los caracteres que ya conoces, con pinyin, significado y audio normal y lento, más 50 frases útiles con pinyin sobre cada palabra. Prácticas de reconocimiento por lección. |
+| **Repaso diario** | Repetición espaciada (sistema Leitner: 1, 2, 4, 8 y 16 días). Los caracteres se repasan **escribiéndolos de memoria** y las palabras, reconociéndolas. Lo que fallas vuelve al día siguiente. |
+
+El **panel** muestra caracteres y palabras aprendidos, repasos pendientes, racha y el siguiente paso recomendado. El audio usa las voces gratuitas de Microsoft Edge (Xiaoxiao o Yunxi, se elige en **Idioma**).
+
+---
+
 ## Claves de API (qué necesitas)
 
-La app funciona sin claves: evaluación de nivel, **Reading completo** (noticias, traducción, vocabulario y ejercicios), biblioteca, audios, cuestionarios y vocabulario. Las funciones de IA son **opcionales**: solo se ejecutan cuando presionas sus botones y consumen tokens de tu propia cuenta.
+La app funciona sin claves: todo el curso de **chino mandarín**, evaluación de nivel, **Reading completo** (noticias, traducción, vocabulario y ejercicios), biblioteca, audios, cuestionarios y vocabulario. Las funciones de IA son **opcionales**: solo se ejecutan cuando presionas sus botones y consumen tokens de tu propia cuenta.
 
 | Servicio | Para qué | ¿Obligatorio? |
 |---|---|---|
 | **Anthropic (Claude)** | Coach de IA: correcciones, explicaciones, noticias adaptadas, simulaciones de reunión y plan de desarrollo | Sí, para las funciones de IA. Créala en <https://console.anthropic.com/settings/keys> |
 | **OpenAI** | Transcribir tu voz en Speaking (y voces "premium" opcionales) | Solo para Speaking. Alternativa gratis en Windows: Whisper local (ver abajo) |
-| Voces Microsoft Edge | Audios de Listening y pronunciación | No requiere clave (gratis) |
+| Voces Microsoft Edge | Audios de Listening y pronunciación; audio del chino | No requiere clave (gratis) |
 | MyMemory | Traducción en Reading | Gratis, sin cuenta (~5.000 caracteres/día; ~50.000 si registras un correo en Settings) |
 | Free Dictionary API | Definiciones en Reading | Gratis, sin cuenta |
 
@@ -124,7 +146,7 @@ Todas las versiones y sus novedades: <https://github.com/RodrigoAvila321/Profeso
 
 ## Actualizaciones desde la app
 
-La app se actualiza **solo cuando presionas el botón** *Check for updates* (menú lateral, barra superior en celular o **Settings → App updates**):
+La app se actualiza **solo cuando presionas el botón** de actualización (ícono de descarga al final del menú lateral, o **Settings → App updates**):
 
 - **Actualización rápida:** si la nueva versión solo cambia el código de la app, se descarga en segundos, se verifica (SHA-256) y queda activa al cerrar y volver a abrir la app. Tu progreso, vocabulario y ajustes se conservan.
 - **Instalador completo:** si la versión requiere componentes nuevos (por ejemplo, otra versión de Flet), la app lo indica y ofrece descargar el instalador de Mac o Windows.
@@ -159,34 +181,6 @@ El resultado queda en `build/windows/`.
 
 ---
 
-## Instalar en iPhone (iOS)
-
-Apple exige que toda app esté **firmada** para instalarse en un iPhone. Tienes tres caminos:
-
-| Camino | Qué necesitas | Duración |
-|---|---|---|
-| **Mac + Apple ID gratis** | Una Mac con Xcode y tu iPhone por cable | La app caduca a los **7 días** (se reinstala) |
-| **Mac + Apple Developer Program** | USD 99 al año | Sin caducidad; permite **TestFlight** y App Store |
-| **GitHub Actions** (incluido) | Nada | Genera un `.xcarchive` **sin firmar**, que después firmas en una Mac con Xcode (*Window → Organizer*) |
-
-Para compilar en una Mac:
-
-```bash
-flet build ipa --ios-team-id TU_TEAM_ID
-```
-
-Para probar en el simulador:
-
-```bash
-flet build ios-simulator
-```
-
-El permiso del micrófono ya está configurado en `pyproject.toml` (`NSMicrophoneUsageDescription`).
-
-> **Si la compilación de iOS falla** por un paquete sin versión para iOS (por ejemplo `aiohttp`, que usa `edge-tts`), cambia en Settings el motor de voz a **OpenAI TTS** y agrega al `pyproject.toml` la línea `edge-tts>=7.4; sys_platform != "ios"` en lugar de `edge-tts>=7.4`.
-
----
-
 ## Estructura del proyecto
 
 ```
@@ -194,22 +188,29 @@ src/
   main.py                    # punto de entrada (flet run / flet build)
   assets/icon.png            # ícono de la app
   profesor/
-    config.py                # rutas y ajustes (perfil profesional, claves, proveedores, voces)
-    db.py                    # SQLite: niveles, historial, vocabulario
+    config.py                # rutas y ajustes (idioma, perfil profesional, claves, proveedores, voces)
+    db.py                    # SQLite: niveles, historial, vocabulario, mazo de repaso del chino
     levels.py                # niveles CEFR, test adaptativo, reglas de progreso
     content/                 # evaluación de nivel, biblioteca y consignas de negocios
+      zh/                    # chino: HSK 1, curso (tonos, trazos, radicales, frases) y trazos de cada carácter
     services/
+      zh.py                  # datos del chino, utilidades de pinyin y comparación de trazos
       ai.py                  # coach ejecutivo de IA (Claude, salidas estructuradas JSON)
       schemas.py             # esquemas de respuesta (inglés + traducción *_es)
       speech.py              # voz -> texto (OpenAI / Whisper local), texto -> voz y diálogos a dos voces
       news.py                # noticias reales vía RSS + extracción del artículo
     ui/
-      app.py                 # navegación (menú lateral / barra inferior)
+      app.py                 # navegación (menú lateral) y cambio de idioma
+      hanzi.py               # cuadro de escritura: animación, calco y revisión trazo a trazo
+      zh_widgets.py          # componentes del curso de chino (pinyin con colores, cuestionarios)
       theme.py               # identidad visual corporativa (azul marino, pizarra, blanco)
       widgets.py             # "Ver traducción", quiz, tarjetas, reproductor
-      views/                 # home, placement, reading, listening, speaking, writing, vocabulary, settings
+      views/                 # inglés: home, placement, reading, listening, speaking, writing, vocabulary
+                             # chino: zh_home, zh_pinyin, zh_strokes, zh_radicals, zh_chars, zh_words, zh_review
+                             # comunes: language (Idioma), settings
+scripts/zh/                  # genera content/zh/ desde las fuentes abiertas + traducciones al español
 tests/                       # pruebas (pytest)
-.github/workflows/build.yml  # pruebas + compilación Windows / iOS
+.github/workflows/build.yml  # pruebas + compilación Mac / Windows + publicación
 ```
 
 **Cambiar de proveedor de IA más adelante:** toda la app habla con la clase `Tutor` (`services/ai.py`). Para usar otro modelo basta con implementar `LLMProvider.generate_json(...)`; las pantallas no cambian.
@@ -220,7 +221,7 @@ tests/                       # pruebas (pytest)
 
 ## Privacidad y contenido
 
-- Tu progreso, tus claves y el caché de traducciones se guardan localmente (en Mac, en `~/.profesor-de-lenguas`; en Windows, en `%USERPROFILE%\.profesor-de-lenguas`; en iOS, en el almacenamiento privado de la app).
+- Tu progreso (inglés y chino), tus claves y el caché de traducciones se guardan localmente (en Mac, en `~/.profesor-de-lenguas`; en Windows, en `%USERPROFILE%\.profesor-de-lenguas`).
 - Para traducir y definir palabras en Reading, el texto se envía a MyMemory y la palabra a Free Dictionary API.
 - Los textos que escribes y tus grabaciones se envían a Anthropic / OpenAI solo cuando pides una corrección.
 - Las noticias se descargan desde los feeds RSS públicos de cada medio y se muestran para **estudio personal**, siempre con enlace a la fuente original. Antes de distribuir la app, revisa los términos de uso de cada medio.
@@ -229,9 +230,17 @@ tests/                       # pruebas (pytest)
 
 - Lista de frecuencia de palabras: [wordfreq](https://github.com/rspeer/wordfreq) de Robyn Speer, datos bajo licencia CC BY-SA 4.0 (`src/profesor/content/word_frequency.txt`).
 - Traducción: [MyMemory](https://mymemory.translated.net/) · Definiciones: [Free Dictionary API](https://dictionaryapi.dev/).
+- Chino mandarín:
+  - Trazos y medianas de cada carácter: [Make Me a Hanzi](https://github.com/skishore/makemeahanzi) (vía [hanzi-writer-data](https://github.com/chanind/hanzi-writer-data)), derivados de las fuentes Arphic, bajo la [Arphic Public License](src/profesor/content/zh/ARPHICPL.TXT).
+  - Descomposición, radical y etimología: `dictionary.txt` de Make Me a Hanzi (LGPL 3.0 o posterior).
+  - Listas de vocabulario HSK 3.0 (nivel 1): [ivankra/hsk30](https://github.com/ivankra/hsk30), licencia MIT ([texto](src/profesor/content/zh/LICENSE-hsk30.txt)).
+  - El algoritmo de comparación de trazos es una adaptación del de [Hanzi Writer](https://github.com/chanind/hanzi-writer) (MIT).
+  - Significados en español, explicaciones, pistas de pronunciación y frases: redactados para esta app.
 
 ## Limitaciones conocidas
 
 - La corrección de pronunciación se basa en lo que entiende el reconocimiento de voz (palabras mal reconocidas), no en un análisis fonético sonido por sonido.
-- La grabación de voz funciona en las apps de Windows e iOS, pero no en la vista web.
+- La grabación de voz funciona en las apps de Mac y Windows, pero no en la vista web.
+- En chino, la app no corrige tu pronunciación ni tus tonos al hablar: entrena el oído y la escritura. El audio del chino requiere conexión a internet.
+- La revisión de trazos compara la forma, la posición y la dirección de cada trazo con el modelo; es tolerante con la caligrafía y no evalúa el grosor ni la proporción fina del carácter.
 - VOA Learning English no se incluyó porque la continuidad de sus feeds es incierta desde 2025.

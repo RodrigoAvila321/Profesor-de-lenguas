@@ -223,15 +223,14 @@ class SettingsView(BaseView):
         def do_reset(_):
             self.db.reset()
             self.page.pop_dialog()
-            self.app.reset_view("placement")
-            self.app.reset_view("home")
-            self.toast("Progress reset. Take the placement test again.")
-            self.page.run_task(self.app.go, "placement")
+            self.app.reset_all_views(keep=("settings",))
+            self.toast("Progress reset." + (" Take the placement test again." if self.app.language == "en" else ""))
+            self.page.run_task(self.app.go, self.app.home_key())
 
         self.page.show_dialog(
             ft.AlertDialog(
                 title=ft.Text("Reset progress?"),
-                content=w.bilingual("This deletes your levels, history and study plan. Your saved words and settings stay.", "Esto borra tus niveles, historial y plan de estudio. Tus palabras guardadas y ajustes se mantienen."),
+                content=w.bilingual("This deletes your levels, history, study plan and your Chinese course progress. Your saved words and settings stay.", "Esto borra tus niveles, historial, plan de estudio y tu avance en chino. Tus palabras guardadas y ajustes se mantienen."),
                 actions=[ft.TextButton("Cancel", on_click=lambda _: self.page.pop_dialog()), ft.FilledButton("Reset", on_click=do_reset)],
             )
         )

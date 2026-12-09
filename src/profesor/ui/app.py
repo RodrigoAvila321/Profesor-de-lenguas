@@ -1,4 +1,4 @@
-"""App shell: theme, responsive navigation (rail on desktop, bottom bar on phones) and view routing."""
+"""App shell (desktop: Mac and Windows): theme, side navigation per language and view routing."""
 
 from __future__ import annotations
 
@@ -11,18 +11,38 @@ from ..services.ai import Tutor
 from . import theme as th
 from .widgets import AudioPlayer
 
-WIDE_BREAKPOINT = 840
+MIN_WIDTH = 960
+MIN_HEIGHT = 640
+NAV_WIDTH = 96
 
-NAV = [
-    # key, label, icon, selected icon, shown in mobile bottom bar
-    ("home", "Dashboard", ft.Icons.DASHBOARD_OUTLINED, ft.Icons.DASHBOARD_ROUNDED, True),
-    ("reading", "Reading", ft.Icons.ARTICLE_OUTLINED, ft.Icons.ARTICLE_ROUNDED, True),
-    ("listening", "Listening", ft.Icons.HEADSET_OUTLINED, ft.Icons.HEADSET_ROUNDED, True),
-    ("speaking", "Speaking", ft.Icons.RECORD_VOICE_OVER_OUTLINED, ft.Icons.RECORD_VOICE_OVER_ROUNDED, True),
-    ("writing", "Writing", ft.Icons.EDIT_DOCUMENT, ft.Icons.EDIT_DOCUMENT, True),
-    ("vocabulary", "Vocabulary", ft.Icons.TRANSLATE_OUTLINED, ft.Icons.TRANSLATE_ROUNDED, False),
-    ("settings", "Settings", ft.Icons.SETTINGS_OUTLINED, ft.Icons.SETTINGS_ROUNDED, False),
+NAV_EN = [
+    # key, label, icon, selected icon
+    ("home", "Dashboard", ft.Icons.DASHBOARD_OUTLINED, ft.Icons.DASHBOARD_ROUNDED),
+    ("reading", "Reading", ft.Icons.ARTICLE_OUTLINED, ft.Icons.ARTICLE_ROUNDED),
+    ("listening", "Listening", ft.Icons.HEADSET_OUTLINED, ft.Icons.HEADSET_ROUNDED),
+    ("speaking", "Speaking", ft.Icons.RECORD_VOICE_OVER_OUTLINED, ft.Icons.RECORD_VOICE_OVER_ROUNDED),
+    ("writing", "Writing", ft.Icons.EDIT_DOCUMENT, ft.Icons.EDIT_DOCUMENT),
+    ("vocabulary", "Vocabulary", ft.Icons.TRANSLATE_OUTLINED, ft.Icons.TRANSLATE_ROUNDED),
+    ("language", "Idioma", ft.Icons.LANGUAGE_OUTLINED, ft.Icons.LANGUAGE_ROUNDED),
+    ("settings", "Settings", ft.Icons.SETTINGS_OUTLINED, ft.Icons.SETTINGS_ROUNDED),
 ]
+NAV_ZH = [
+    ("zh_home", "Panel", ft.Icons.DASHBOARD_OUTLINED, ft.Icons.DASHBOARD_ROUNDED),
+    ("zh_pinyin", "Pinyin", ft.Icons.GRAPHIC_EQ_ROUNDED, ft.Icons.GRAPHIC_EQ_ROUNDED),
+    ("zh_strokes", "Trazos", ft.Icons.GESTURE_ROUNDED, ft.Icons.GESTURE_ROUNDED),
+    ("zh_radicals", "Radicales", ft.Icons.EXTENSION_OUTLINED, ft.Icons.EXTENSION_ROUNDED),
+    ("zh_chars", "Caracteres", ft.Icons.DRAW_OUTLINED, ft.Icons.DRAW_ROUNDED),
+    ("zh_words", "Palabras", ft.Icons.MENU_BOOK_OUTLINED, ft.Icons.MENU_BOOK_ROUNDED),
+    ("zh_review", "Repaso", ft.Icons.AUTORENEW_ROUNDED, ft.Icons.AUTORENEW_ROUNDED),
+    ("language", "Idioma", ft.Icons.LANGUAGE_OUTLINED, ft.Icons.LANGUAGE_ROUNDED),
+    ("settings", "Ajustes", ft.Icons.SETTINGS_OUTLINED, ft.Icons.SETTINGS_ROUNDED),
+]
+NAV = NAV_EN
+
+LANGUAGES = {
+    "en": {"logo": "PL", "tagline": "BUSINESS\nENGLISH", "home": "home"},
+    "zh": {"logo": "中", "tagline": "CHINO\nMANDARÍN", "home": "zh_home"},
+}
 
 RAIL_FG = ft.Colors.with_opacity(0.70, ft.Colors.WHITE)
 
@@ -32,18 +52,29 @@ class App:
         self.page = page
         self.store = settings_store or SettingsStore()
         self.settings: Settings = self.store.load()
+        if self.settings.language not in LANGUAGES:
+            self.settings.language = "en"
         self.db = db or Database()
         self.tutor = Tutor(self.settings)
         self.player = AudioPlayer()
         self.recorder = None
         self.news_cache: list = []
         self._views: dict = {}
-        self.current = "home"
-        self._wide: bool | None = None
+        self.current = LANGUAGES[self.language]["home"]
         self.body = ft.Container(expand=True, padding=ft.Padding.symmetric(horizontal=16, vertical=16))
         self.inner = ft.Container()
         self.scroller = ft.Column([self.inner], scroll=ft.ScrollMode.AUTO, expand=True, horizontal_alignment=ft.CrossAxisAlignment.CENTER)
         self.body.content = self.scroller
+        self.nav_column = ft.Column(spacing=2, scroll=ft.ScrollMode.AUTO, horizontal_alignment=ft.CrossAxisAlignment.CENTER)
+        self.nav = ft.Container(content=self.nav_column, width=NAV_WIDTH, bgcolor=th.NAVY)
+
+    @property
+    def language(self) -> str:
+        return self.settings.language
+
+    @property
+    def nav_items(self) -> list[tuple]:
+        return NAV_ZH if self.language == "zh" else NAV_EN
 
     # -- setup --------------------------------------------------------------
     def start(self) -> None:
@@ -53,10 +84,18 @@ class App:
         p.theme = th.build_theme(dark=False)
         p.dark_theme = th.build_theme(dark=True)
         p.bgcolor = ft.Colors.SURFACE_CONTAINER_LOW
+        try:
+            p.window.min_width = MIN_WIDTH
+            p.window.min_height = MIN_HEIGHT
+        except Exception:  # noqa: BLE001 - not available in every host (e.g. tests)
+            pass
         self.apply_theme_mode()
         p.on_resize = self._on_resize
         self._layout()
-        first = "home" if self.db.placement_done else "placement"
+        if self.language == "zh":
+            first = "zh_home"
+        else:
+            first = "home" if self.db.placement_done else "placement"
         p.run_task(self.go, first)
         p.run_task(self._after_start)
 
@@ -86,7 +125,7 @@ class App:
 
     @property
     def is_wide(self) -> bool:
-        return (self.page.width or 1000) >= WIDE_BREAKPOINT
+        return True  # desktop only (Mac and Windows)
 
     @property
     def is_web(self) -> bool:
@@ -94,126 +133,83 @@ class App:
 
     def _content_width(self) -> float:
         w = self.page.width or 1000
-        nav = 100 if self.is_wide else 0
-        return max(280, min(920, w - nav - 32))
+        return max(320, min(960, w - NAV_WIDTH - 32))
 
     def _on_resize(self, _=None) -> None:
-        if self._wide != self.is_wide:
-            self._layout()
         self.inner.width = self._content_width()
         self.page.update()
 
     def _layout(self) -> None:
         p = self.page
-        self._wide = self.is_wide
         self.inner.width = self._content_width()
+        self._build_nav()
         p.controls.clear()
-        if self._wide:
-            self.rail = ft.NavigationRail(
-                selected_index=self._nav_index(self.current, mobile=False),
-                label_type=ft.NavigationRailLabelType.ALL,
-                min_width=96,
-                group_alignment=-0.8,
-                bgcolor=th.NAVY,
-                indicator_color=ft.Colors.with_opacity(0.16, ft.Colors.WHITE),
-                indicator_shape=ft.RoundedRectangleBorder(radius=8),
-                selected_label_text_style=ft.TextStyle(color=ft.Colors.WHITE, size=12, weight=ft.FontWeight.W_600),
-                unselected_label_text_style=ft.TextStyle(color=RAIL_FG, size=12),
-                leading=ft.Container(
-                    content=ft.Column(
-                        [
-                            ft.Container(
-                                content=ft.Text("PL", size=16, weight=ft.FontWeight.W_800, color=th.NAVY),
-                                bgcolor=ft.Colors.WHITE,
-                                border_radius=8,
-                                width=40,
-                                height=40,
-                                alignment=ft.Alignment.CENTER,
-                            ),
-                            ft.Text("BUSINESS\nENGLISH", size=9, weight=ft.FontWeight.W_700, color=RAIL_FG, text_align=ft.TextAlign.CENTER, style=ft.TextStyle(letter_spacing=1.2)),
-                        ],
-                        horizontal_alignment=ft.CrossAxisAlignment.CENTER,
-                        spacing=6,
-                    ),
-                    padding=ft.Padding.only(top=18, bottom=18),
-                ),
-                destinations=[
-                    ft.NavigationRailDestination(icon=ft.Icon(i, color=RAIL_FG), selected_icon=ft.Icon(si, color=ft.Colors.WHITE), label=label)
-                    for _, label, i, si, _m in NAV
-                ],
-                trailing=ft.Container(
-                    content=ft.Column(
-                        [
-                            ft.IconButton(ft.Icons.SYSTEM_UPDATE_ALT_ROUNDED, icon_color=RAIL_FG, tooltip="Check for updates", on_click=self.check_updates),
-                            ft.Text(f"v{__version__}", size=10, color=RAIL_FG),
-                        ],
-                        horizontal_alignment=ft.CrossAxisAlignment.CENTER,
-                        spacing=0,
-                    ),
-                    padding=ft.Padding.only(top=12),
-                ),
-                on_change=self._on_rail,
-            )
-            p.appbar = None
-            p.navigation_bar = None
-            p.add(ft.Row([self.rail, ft.SafeArea(content=self.body, expand=True)], expand=True, spacing=0))
-        else:
-            mobile = [n for n in NAV if n[4]]
-            self.bar = ft.NavigationBar(
-                selected_index=self._nav_index(self.current, mobile=True) or 0,
-                destinations=[ft.NavigationBarDestination(icon=i, selected_icon=si, label=label) for _, label, i, si, _m in mobile],
-                on_change=self._on_bar,
-                label_behavior=ft.NavigationBarLabelBehavior.ALWAYS_SHOW,
-                bgcolor=ft.Colors.SURFACE_CONTAINER_LOWEST,
-                indicator_color=ft.Colors.PRIMARY_CONTAINER,
-                border=ft.Border.only(top=ft.BorderSide(1, ft.Colors.OUTLINE_VARIANT)),
-            )
-            p.navigation_bar = self.bar
-            p.appbar = ft.AppBar(
-                bgcolor=th.NAVY,
-                title=ft.Row(
-                    [
-                        ft.Container(
-                            content=ft.Text("PL", size=13, weight=ft.FontWeight.W_800, color=th.NAVY),
-                            bgcolor=ft.Colors.WHITE,
-                            border_radius=6,
-                            width=30,
-                            height=30,
-                            alignment=ft.Alignment.CENTER,
-                        ),
-                        ft.Column(
-                            [
-                                ft.Text("Profesor de Lenguas", size=16, weight=ft.FontWeight.W_700, color=ft.Colors.WHITE),
-                                ft.Text("BUSINESS ENGLISH FOR MANAGERS", size=9, weight=ft.FontWeight.W_600, color=RAIL_FG, style=ft.TextStyle(letter_spacing=1.0)),
-                            ],
-                            spacing=0,
-                            tight=True,
-                        ),
-                    ],
-                    spacing=10,
-                ),
-                actions=[
-                    ft.IconButton(ft.Icons.SYSTEM_UPDATE_ALT_ROUNDED, icon_color=ft.Colors.WHITE, tooltip="Check for updates", on_click=self.check_updates),
-                    ft.IconButton(ft.Icons.TRANSLATE_ROUNDED, icon_color=ft.Colors.WHITE, tooltip="Vocabulary", on_click=lambda _: self.page.run_task(self.go, "vocabulary")),
-                    ft.IconButton(ft.Icons.SETTINGS_OUTLINED, icon_color=ft.Colors.WHITE, tooltip="Settings", on_click=lambda _: self.page.run_task(self.go, "settings")),
-                ],
-            )
-            p.add(ft.SafeArea(content=self.body, expand=True))
+        p.appbar = None
+        p.navigation_bar = None
+        p.add(ft.Row([self.nav, ft.SafeArea(content=self.body, expand=True)], expand=True, spacing=0))
         if self.current in self._views:
             self.inner.content = self._views[self.current].root
 
-    def _nav_index(self, key: str, mobile: bool) -> int | None:
-        items = [n for n in NAV if n[4]] if mobile else NAV
-        for i, n in enumerate(items):
-            if n[0] == key:
-                return i
-        return None
+    # -- side navigation (scrolls on short windows) ---------------------------
+    def _nav_item(self, key: str, label: str, icon, selected_icon) -> ft.Control:
+        selected = key == self.current
+        color = ft.Colors.WHITE if selected else RAIL_FG
+        return ft.Container(
+            content=ft.Column(
+                [
+                    ft.Container(
+                        content=ft.Icon(selected_icon if selected else icon, color=color, size=22),
+                        width=56,
+                        height=30,
+                        border_radius=8,
+                        bgcolor=ft.Colors.with_opacity(0.16, ft.Colors.WHITE) if selected else None,
+                        alignment=ft.Alignment.CENTER,
+                    ),
+                    ft.Text(label, size=12, color=color, weight=ft.FontWeight.W_600 if selected else None, text_align=ft.TextAlign.CENTER),
+                ],
+                spacing=3,
+                horizontal_alignment=ft.CrossAxisAlignment.CENTER,
+                tight=True,
+            ),
+            width=NAV_WIDTH - 8,
+            padding=ft.Padding.symmetric(vertical=6),
+            border_radius=8,
+            ink=True,
+            on_click=lambda _, k=key: self.page.run_task(self.go, k),
+        )
 
-    async def _on_rail(self, e) -> None:
-        await self.go(NAV[e.control.selected_index][0])
-
-    async def _on_bar(self, e) -> None:
-        await self.go([n for n in NAV if n[4]][e.control.selected_index][0])
+    def _build_nav(self) -> None:
+        lang = LANGUAGES[self.language]
+        leading = ft.Container(
+            content=ft.Column(
+                [
+                    ft.Container(
+                        content=ft.Text(lang["logo"], size=16 if self.language == "en" else 21, weight=ft.FontWeight.W_800, color=th.NAVY),
+                        bgcolor=ft.Colors.WHITE,
+                        border_radius=8,
+                        width=40,
+                        height=40,
+                        alignment=ft.Alignment.CENTER,
+                    ),
+                    ft.Text(lang["tagline"], size=9, weight=ft.FontWeight.W_700, color=RAIL_FG, text_align=ft.TextAlign.CENTER, style=ft.TextStyle(letter_spacing=1.2)),
+                ],
+                horizontal_alignment=ft.CrossAxisAlignment.CENTER,
+                spacing=6,
+            ),
+            padding=ft.Padding.only(top=18, bottom=12),
+        )
+        trailing = ft.Container(
+            content=ft.Column(
+                [
+                    ft.IconButton(ft.Icons.SYSTEM_UPDATE_ALT_ROUNDED, icon_color=RAIL_FG, tooltip="Check for updates", on_click=self.check_updates),
+                    ft.Text(f"v{__version__}", size=10, color=RAIL_FG),
+                ],
+                horizontal_alignment=ft.CrossAxisAlignment.CENTER,
+                spacing=0,
+            ),
+            padding=ft.Padding.only(top=10, bottom=12),
+        )
+        self.nav_column.controls = [leading] + [self._nav_item(*item) for item in self.nav_items] + [trailing]
 
     # -- routing ------------------------------------------------------------
     def view(self, key: str):
@@ -229,13 +225,7 @@ class App:
         v = self.view(key)
         v.prepare(**kwargs)
         self.inner.content = v.root
-        if self._wide:
-            self.rail.selected_index = self._nav_index(key, mobile=False)
-        else:
-            # NavigationBar needs a valid index; screens outside the bar keep the last tab highlighted.
-            idx = self._nav_index(key, mobile=True)
-            if idx is not None:
-                self.bar.selected_index = idx
+        self._build_nav()
         self.page.update()
         await self.scroll_top()
         await v.on_show()
@@ -248,6 +238,26 @@ class App:
 
     def reset_view(self, key: str) -> None:
         self._views.pop(key, None)
+
+    def reset_all_views(self, keep: tuple[str, ...] = ()) -> None:
+        for key in list(self._views):
+            if key not in keep:
+                self._views.pop(key, None)
+
+    def home_key(self) -> str:
+        if self.language == "zh":
+            return "zh_home"
+        return "home" if self.db.placement_done else "placement"
+
+    async def set_language(self, language: str) -> None:
+        """Switch the course (English / Chinese): new menu, same app and data."""
+        if language not in LANGUAGES:
+            return
+        if language != self.language:
+            from dataclasses import replace
+
+            self.save_settings(replace(self.settings, language=language))
+        await self.go(self.home_key())
 
     # -- settings -----------------------------------------------------------
     def save_settings(self, settings: Settings) -> None:
